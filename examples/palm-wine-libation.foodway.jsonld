@@ -4,7 +4,7 @@
     "ea": "https://chicafricanculture.github.io/foodway-record/ns#"
   },
   "@type": "ea:Foodway",
-  "ea:schemaVersion": "0.2",
+  "ea:schemaVersion": "0.3",
   "ea:kind": "ritual",
   "name": "Palm Wine Libation",
   "description": "The first palm wine from a newly tapped gourd is poured onto bare earth for the ancestors before the living drink.",
@@ -163,7 +163,7 @@
       "ea:documentedRisk": {
         "ea:value": null,
         "ea:absence": {
-          "ea:kind": "not_found",
+          "ea:absenceKind": "not_found",
           "ea:reason": "no injury figures for tappers located",
           "ea:searched": "Graphic 2025, VOA 2021"
         }
@@ -171,7 +171,7 @@
       "ea:meaningToWorkers": {
         "ea:value": null,
         "ea:absence": {
-          "ea:kind": "not_asked",
+          "ea:absenceKind": "not_asked",
           "ea:reason": "neither article asks what tapping means to the tapper"
         }
       },
@@ -196,7 +196,7 @@
           "ea:generation": {
             "ea:value": null,
             "ea:absence": {
-              "ea:kind": "not_recorded",
+              "ea:absenceKind": "not_recorded",
               "ea:reason": "not stated"
             }
           },
@@ -204,7 +204,7 @@
           "ea:quote": {
             "ea:value": null,
             "ea:absence": {
-              "ea:kind": "not_recorded",
+              "ea:absenceKind": "not_recorded",
               "ea:reason": "his own words are not recorded; the account is Bartle's"
             }
           }
@@ -213,7 +213,7 @@
           "ea:person": {
             "ea:value": null,
             "ea:absence": {
-              "ea:kind": "not_recorded",
+              "ea:absenceKind": "not_recorded",
               "ea:reason": "named by office, not by name"
             }
           },
@@ -221,7 +221,7 @@
           "ea:generation": {
             "ea:value": null,
             "ea:absence": {
-              "ea:kind": "not_recorded",
+              "ea:absenceKind": "not_recorded",
               "ea:reason": "not stated"
             }
           },
@@ -238,7 +238,7 @@
           "ea:person": {
             "ea:value": null,
             "ea:absence": {
-              "ea:kind": "withheld",
+              "ea:absenceKind": "withheld",
               "ea:reason": "the archive does not name the informant or her father"
             }
           },
@@ -257,7 +257,7 @@
           "ea:person": {
             "ea:value": null,
             "ea:absence": {
-              "ea:kind": "not_applicable",
+              "ea:absenceKind": "not_applicable",
               "ea:reason": "scholarly summary of practice"
             }
           },
@@ -265,7 +265,7 @@
           "ea:generation": {
             "ea:value": null,
             "ea:absence": {
-              "ea:kind": "not_applicable",
+              "ea:absenceKind": "not_applicable",
               "ea:reason": "general practice"
             }
           },
@@ -282,7 +282,7 @@
           "ea:person": {
             "ea:value": null,
             "ea:absence": {
-              "ea:kind": "not_applicable",
+              "ea:absenceKind": "not_applicable",
               "ea:reason": "a collective act"
             }
           },
@@ -290,7 +290,7 @@
           "ea:generation": {
             "ea:value": null,
             "ea:absence": {
-              "ea:kind": "not_applicable",
+              "ea:absenceKind": "not_applicable",
               "ea:reason": "collective"
             }
           },

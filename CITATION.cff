@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use the Foodway Record format, please cite it using these metadata."
 type: software
 title: "Foodway Record: a format for recording who speaks for, teaches and labors behind African food practices"
-version: 0.2.0
+version: 0.3.0
 date-released: 2026-12-19
 authors:
   - given-names: Ivy

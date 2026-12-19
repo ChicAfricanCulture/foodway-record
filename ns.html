@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Foodway Record Namespace (v0.2)</title>
+<title>Foodway Record Namespace (v0.3)</title>
 <style>
 body{font-family:system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}
 dt{margin-top:1rem;font-weight:600} dd{margin-left:1.5rem} code{background:#f3f3f3;padding:0 .2rem}
@@ -11,102 +11,119 @@ dt{margin-top:1rem;font-weight:600} dd{margin-left:1.5rem} code{background:#f3f3
 </style>
 </head>
 <body>
-<h1>Foodway Record Namespace (v0.2)</h1>
-<p>By Ivy Newton, The African Gourmet. Draft 0.2.</p>
+<h1>Foodway Record Namespace (v0.3)</h1>
+<p>By Ivy Newton, The African Gourmet. Draft 0.3.</p>
 <p>Namespace: <code>ea:</code> = <code>https://chicafricanculture.github.io/foodway-record/ns#</code></p>
-<p>This page lists the terms of the Foodway Record format. Each term below has an anchor, so a term such as <a href="#who"><code>ns#who</code></a> links straight to its entry. The terms and descriptions come from the schema.</p>
-<p><a href="./">README</a> &middot; <a href="schema/foodway-record-0.2.schema.json">Schema (foodway-record-0.2.schema.json)</a> &middot; <a href="https://github.com/ChicAfricanCulture/foodway-record">Repository</a></p>
-<h2 id="classes">Classes</h2>
-<dl>
-<dt id="Foodway"><code>ea:Foodway</code></dt><dd>The type of a Foodway Record: every record has <code>"@type": "ea:Foodway"</code>.</dd>
-</dl>
-<h2>The record</h2>
-<p>Top level of a Foodway Record.</p>
-<dl>
-<dt id="kind"><code>ea:kind</code></dt><dd>The kind of record. One of: recipe, ritual, kitchen, practice, ingredient. Also the kind of absence inside <code>ea:absence</code>. One of: not_asked, not_recorded, not_found, lost, withheld, not_applicable. not_asked: no source examines it. not_recorded: it happened but nobody wrote it down. not_found: searched for and not located; it may exist. lost: once known, now gone. withheld: kept private on purpose, such as sacred or family knowledge. not_applicable: does not apply.</dd>
-<dt id="schemaVersion"><code>ea:schemaVersion</code></dt><dd>Always &quot;0.2&quot;.</dd>
-<dt id="place"><code>ea:place</code></dt><dd>Every fact is either a value with its source, or null with a typed absence. A bare null is not allowed.</dd>
-<dt id="standardRecord"><code>ea:standardRecord</code></dt><dd>What existing formats already hold, such as a Schema.org Recipe with prepTime. Kept beside what they leave out.</dd>
-<dt id="authorship"><code>ea:authorship</code></dt><dd>The four acts of narrative authorship: naming, technique, origin, communal meaning.</dd>
-<dt id="steps"><code>ea:steps</code></dt><dd>Array.</dd>
-<dt id="upstreamLabor"><code>ea:upstreamLabor</code></dt><dd>Array.</dd>
-<dt id="names"><code>ea:names</code></dt><dd>Array.</dd>
-<dt id="sources"><code>ea:sources</code></dt><dd>Array.</dd>
-</dl>
-<h2>Authorship (ea:authorship)</h2>
+<p>This page lists the terms of the Foodway Record format. Each term has an anchor, so <a href="#who"><code>ns#who</code></a> links straight to its entry.</p>
+<p><a href="./">README</a> &middot; <a href="schema/foodway-record-0.3.schema.json">Schema (foodway-record-0.3.schema.json)</a> &middot; <a href="https://github.com/ChicAfricanCulture/foodway-record">Repository</a></p>
 
+<h2 id="claims">Claims: the one rule</h2>
+<p>Every fact in a record is a claim: either a value with its source, or <code>null</code> with a typed absence. A bare <code>null</code> is not allowed. Terms below marked <em>claim</em> follow this rule.</p>
 <dl>
-<dt id="naming"><code>ea:naming</code></dt><dd>Every fact is either a value with its source, or null with a typed absence. A bare null is not allowed.</dd>
-<dt id="technique"><code>ea:technique</code></dt><dd>Every fact is either a value with its source, or null with a typed absence. A bare null is not allowed.</dd>
-<dt id="origin"><code>ea:origin</code></dt><dd>Every fact is either a value with its source, or null with a typed absence. A bare null is not allowed.</dd>
-<dt id="communalMeaning"><code>ea:communalMeaning</code></dt><dd>Every fact is either a value with its source, or null with a typed absence. A bare null is not allowed.</dd>
+<dt id="value"><code>ea:value</code></dt><dd>The value of a claim. Never <code>null</code> unless an <code>ea:absence</code> explains why.</dd>
+<dt id="certainty"><code>ea:certainty</code></dt><dd>How firm the value is. One of: measured, estimated, reported, illustrative.</dd>
+<dt id="note"><code>ea:note</code></dt><dd>A short note on the claim.</dd>
+<dt id="absence"><code>ea:absence</code></dt><dd>Why a claim has no value.</dd>
 </dl>
-<h2>Steps (ea:steps)</h2>
-<p>Each step of the practice.</p>
+
+<h2 id="absence-terms">Absence (ea:absence)</h2>
 <dl>
-<dt id="position"><code>ea:position</code></dt><dd>Integer.</dd>
-<dt id="cue"><code>ea:cue</code></dt><dd>Every fact is either a value with its source, or null with a typed absence. A bare null is not allowed.</dd>
-<dt id="ratio"><code>ea:ratio</code></dt><dd>Object.</dd>
-<dt id="lineage"><code>ea:lineage</code></dt><dd>Array.</dd>
-</dl>
-<h2>Ratio (ea:ratio)</h2>
-<p>Inside a step.</p>
-<dl>
-<dt id="written"><code>ea:written</code></dt><dd>String.</dd>
-<dt id="originalForm"><code>ea:originalForm</code></dt><dd>Every fact is either a value with its source, or null with a typed absence. A bare null is not allowed.</dd>
-</dl>
-<h2>Lineage (ea:lineage)</h2>
-<p>Who gave each step, which generation, how it was learned.</p>
-<dl>
-<dt id="person"><code>ea:person</code></dt><dd>Every fact is either a value with its source, or null with a typed absence. A bare null is not allowed.</dd>
-<dt id="relation"><code>ea:relation</code></dt><dd>String.</dd>
-<dt id="generation"><code>ea:generation</code></dt><dd>Every fact is either a value with its source, or null with a typed absence. A bare null is not allowed.</dd>
-<dt id="learnedBy"><code>ea:learnedBy</code></dt><dd>One of: taught, watched, corrected, documented, unknown.</dd>
-<dt id="contribution"><code>ea:contribution</code></dt><dd>String.</dd>
-<dt id="quote"><code>ea:quote</code></dt><dd>Every fact is either a value with its source, or null with a typed absence. A bare null is not allowed.</dd>
-</dl>
-<h2>Upstream labor (ea:upstreamLabor)</h2>
-<p>Who worked before the counter.</p>
-<dl>
-<dt id="stage"><code>ea:stage</code></dt><dd>String.</dd>
-<dt id="who"><code>ea:who</code></dt><dd>Every fact is either a value with its source, or null with a typed absence. A bare null is not allowed.</dd>
-<dt id="time"><code>ea:time</code></dt><dd>Every fact is either a value with its source, or null with a typed absence. A bare null is not allowed.</dd>
-<dt id="bodyCost"><code>ea:bodyCost</code></dt><dd>Every fact is either a value with its source, or null with a typed absence. A bare null is not allowed.</dd>
-<dt id="documentedRisk"><code>ea:documentedRisk</code></dt><dd>Every fact is either a value with its source, or null with a typed absence. A bare null is not allowed.</dd>
-<dt id="documentedContext"><code>ea:documentedContext</code></dt><dd>Every fact is either a value with its source, or null with a typed absence. A bare null is not allowed.</dd>
-<dt id="meaningToWorkers"><code>ea:meaningToWorkers</code></dt><dd>Every fact is either a value with its source, or null with a typed absence. A bare null is not allowed.</dd>
-<dt id="linkToPractice"><code>ea:linkToPractice</code></dt><dd>Why this labor belongs to this foodway.</dd>
-</dl>
-<h2>Names (ea:names)</h2>
-<p>Local terms.</p>
-<dl>
-<dt id="language"><code>ea:language</code></dt><dd>String.</dd>
-<dt id="term"><code>ea:term</code></dt><dd>String.</dd>
-<dt id="meaning"><code>ea:meaning</code></dt><dd>String.</dd>
-<dt id="verified"><code>ea:verified</code></dt><dd>When true, ea:source is required.</dd>
-<dt id="source"><code>ea:source</code></dt><dd>One or more ea:id values from ea:sources.</dd>
-</dl>
-<h2>Sources (ea:sources)</h2>
-<p>Every source, by id.</p>
-<dl>
-<dt id="id"><code>ea:id</code></dt><dd>String.</dd>
-<dt id="citation"><code>ea:citation</code></dt><dd>String.</dd>
-<dt id="sourceType"><code>ea:sourceType</code></dt><dd>One of: scholarly, news, survey, archive, oral, author, web, standard.</dd>
-</dl>
-<h2>Claims</h2>
-<p>Every fact is a claim.</p>
-<dl>
-<dt id="value"><code>ea:value</code></dt><dd>The value of a claim, with its source; or null, with a typed absence.</dd>
-<dt id="certainty"><code>ea:certainty</code></dt><dd>One of: measured, estimated, reported, illustrative.</dd>
-<dt id="note"><code>ea:note</code></dt><dd>String.</dd>
-<dt id="absence"><code>ea:absence</code></dt><dd>A typed absence. not_asked: no source examines it. not_recorded: it happened but nobody wrote it down. not_found: searched for and not located; it may exist. lost: once known, now gone. withheld: kept private on purpose, such as sacred or family knowledge. not_applicable: does not apply.</dd>
-</dl>
-<h2>Absence (ea:absence)</h2>
-<p>A typed gap, used when a claim has no value.</p>
-<dl>
-<dt id="reason"><code>ea:reason</code></dt><dd>String.</dd>
-<dt id="lostAt"><code>ea:lostAt</code></dt><dd>String.</dd>
+<dt id="absenceKind"><code>ea:absenceKind</code></dt><dd>The kind of gap. One of:
+not_asked (no source examines it);
+not_recorded (it happened, but nobody wrote it down);
+not_found (searched for and not located; it may exist);
+lost (once known, now gone);
+withheld (kept private on purpose, such as sacred, family or anonymous knowledge);
+not_applicable (does not apply).</dd>
+<dt id="reason"><code>ea:reason</code></dt><dd>The reason, in plain words.</dd>
+<dt id="lostAt"><code>ea:lostAt</code></dt><dd>Where the knowledge was lost, such as a generation.</dd>
 <dt id="searched"><code>ea:searched</code></dt><dd>What was searched, for not_found.</dd>
+</dl>
+
+<h2 id="classes">The record</h2>
+<dl>
+<dt id="Foodway"><code>ea:Foodway</code></dt><dd>The type of every record: <code>"@type": "ea:Foodway"</code>.</dd>
+<dt id="kind"><code>ea:kind</code></dt><dd>The kind of record. One of: recipe, ritual, kitchen, practice, ingredient.</dd>
+<dt id="schemaVersion"><code>ea:schemaVersion</code></dt><dd>The format version, &quot;0.3&quot;.</dd>
+<dt id="place"><code>ea:place</code></dt><dd><em>Claim.</em> Where the practice comes from or is recorded.</dd>
+<dt id="standardRecord"><code>ea:standardRecord</code></dt><dd>What existing formats already hold, such as a Schema.org Recipe with prepTime, kept beside what they leave out.</dd>
+<dt id="authorship"><code>ea:authorship</code></dt><dd>The four acts of narrative authorship.</dd>
+<dt id="steps"><code>ea:steps</code></dt><dd>The steps of the practice, each with its lineage.</dd>
+<dt id="upstreamLabor"><code>ea:upstreamLabor</code></dt><dd>The work that comes before the counter.</dd>
+<dt id="names"><code>ea:names</code></dt><dd>Local terms for the practice and its parts.</dd>
+<dt id="corrections"><code>ea:corrections</code></dt><dd>Claims checked and found wrong, including claims in the author's own post.</dd>
+<dt id="sources"><code>ea:sources</code></dt><dd>Every source the record uses, by id.</dd>
+</dl>
+
+<h2>Authorship (ea:authorship)</h2>
+<dl>
+<dt id="naming"><code>ea:naming</code></dt><dd><em>Claim.</em> Who names the dish or practice, and the names used.</dd>
+<dt id="technique"><code>ea:technique</code></dt><dd><em>Claim.</em> Whose preparation or technique the record gives.</dd>
+<dt id="origin"><code>ea:origin</code></dt><dd><em>Claim.</em> The agricultural or regional origin.</dd>
+<dt id="communalMeaning"><code>ea:communalMeaning</code></dt><dd><em>Claim.</em> What the practice means to the people who share it.</dd>
+</dl>
+
+<h2>Steps (ea:steps)</h2>
+<dl>
+<dt id="position"><code>ea:position</code></dt><dd>The step's number, from 1.</dd>
+<dt id="cue"><code>ea:cue</code></dt><dd><em>Claim.</em> The sign the cook uses to know a step is done, in place of a clock or a measurement.</dd>
+<dt id="ratio"><code>ea:ratio</code></dt><dd>A written ratio and what it really was.</dd>
+<dt id="written"><code>ea:written</code></dt><dd>The ratio as written, such as &quot;70/30&quot;.</dd>
+<dt id="originalForm"><code>ea:originalForm</code></dt><dd><em>Claim.</em> How the ratio was really judged, such as by feel.</dd>
+<dt id="lineage"><code>ea:lineage</code></dt><dd>Who the step came from.</dd>
+</dl>
+
+<h2>Lineage (ea:lineage)</h2>
+<dl>
+<dt id="person"><code>ea:person</code></dt><dd><em>Claim.</em> The person, by name.</dd>
+<dt id="relation"><code>ea:relation</code></dt><dd>Who they are, such as aunt, elder or tapper.</dd>
+<dt id="generation"><code>ea:generation</code></dt><dd><em>Claim.</em> Their generation in the line, from 1.</dd>
+<dt id="learnedBy"><code>ea:learnedBy</code></dt><dd>How the knowledge passed. One of:
+taught (told or shown on purpose);
+watched (learned by observing);
+alongside (learned hands-on, working beside the teacher);
+corrected (learned by being corrected);
+documented (known from a written or recorded source);
+unknown.</dd>
+<dt id="contribution"><code>ea:contribution</code></dt><dd>What this person added or passed on.</dd>
+<dt id="quote"><code>ea:quote</code></dt><dd><em>Claim.</em> Their own words.</dd>
+</dl>
+
+<h2>Upstream labor (ea:upstreamLabor)</h2>
+<dl>
+<dt id="stage"><code>ea:stage</code></dt><dd>The stage of work, such as harvest or gathering fuel.</dd>
+<dt id="who"><code>ea:who</code></dt><dd><em>Claim.</em> Who does the work.</dd>
+<dt id="time"><code>ea:time</code></dt><dd><em>Claim.</em> How long it takes.</dd>
+<dt id="bodyCost"><code>ea:bodyCost</code></dt><dd><em>Claim.</em> What the work costs the body.</dd>
+<dt id="documentedRisk"><code>ea:documentedRisk</code></dt><dd><em>Claim.</em> A documented risk to the worker.</dd>
+<dt id="documentedContext"><code>ea:documentedContext</code></dt><dd><em>Claim.</em> Context that is not a risk to the body, such as scarcity of fuel.</dd>
+<dt id="meaningToWorkers"><code>ea:meaningToWorkers</code></dt><dd><em>Claim.</em> What the work means to the people who do it.</dd>
+<dt id="linkToPractice"><code>ea:linkToPractice</code></dt><dd>Why this labor belongs to this practice.</dd>
+</dl>
+
+<h2>Names (ea:names)</h2>
+<dl>
+<dt id="language"><code>ea:language</code></dt><dd>The language or place.</dd>
+<dt id="term"><code>ea:term</code></dt><dd>The term.</dd>
+<dt id="meaning"><code>ea:meaning</code></dt><dd>What it means.</dd>
+<dt id="verified"><code>ea:verified</code></dt><dd>Whether a source confirms the term. When true, <code>ea:source</code> is required.</dd>
+</dl>
+
+<h2>Corrections (ea:corrections)</h2>
+<dl>
+<dt id="originalClaim"><code>ea:originalClaim</code></dt><dd>The claim as it was made.</dd>
+<dt id="foundIn"><code>ea:foundIn</code></dt><dd>Where the claim appears, by source id.</dd>
+<dt id="finding"><code>ea:finding</code></dt><dd><em>Claim.</em> What the evidence shows.</dd>
+<dt id="action"><code>ea:action</code></dt><dd>What to do. One of: remove, revise, keep_with_note.</dd>
+<dt id="status"><code>ea:status</code></dt><dd>Whether it has been done. One of: open, done.</dd>
+</dl>
+
+<h2>Sources (ea:sources)</h2>
+<dl>
+<dt id="source"><code>ea:source</code></dt><dd>One or more source ids from <code>ea:sources</code>.</dd>
+<dt id="id"><code>ea:id</code></dt><dd>A short id for the source.</dd>
+<dt id="citation"><code>ea:citation</code></dt><dd>The full citation.</dd>
+<dt id="sourceType"><code>ea:sourceType</code></dt><dd>One of: scholarly, news, survey, archive, oral, author, web, standard.</dd>
 </dl>
 <hr>
 <p>License: <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</p>

@@ -1,0 +1,271 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "ea": "https://chicafricanculture.github.io/foodway-record/ns#"
+  },
+  "@type": "ea:Foodway",
+  "ea:schemaVersion": "0.3",
+  "ea:kind": "recipe",
+  "name": "Ugali",
+  "description": "Cornmeal boiled into a firm dough, from East and Southern Africa.",
+  "ea:standardRecord": {
+    "@type": "Recipe",
+    "name": "Ugali",
+    "prepTime": "PT5M",
+    "cookTime": "PT30M",
+    "totalTime": "PT35M",
+    "recipeIngredient": [
+      "4 cups finely ground cornmeal",
+      "8 cups water"
+    ]
+  },
+  "ea:sources": [
+    {
+      "ea:id": "ugali-vs-fufu",
+      "ea:citation": "Newton, I. 2018, updated. \"Ugali vs Fufu: The Real Difference, Plus Both Recipes.\" The African Gourmet.",
+      "url": "https://www.theafricangourmet.com/2018/03/ugali-oo-gahl-ee-recipe.html",
+      "ea:sourceType": "author"
+    },
+    {
+      "ea:id": "wiki-ugali",
+      "ea:citation": "Wikipedia. \"Ugali.\" As cited in Newton 2018.",
+      "url": "https://en.wikipedia.org/wiki/Ugali",
+      "ea:sourceType": "web"
+    },
+    {
+      "ea:id": "ivy-oral",
+      "ea:citation": "Newton, I. 2026. Personal account of learning ugali and fufu.",
+      "ea:sourceType": "oral"
+    },
+    {
+      "ea:id": "fao2011",
+      "ea:citation": "FAO. 2011. The State of Food and Agriculture 2010-11: Women in Agriculture.",
+      "url": "https://fao.org/4/i2050e/i2050e02.pdf",
+      "ea:sourceType": "survey"
+    },
+    {
+      "ea:id": "wb-myths",
+      "ea:citation": "World Bank. Africa Myths and Facts: Women, Agriculture and Work in Africa.",
+      "url": "https://www.worldbank.org/en/programs/africa-myths-and-facts/publication/women-agriculture-and-work-in-africa",
+      "ea:sourceType": "survey"
+    }
+  ],
+  "ea:place": {
+    "ea:value": "East and Southern Africa",
+    "ea:source": "ugali-vs-fufu"
+  },
+  "ea:authorship": {
+    "ea:naming": {
+      "ea:value": "Ugali; also pap, sadza, nsima, papa, posho; obusuma among the Luhya",
+      "ea:source": [
+        "ugali-vs-fufu",
+        "wiki-ugali"
+      ]
+    },
+    "ea:technique": {
+      "ea:value": "the author's recipe",
+      "ea:source": "ugali-vs-fufu"
+    },
+    "ea:origin": {
+      "ea:value": "East and Southern Africa",
+      "ea:source": "ugali-vs-fufu"
+    },
+    "ea:communalMeaning": {
+      "ea:value": null,
+      "ea:absence": {
+        "ea:absenceKind": "not_recorded",
+        "ea:reason": "the post explains what ugali is, not what it means at a particular table"
+      }
+    }
+  },
+  "ea:steps": [
+    {
+      "ea:position": 1,
+      "text": "Boil the water. Pour in the cornmeal slowly, stirring the whole time.",
+      "ea:lineage": [
+        {
+          "ea:person": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "not_recorded",
+              "ea:reason": "her name is not given"
+            }
+          },
+          "ea:relation": "aunt",
+          "ea:generation": {
+            "ea:value": 1,
+            "ea:source": "ivy-oral"
+          },
+          "ea:learnedBy": "alongside",
+          "ea:contribution": "taught hands-on, while she was cooking"
+        },
+        {
+          "ea:person": {
+            "ea:value": "Ivy Newton",
+            "ea:source": "ivy-oral"
+          },
+          "ea:relation": "niece; author",
+          "ea:generation": {
+            "ea:value": 2,
+            "ea:source": "ivy-oral"
+          },
+          "ea:learnedBy": "alongside"
+        }
+      ]
+    },
+    {
+      "ea:position": 2,
+      "text": "Add more cornmeal as needed. Serve warm with stews, greens or beans.",
+      "ea:cue": {
+        "ea:value": "a soft, dough-like texture",
+        "ea:source": "ugali-vs-fufu"
+      },
+      "ea:lineage": [
+        {
+          "ea:person": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "not_recorded",
+              "ea:reason": "her name is not given"
+            }
+          },
+          "ea:relation": "aunt",
+          "ea:generation": {
+            "ea:value": 1,
+            "ea:source": "ivy-oral"
+          },
+          "ea:learnedBy": "alongside",
+          "ea:contribution": "taught hands-on, while she was cooking"
+        },
+        {
+          "ea:person": {
+            "ea:value": "Ivy Newton",
+            "ea:source": "ivy-oral"
+          },
+          "ea:relation": "niece; author",
+          "ea:generation": {
+            "ea:value": 2,
+            "ea:source": "ivy-oral"
+          },
+          "ea:learnedBy": "alongside",
+          "ea:contribution": "wrote the recipe down"
+        }
+      ]
+    }
+  ],
+  "ea:upstreamLabor": [
+    {
+      "ea:stage": "Growing and milling the maize",
+      "ea:who": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_found",
+          "ea:reason": "the post mentions maize farming only in passing",
+          "ea:searched": "Ugali vs Fufu post (2018, updated)"
+        }
+      },
+      "ea:time": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_asked",
+          "ea:reason": "no source in the post examines it"
+        }
+      },
+      "ea:bodyCost": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_asked",
+          "ea:reason": "no source in the post examines it"
+        }
+      },
+      "ea:documentedRisk": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_asked",
+          "ea:reason": "no source in the post examines it"
+        }
+      },
+      "ea:linkToPractice": "Ugali is only cornmeal and water; the meal is the milled crop."
+    },
+    {
+      "ea:stage": "Stirring the pot",
+      "ea:who": {
+        "ea:value": "the cook",
+        "ea:source": "ugali-vs-fufu"
+      },
+      "ea:time": {
+        "ea:value": "30 minutes of continuous stirring, counted as cook time",
+        "ea:source": "ugali-vs-fufu",
+        "ea:certainty": "estimated"
+      },
+      "ea:bodyCost": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_recorded",
+          "ea:reason": "the post does not describe the effort of stirring a stiff dough"
+        }
+      },
+      "ea:documentedRisk": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_asked",
+          "ea:reason": "no source in the post examines it"
+        }
+      },
+      "ea:linkToPractice": "The only labor the recipe's clock does count."
+    }
+  ],
+  "ea:names": [
+    {
+      "ea:language": "South Africa",
+      "ea:term": "pap",
+      "ea:meaning": "ugali",
+      "ea:verified": true,
+      "ea:source": "wiki-ugali"
+    },
+    {
+      "ea:language": "Zimbabwe",
+      "ea:term": "sadza",
+      "ea:meaning": "ugali",
+      "ea:verified": true,
+      "ea:source": "wiki-ugali"
+    },
+    {
+      "ea:language": "Malawi",
+      "ea:term": "nsima",
+      "ea:meaning": "ugali",
+      "ea:verified": true,
+      "ea:source": "wiki-ugali"
+    },
+    {
+      "ea:language": "Lesotho",
+      "ea:term": "papa",
+      "ea:meaning": "ugali",
+      "ea:verified": true,
+      "ea:source": "wiki-ugali"
+    },
+    {
+      "ea:language": "Luhya, Kenya",
+      "ea:term": "obusuma",
+      "ea:meaning": "ugali",
+      "ea:verified": true,
+      "ea:source": "wiki-ugali"
+    }
+  ],
+  "ea:corrections": [
+    {
+      "ea:originalClaim": "60-80% of Africa's calories come from women's hands",
+      "ea:foundIn": "ugali-vs-fufu",
+      "ea:finding": {
+        "ea:value": "No source supports 60-80%. Women's share of agricultural labor runs from 24% in Niger to 56% in Uganda; about 43% across developing countries.",
+        "ea:source": [
+          "wb-myths",
+          "fao2011"
+        ],
+        "ea:certainty": "measured"
+      },
+      "ea:action": "remove",
+      "ea:status": "open"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
     "ea": "https://chicafricanculture.github.io/foodway-record/ns#"
   },
   "@type": "ea:Foodway",
-  "ea:schemaVersion": "0.2",
+  "ea:schemaVersion": "0.3",
   "ea:kind": "kitchen",
   "name": "The Fire Pit: A Mauritian Yard Kitchen",
   "description": "The open foyer of three stones was once the everyday stove.",
@@ -49,7 +49,7 @@
     "ea:communalMeaning": {
       "ea:value": null,
       "ea:absence": {
-        "ea:kind": "not_asked",
+        "ea:absenceKind": "not_asked",
         "ea:reason": "the sources describe tools and work, not what the kitchen meant to those who cooked there"
       }
     }
@@ -72,7 +72,7 @@
           "ea:generation": {
             "ea:value": null,
             "ea:absence": {
-              "ea:kind": "not_recorded",
+              "ea:absenceKind": "not_recorded",
               "ea:reason": "not stated"
             }
           },
@@ -93,7 +93,7 @@
           "ea:person": {
             "ea:value": null,
             "ea:absence": {
-              "ea:kind": "withheld",
+              "ea:absenceKind": "withheld",
               "ea:reason": "study participants are anonymous"
             }
           },
@@ -101,7 +101,7 @@
           "ea:generation": {
             "ea:value": null,
             "ea:absence": {
-              "ea:kind": "not_recorded",
+              "ea:absenceKind": "not_recorded",
               "ea:reason": "not stated"
             }
           },
@@ -122,21 +122,21 @@
       "ea:time": {
         "ea:value": null,
         "ea:absence": {
-          "ea:kind": "not_recorded",
+          "ea:absenceKind": "not_recorded",
           "ea:reason": "no duration given"
         }
       },
       "ea:bodyCost": {
         "ea:value": null,
         "ea:absence": {
-          "ea:kind": "not_asked",
+          "ea:absenceKind": "not_asked",
           "ea:reason": "load carried on the head is described, not measured"
         }
       },
       "ea:documentedRisk": {
         "ea:value": null,
         "ea:absence": {
-          "ea:kind": "not_asked",
+          "ea:absenceKind": "not_asked",
           "ea:reason": "no source examines it"
         }
       },

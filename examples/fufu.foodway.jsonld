@@ -4,144 +4,249 @@
     "ea": "https://chicafricanculture.github.io/foodway-record/ns#"
   },
   "@type": "ea:Foodway",
-  "ea:schemaVersion": "0.2",
+  "ea:schemaVersion": "0.3",
   "ea:kind": "recipe",
   "name": "Fufu",
-  "description": "Pounded cassava and plantain.",
+  "description": "Boiled yam, cassava or plantain, pounded smooth, from West and Central Africa.",
   "ea:standardRecord": {
     "@type": "Recipe",
-    "name": "Fufu",
-    "recipeIngredient": [
-      "Cassava, boiled (about 70%)",
-      "Plantain, boiled (about 30%)"
-    ]
+    "name": "Fufu"
   },
+  "ea:sources": [
+    {
+      "ea:id": "ugali-vs-fufu",
+      "ea:citation": "Newton, I. 2018, updated. \"Ugali vs Fufu: The Real Difference, Plus Both Recipes.\" The African Gourmet.",
+      "url": "https://www.theafricangourmet.com/2018/03/ugali-oo-gahl-ee-recipe.html",
+      "ea:sourceType": "author"
+    },
+    {
+      "ea:id": "wiki-fufu",
+      "ea:citation": "Wikipedia. \"Fufu.\" As cited in Newton 2018.",
+      "url": "https://en.wikipedia.org/wiki/Fufu",
+      "ea:sourceType": "web"
+    },
+    {
+      "ea:id": "ivy-oral",
+      "ea:citation": "Newton, I. 2026. Personal account of learning ugali and fufu.",
+      "ea:sourceType": "oral"
+    },
+    {
+      "ea:id": "fao2011",
+      "ea:citation": "FAO. 2011. The State of Food and Agriculture 2010-11: Women in Agriculture.",
+      "url": "https://fao.org/4/i2050e/i2050e02.pdf",
+      "ea:sourceType": "survey"
+    },
+    {
+      "ea:id": "wb-myths",
+      "ea:citation": "World Bank. Africa Myths and Facts: Women, Agriculture and Work in Africa.",
+      "url": "https://www.worldbank.org/en/programs/africa-myths-and-facts/publication/women-agriculture-and-work-in-africa",
+      "ea:sourceType": "survey"
+    }
+  ],
   "ea:place": {
-    "ea:value": "[region or town]",
-    "ea:source": "author",
-    "ea:note": "placeholder: fill in"
+    "ea:value": "West and Central Africa: Ghana, Nigeria, Sierra Leone, Togo",
+    "ea:source": [
+      "ugali-vs-fufu",
+      "wiki-fufu"
+    ]
   },
   "ea:authorship": {
     "ea:naming": {
-      "ea:value": "Fufu",
-      "ea:source": "author"
+      "ea:value": "Fufu; also foufou, foofoo, fufuo",
+      "ea:source": [
+        "ugali-vs-fufu",
+        "wiki-fufu"
+      ]
     },
     "ea:technique": {
-      "ea:value": "composite, generations 1 to 4",
-      "ea:source": "author",
-      "ea:note": "placeholder lineage"
+      "ea:value": "mortar and pestle, taught by the author; mixer or fufu flour at home",
+      "ea:source": "ugali-vs-fufu"
     },
     "ea:origin": {
-      "ea:value": "[region or town]",
-      "ea:source": "author",
-      "ea:note": "placeholder"
+      "ea:value": "West and Central Africa",
+      "ea:source": "ugali-vs-fufu"
     },
     "ea:communalMeaning": {
       "ea:value": null,
       "ea:absence": {
-        "ea:kind": "not_recorded",
-        "ea:reason": "not yet written down; fill in what fufu means at the family table"
+        "ea:absenceKind": "not_recorded",
+        "ea:reason": "not described in this post"
       }
     }
   },
   "ea:steps": [
     {
       "ea:position": 1,
-      "text": "Boil the cassava and plantain until soft.",
-      "ea:cue": {
-        "ea:value": "A fork slides through with no resistance.",
-        "ea:source": "author"
-      },
+      "text": "Boil the yam, cassava or plantain until soft.",
       "ea:lineage": [
         {
           "ea:person": {
             "ea:value": null,
             "ea:absence": {
-              "ea:kind": "lost",
-              "ea:reason": "name not recorded",
-              "ea:lostAt": "generation 1"
+              "ea:absenceKind": "not_recorded",
+              "ea:reason": "her name is not given"
             }
           },
-          "ea:relation": "great-grandmother",
+          "ea:relation": "aunt",
           "ea:generation": {
             "ea:value": 1,
-            "ea:source": "author"
+            "ea:source": "ivy-oral"
           },
-          "ea:learnedBy": "unknown"
+          "ea:learnedBy": "alongside",
+          "ea:contribution": "taught hands-on, while she was cooking"
+        },
+        {
+          "ea:person": {
+            "ea:value": "Ivy Newton",
+            "ea:source": "ivy-oral"
+          },
+          "ea:relation": "niece; author",
+          "ea:generation": {
+            "ea:value": 2,
+            "ea:source": "ivy-oral"
+          },
+          "ea:learnedBy": "alongside"
         }
       ]
     },
     {
       "ea:position": 2,
-      "text": "Pound together until smooth and elastic.",
-      "ea:ratio": {
-        "ea:written": "70/30",
-        "ea:originalForm": {
-          "ea:value": "judged by feel, not measured",
-          "ea:source": "author"
-        }
-      },
+      "text": "Pound in a mortar until smooth. At home, a stand mixer or fufu flour can stand in.",
       "ea:cue": {
-        "ea:value": "The dough pulls clean from the mortar.",
-        "ea:source": "author"
+        "ea:value": "until smooth",
+        "ea:source": "ugali-vs-fufu"
       },
       "ea:lineage": [
         {
           "ea:person": {
-            "ea:value": "[Name]",
-            "ea:source": "author",
-            "ea:note": "placeholder"
-          },
-          "ea:relation": "grandmother",
-          "ea:generation": {
-            "ea:value": 2,
-            "ea:source": "author"
-          },
-          "ea:learnedBy": "watched",
-          "ea:contribution": "set the cassava-to-plantain balance"
-        },
-        {
-          "ea:person": {
-            "ea:value": "[Name]",
-            "ea:source": "author",
-            "ea:note": "placeholder"
-          },
-          "ea:relation": "mother",
-          "ea:generation": {
-            "ea:value": 3,
-            "ea:source": "author"
-          },
-          "ea:learnedBy": "corrected",
-          "ea:contribution": "riper plantain",
-          "ea:quote": {
             "ea:value": null,
             "ea:absence": {
-              "ea:kind": "not_recorded",
-              "ea:reason": "her words not yet written down"
+              "ea:absenceKind": "not_recorded",
+              "ea:reason": "her name is not given"
             }
-          }
+          },
+          "ea:relation": "aunt",
+          "ea:generation": {
+            "ea:value": 1,
+            "ea:source": "ivy-oral"
+          },
+          "ea:learnedBy": "alongside",
+          "ea:contribution": "taught hands-on, while she was cooking"
         },
         {
           "ea:person": {
             "ea:value": "Ivy Newton",
-            "ea:source": "author"
+            "ea:source": "ivy-oral"
           },
-          "ea:relation": "self",
+          "ea:relation": "niece; author",
           "ea:generation": {
-            "ea:value": 4,
-            "ea:source": "author"
+            "ea:value": 2,
+            "ea:source": "ivy-oral"
           },
-          "ea:learnedBy": "taught",
-          "ea:contribution": "wrote the ratio down"
+          "ea:learnedBy": "alongside",
+          "ea:contribution": "teaches mortar-and-pestle fufu at a community center"
         }
       ]
     }
   ],
-  "ea:sources": [
+  "ea:upstreamLabor": [
     {
-      "ea:id": "author",
-      "ea:citation": "Ivy Newton, family knowledge (placeholders marked)",
-      "ea:sourceType": "oral"
+      "ea:stage": "Pounding",
+      "ea:who": {
+        "ea:value": "the cook; the author when teaching",
+        "ea:source": "ugali-vs-fufu"
+      },
+      "ea:time": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_recorded",
+          "ea:reason": "the post gives no pounding time; the recipe table gives no time for fufu at all"
+        }
+      },
+      "ea:bodyCost": {
+        "ea:value": "the author says hand-pounding \"is some hard work\"",
+        "ea:source": "ugali-vs-fufu",
+        "ea:certainty": "reported"
+      },
+      "ea:documentedRisk": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_asked",
+          "ea:reason": "no source in the post examines it"
+        }
+      },
+      "ea:linkToPractice": "Pounding is what makes it fufu."
+    },
+    {
+      "ea:stage": "Growing and processing cassava, yam or plantain",
+      "ea:who": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_found",
+          "ea:reason": "the post mentions farming only in passing",
+          "ea:searched": "Ugali vs Fufu post (2018, updated)"
+        }
+      },
+      "ea:time": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_asked",
+          "ea:reason": "no source in the post examines it"
+        }
+      },
+      "ea:bodyCost": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_asked",
+          "ea:reason": "no source in the post examines it"
+        }
+      },
+      "ea:documentedRisk": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_asked",
+          "ea:reason": "no source in the post examines it"
+        }
+      }
+    }
+  ],
+  "ea:names": [
+    {
+      "ea:language": "variant spelling",
+      "ea:term": "foufou",
+      "ea:meaning": "fufu",
+      "ea:verified": true,
+      "ea:source": "wiki-fufu"
+    },
+    {
+      "ea:language": "variant spelling",
+      "ea:term": "foofoo",
+      "ea:meaning": "fufu",
+      "ea:verified": true,
+      "ea:source": "wiki-fufu"
+    },
+    {
+      "ea:language": "variant spelling",
+      "ea:term": "fufuo",
+      "ea:meaning": "fufu",
+      "ea:verified": true,
+      "ea:source": "wiki-fufu"
+    }
+  ],
+  "ea:corrections": [
+    {
+      "ea:originalClaim": "60-80% of Africa's calories come from women's hands",
+      "ea:foundIn": "ugali-vs-fufu",
+      "ea:finding": {
+        "ea:value": "No source supports 60-80%. Women's share of agricultural labor runs from 24% in Niger to 56% in Uganda; about 43% across developing countries.",
+        "ea:source": [
+          "wb-myths",
+          "fao2011"
+        ],
+        "ea:certainty": "measured"
+      },
+      "ea:action": "remove",
+      "ea:status": "open"
     }
   ]
 }

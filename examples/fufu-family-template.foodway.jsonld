@@ -1,0 +1,147 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "ea": "https://chicafricanculture.github.io/foodway-record/ns#"
+  },
+  "@type": "ea:Foodway",
+  "ea:schemaVersion": "0.3",
+  "ea:kind": "recipe",
+  "name": "Fufu",
+  "description": "Pounded cassava and plantain.",
+  "ea:standardRecord": {
+    "@type": "Recipe",
+    "name": "Fufu",
+    "recipeIngredient": [
+      "Cassava, boiled (about 70%)",
+      "Plantain, boiled (about 30%)"
+    ]
+  },
+  "ea:place": {
+    "ea:value": "[region or town]",
+    "ea:source": "author",
+    "ea:note": "placeholder: fill in"
+  },
+  "ea:authorship": {
+    "ea:naming": {
+      "ea:value": "Fufu",
+      "ea:source": "author"
+    },
+    "ea:technique": {
+      "ea:value": "composite, generations 1 to 4",
+      "ea:source": "author",
+      "ea:note": "placeholder lineage"
+    },
+    "ea:origin": {
+      "ea:value": "[region or town]",
+      "ea:source": "author",
+      "ea:note": "placeholder"
+    },
+    "ea:communalMeaning": {
+      "ea:value": null,
+      "ea:absence": {
+        "ea:absenceKind": "not_recorded",
+        "ea:reason": "not yet written down; fill in what fufu means at the family table"
+      }
+    }
+  },
+  "ea:steps": [
+    {
+      "ea:position": 1,
+      "text": "Boil the cassava and plantain until soft.",
+      "ea:cue": {
+        "ea:value": "A fork slides through with no resistance.",
+        "ea:source": "author"
+      },
+      "ea:lineage": [
+        {
+          "ea:person": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "lost",
+              "ea:reason": "name not recorded",
+              "ea:lostAt": "generation 1"
+            }
+          },
+          "ea:relation": "great-grandmother",
+          "ea:generation": {
+            "ea:value": 1,
+            "ea:source": "author"
+          },
+          "ea:learnedBy": "unknown"
+        }
+      ]
+    },
+    {
+      "ea:position": 2,
+      "text": "Pound together until smooth and elastic.",
+      "ea:ratio": {
+        "ea:written": "70/30",
+        "ea:originalForm": {
+          "ea:value": "judged by feel, not measured",
+          "ea:source": "author"
+        }
+      },
+      "ea:cue": {
+        "ea:value": "The dough pulls clean from the mortar.",
+        "ea:source": "author"
+      },
+      "ea:lineage": [
+        {
+          "ea:person": {
+            "ea:value": "[Name]",
+            "ea:source": "author",
+            "ea:note": "placeholder"
+          },
+          "ea:relation": "grandmother",
+          "ea:generation": {
+            "ea:value": 2,
+            "ea:source": "author"
+          },
+          "ea:learnedBy": "watched",
+          "ea:contribution": "set the cassava-to-plantain balance"
+        },
+        {
+          "ea:person": {
+            "ea:value": "[Name]",
+            "ea:source": "author",
+            "ea:note": "placeholder"
+          },
+          "ea:relation": "mother",
+          "ea:generation": {
+            "ea:value": 3,
+            "ea:source": "author"
+          },
+          "ea:learnedBy": "corrected",
+          "ea:contribution": "riper plantain",
+          "ea:quote": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "not_recorded",
+              "ea:reason": "her words not yet written down"
+            }
+          }
+        },
+        {
+          "ea:person": {
+            "ea:value": "Ivy Newton",
+            "ea:source": "author"
+          },
+          "ea:relation": "self",
+          "ea:generation": {
+            "ea:value": 4,
+            "ea:source": "author"
+          },
+          "ea:learnedBy": "taught",
+          "ea:contribution": "wrote the ratio down"
+        }
+      ]
+    }
+  ],
+  "ea:sources": [
+    {
+      "ea:id": "author",
+      "ea:citation": "Ivy Newton, family knowledge (placeholders marked)",
+      "ea:sourceType": "oral"
+    }
+  ]
+}

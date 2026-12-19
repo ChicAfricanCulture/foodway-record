@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://chicafricanculture.github.io/foodway-record/schema/foodway-record-0.2.schema.json",
-  "title": "Foodway Record (Edible Archives) v0.2",
+  "$id": "https://chicafricanculture.github.io/foodway-record/schema/foodway-record-0.3.schema.json",
+  "title": "Foodway Record (Edible Archives) v0.3",
   "description": "A record of a food practice that keeps who spoke, who taught and who worked, and says why when any of these is missing.",
   "type": "object",
   "required": [
@@ -25,7 +25,7 @@
       ]
     },
     "ea:schemaVersion": {
-      "const": "0.2"
+      "const": "0.3"
     },
     "name": {
       "type": "string"
@@ -221,6 +221,44 @@
           }
         }
       }
+    },
+    "ea:corrections": {
+      "description": "Claims a record has checked and found wrong, including claims in the author's own post.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ea:originalClaim",
+          "ea:foundIn",
+          "ea:finding",
+          "ea:action",
+          "ea:status"
+        ],
+        "properties": {
+          "ea:originalClaim": {
+            "type": "string"
+          },
+          "ea:foundIn": {
+            "$ref": "#/$defs/sourceRef"
+          },
+          "ea:finding": {
+            "$ref": "#/$defs/claim"
+          },
+          "ea:action": {
+            "enum": [
+              "remove",
+              "revise",
+              "keep_with_note"
+            ]
+          },
+          "ea:status": {
+            "enum": [
+              "open",
+              "done"
+            ]
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -242,21 +280,10 @@
     "absence": {
       "type": "object",
       "required": [
-        "ea:kind",
+        "ea:absenceKind",
         "ea:reason"
       ],
       "properties": {
-        "ea:kind": {
-          "enum": [
-            "not_asked",
-            "not_recorded",
-            "not_found",
-            "lost",
-            "withheld",
-            "not_applicable"
-          ],
-          "description": "not_asked: no source examines it. not_recorded: it happened but nobody wrote it down. not_found: searched for and not located; it may exist. lost: once known, now gone. withheld: kept private on purpose, such as sacred or family knowledge. not_applicable: does not apply."
-        },
         "ea:reason": {
           "type": "string"
         },
@@ -266,6 +293,17 @@
         "ea:searched": {
           "type": "string",
           "description": "What was searched, for not_found."
+        },
+        "ea:absenceKind": {
+          "enum": [
+            "not_asked",
+            "not_recorded",
+            "not_found",
+            "lost",
+            "withheld",
+            "not_applicable"
+          ],
+          "description": "not_asked: no source examines it. not_recorded: it happened but nobody wrote it down. not_found: searched for and not located; it may exist. lost: once known, now gone. withheld: kept private on purpose, such as sacred or family knowledge. not_applicable: does not apply."
         }
       }
     },
@@ -342,10 +380,12 @@
           "enum": [
             "taught",
             "watched",
+            "alongside",
             "corrected",
             "documented",
             "unknown"
-          ]
+          ],
+          "description": "taught: told or shown on purpose. watched: learned by observing. alongside: learned hands-on, working beside the teacher as they cooked. corrected: learned by being corrected. documented: known from a written or recorded source. unknown: not known."
         },
         "ea:contribution": {
           "type": "string"

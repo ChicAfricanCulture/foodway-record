@@ -1,6 +1,6 @@
 # Foodway Record
 
-**Status: draft 0.2. Not yet stable.** Version 1.0 will follow a pilot on posts from [The African Gourmet](https://www.theafricangourmet.com).
+**Status: draft 0.3. Not yet stable.** Version 1.0 will follow a pilot on posts from [The African Gourmet](https://www.theafricangourmet.com).
 
 A Foodway Record is a structured record of an African food practice that keeps what recipe formats leave out: who spoke for the practice, who taught it, and who worked for it. When any of these is missing, the record says why.
 
@@ -21,12 +21,12 @@ Every fact is either a value with its source:
 or `null` with a typed absence:
 
 ```json
-{ "ea:value": null, "ea:absence": { "ea:kind": "not_asked", "ea:reason": "no study times this work in Senegal" } }
+{ "ea:value": null, "ea:absence": { "ea:absenceKind": "not_asked", "ea:reason": "no study times this work in Senegal" } }
 ```
 
 A bare `null` fails validation. A gap in the record has to say what kind of gap it is.
 
-## Kinds of absence
+## Kinds of absence (`ea:absenceKind`)
 
 | Kind | Meaning |
 | --- | --- |
@@ -46,24 +46,31 @@ A bare `null` fails validation. A gap in the record has to say what kind of gap 
 | `ea:steps` + `ea:lineage` | Who gave each step, which generation, how it was learned |
 | `ea:upstreamLabor` | Who worked before the counter, how long, the cost to the body, risk, and what the work means to the workers |
 | `ea:names` | Local terms; `ea:verified: true` requires a source |
+| `ea:corrections` | Claims checked and found wrong, including in the author's own post, and what to do about them |
 | `ea:sources` | Every source, by id, with its type |
+
+In a lineage, `ea:learnedBy` is one of: `taught`, `watched`, `alongside` (hands-on, working beside the teacher), `corrected`, `documented`, `unknown`.
 
 A claim with a value can carry `ea:certainty`: `measured`, `estimated`, `reported` or `illustrative`.
 
 ## Files
 
 ```
-schema/foodway-record-0.2.schema.json   the format (JSON Schema 2020-12)
+schema/foodway-record-0.3.schema.json   the format (JSON Schema 2020-12)
+ns.html                                 the list of terms
 examples/                               example records
 tools/validate.py                       checks records against the schema
 ```
 
 Examples:
 
-- `fufu.foodway.jsonld`: recipe (family placeholders marked)
+- `ugali.foodway.jsonld`: recipe
+- `fufu.foodway.jsonld`: recipe
+- `shea-butter.foodway.jsonld`: ingredient
 - `palm-wine-libation.foodway.jsonld`: ritual
 - `fire-pit-kitchen.foodway.jsonld`: kitchen
 - `bissap-labor.foodway.jsonld`: upstream labor
+- `fufu-family-template.foodway.jsonld`: a template for family lineage (placeholders marked)
 
 ## Check a record
 

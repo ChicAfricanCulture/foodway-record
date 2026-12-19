@@ -1,0 +1,214 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "ea": "https://chicafricanculture.github.io/foodway-record/ns#"
+  },
+  "@type": "ea:Foodway",
+  "ea:schemaVersion": "0.3",
+  "ea:kind": "ingredient",
+  "name": "Edible shea butter",
+  "description": "Fat from the nut of the shea tree (Vitellaria paradoxa), used for cooking across West Africa.",
+  "ea:standardRecord": {
+    "@type": "Recipe",
+    "name": "Shea Butter Coconut Curry Mixed Nuts",
+    "recipeIngredient": [
+      "2 tbsp food-grade raw shea butter",
+      "2 cups walnut halves",
+      "1 cup almonds",
+      "1/2 cup sweet flaked coconut (optional)",
+      "1 tsp Worcestershire sauce",
+      "1 tsp chili powder",
+      "1 tsp curry powder",
+      "1/2 tsp garlic salt",
+      "1/2 tsp cayenne"
+    ]
+  },
+  "ea:sources": [
+    {
+      "ea:id": "shea-post",
+      "ea:citation": "Newton, I. 2018, updated. \"Better Cooking with Shea Butter.\" The African Gourmet.",
+      "url": "https://www.theafricangourmet.com/2018/02/better-cooking-with-shea-butter.html",
+      "ea:sourceType": "author"
+    },
+    {
+      "ea:id": "gsa",
+      "ea:citation": "Global Shea Alliance, as cited in Newton 2018.",
+      "ea:sourceType": "web"
+    },
+    {
+      "ea:id": "gallagher2016",
+      "ea:citation": "Gallagher, D. E. et al. 2016. Journal of Ethnobiology. As cited in Newton 2018.",
+      "ea:sourceType": "scholarly"
+    },
+    {
+      "ea:id": "orias",
+      "ea:citation": "UC Berkeley ORIAS, on Ibn Battuta's travels. As cited in Newton 2018.",
+      "ea:sourceType": "web"
+    },
+    {
+      "ea:id": "faostat2024",
+      "ea:citation": "FAOSTAT 2024, as cited in Newton 2018.",
+      "ea:sourceType": "survey"
+    },
+    {
+      "ea:id": "womens-gold",
+      "ea:citation": "Newton, I. 2014. \"Women's Gold aka Shea Butter.\" The African Gourmet.",
+      "url": "https://www.theafricangourmet.com/2014/02/womens-gold-aka-shea-butter.html",
+      "ea:sourceType": "author"
+    },
+    {
+      "ea:id": "fao2011",
+      "ea:citation": "FAO. 2011. The State of Food and Agriculture 2010-11: Women in Agriculture.",
+      "url": "https://fao.org/4/i2050e/i2050e02.pdf",
+      "ea:sourceType": "survey"
+    },
+    {
+      "ea:id": "wb-myths",
+      "ea:citation": "World Bank. Africa Myths and Facts: Women, Agriculture and Work in Africa.",
+      "url": "https://www.worldbank.org/en/programs/africa-myths-and-facts/publication/women-agriculture-and-work-in-africa",
+      "ea:sourceType": "survey"
+    }
+  ],
+  "ea:place": {
+    "ea:value": "West African savanna; production figures for Nigeria",
+    "ea:source": [
+      "shea-post",
+      "faostat2024"
+    ]
+  },
+  "ea:authorship": {
+    "ea:naming": {
+      "ea:value": "shea butter; \"Women's Gold\"",
+      "ea:source": [
+        "shea-post",
+        "womens-gold"
+      ],
+      "ea:note": "no local-language name appears in the post"
+    },
+    "ea:technique": {
+      "ea:value": "the author's recipe; processing described only in general",
+      "ea:source": "shea-post"
+    },
+    "ea:origin": {
+      "ea:value": "shea nuts processed at Kirikongo, present-day Burkina Faso, by about AD 100; described in the Mali Empire by Ibn Battuta in the 14th century",
+      "ea:source": [
+        "gallagher2016",
+        "orias"
+      ],
+      "ea:certainty": "reported"
+    },
+    "ea:communalMeaning": {
+      "ea:value": "once one product for cooking, skin, medicine and lamp fuel; now split by global markets into food-grade and cosmetic",
+      "ea:source": "shea-post",
+      "ea:certainty": "reported"
+    }
+  },
+  "ea:upstreamLabor": [
+    {
+      "ea:stage": "Collecting shea nuts",
+      "ea:who": {
+        "ea:value": "women; about 16 million earn income from collecting and processing shea",
+        "ea:source": [
+          "shea-post",
+          "gsa"
+        ],
+        "ea:certainty": "reported"
+      },
+      "ea:time": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_found",
+          "ea:reason": "no collecting time is given",
+          "ea:searched": "shea butter post (2018, updated)"
+        }
+      },
+      "ea:bodyCost": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_asked",
+          "ea:reason": "no source in the post examines it"
+        }
+      },
+      "ea:documentedRisk": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_asked",
+          "ea:reason": "no source in the post examines it"
+        }
+      },
+      "ea:documentedContext": {
+        "ea:value": "a shea tree takes 15 to 20 years to bear its first fruit",
+        "ea:source": "shea-post",
+        "ea:certainty": "reported"
+      },
+      "ea:meaningToWorkers": {
+        "ea:value": "called \"Women's Gold\" for its economic value to women",
+        "ea:source": "womens-gold",
+        "ea:certainty": "reported",
+        "ea:note": "a name given by others; women's own words are not recorded"
+      },
+      "ea:linkToPractice": "Every spoonful of shea in the recipe begins with nuts gathered by hand."
+    },
+    {
+      "ea:stage": "Processing: crushing, grinding and extracting the butter",
+      "ea:who": {
+        "ea:value": "women",
+        "ea:source": [
+          "shea-post",
+          "gsa"
+        ],
+        "ea:certainty": "reported"
+      },
+      "ea:time": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_found",
+          "ea:reason": "no processing time is given",
+          "ea:searched": "shea butter post (2018, updated)"
+        }
+      },
+      "ea:bodyCost": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_asked",
+          "ea:reason": "no source in the post examines it"
+        }
+      },
+      "ea:documentedRisk": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_asked",
+          "ea:reason": "no source in the post examines it"
+        }
+      },
+      "ea:documentedContext": {
+        "ea:value": "done by hand or by machine",
+        "ea:source": "shea-post"
+      },
+      "ea:meaningToWorkers": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_recorded",
+          "ea:reason": "no shea processor is quoted"
+        }
+      }
+    }
+  ],
+  "ea:names": [],
+  "ea:corrections": [
+    {
+      "ea:originalClaim": "60-80% of Africa's calories come from women's hands",
+      "ea:foundIn": "shea-post",
+      "ea:finding": {
+        "ea:value": "No source supports 60-80%. Women's share of agricultural labor runs from 24% in Niger to 56% in Uganda; about 43% across developing countries.",
+        "ea:source": [
+          "wb-myths",
+          "fao2011"
+        ],
+        "ea:certainty": "measured"
+      },
+      "ea:action": "remove",
+      "ea:status": "open"
+    }
+  ]
+}

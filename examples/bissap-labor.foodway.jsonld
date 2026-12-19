@@ -4,7 +4,7 @@
     "ea": "https://chicafricanculture.github.io/foodway-record/ns#"
   },
   "@type": "ea:Foodway",
-  "ea:schemaVersion": "0.2",
+  "ea:schemaVersion": "0.3",
   "ea:kind": "recipe",
   "name": "Bissap (hibiscus drink), Senegal",
   "description": "The upstream labor that the recipe's prep time leaves out.",
@@ -80,7 +80,7 @@
     "ea:communalMeaning": {
       "ea:value": null,
       "ea:absence": {
-        "ea:kind": "not_found",
+        "ea:absenceKind": "not_found",
         "ea:reason": "'national drink' is a popular label, not a documented status",
         "ea:searched": "sources gathered for this paper"
       }
@@ -92,7 +92,7 @@
       "ea:who": {
         "ea:value": null,
         "ea:absence": {
-          "ea:kind": "not_found",
+          "ea:absenceKind": "not_found",
           "ea:reason": "no Senegal source names who does this work",
           "ea:searched": "sources gathered for this paper"
         }
@@ -100,14 +100,14 @@
       "ea:time": {
         "ea:value": null,
         "ea:absence": {
-          "ea:kind": "not_asked",
+          "ea:absenceKind": "not_asked",
           "ea:reason": "no study times this work in Senegal"
         }
       },
       "ea:bodyCost": {
         "ea:value": null,
         "ea:absence": {
-          "ea:kind": "not_asked",
+          "ea:absenceKind": "not_asked",
           "ea:reason": "no study examines it"
         }
       },
@@ -141,7 +141,7 @@
       "ea:meaningToWorkers": {
         "ea:value": null,
         "ea:absence": {
-          "ea:kind": "not_asked",
+          "ea:absenceKind": "not_asked",
           "ea:reason": "the record measures labor, not what it means to those who do it"
         }
       }
@@ -155,21 +155,21 @@
       "ea:time": {
         "ea:value": null,
         "ea:absence": {
-          "ea:kind": "not_asked",
+          "ea:absenceKind": "not_asked",
           "ea:reason": "not timed in Senegal; timed studies exist only for Kenya (wallace2017) and India (dange2024)"
         }
       },
       "ea:bodyCost": {
         "ea:value": null,
         "ea:absence": {
-          "ea:kind": "not_asked",
+          "ea:absenceKind": "not_asked",
           "ea:reason": "no study examines it"
         }
       },
       "ea:documentedRisk": {
         "ea:value": null,
         "ea:absence": {
-          "ea:kind": "not_found",
+          "ea:absenceKind": "not_found",
           "ea:reason": "no Senegal source on injury during harvest or coring",
           "ea:searched": "sources gathered for this paper"
         }
@@ -185,7 +185,7 @@
       "ea:meaningToWorkers": {
         "ea:value": null,
         "ea:absence": {
-          "ea:kind": "not_asked",
+          "ea:absenceKind": "not_asked",
           "ea:reason": "the record measures labor, not what it means to those who do it"
         }
       }
@@ -209,7 +209,7 @@
       "ea:bodyCost": {
         "ea:value": null,
         "ea:absence": {
-          "ea:kind": "not_found",
+          "ea:absenceKind": "not_found",
           "ea:reason": "no Senegal source on injury during collection",
           "ea:searched": "sources gathered for this paper"
         }
@@ -217,7 +217,7 @@
       "ea:documentedRisk": {
         "ea:value": null,
         "ea:absence": {
-          "ea:kind": "not_found",
+          "ea:absenceKind": "not_found",
           "ea:reason": "no Senegal source on injury or sexual violence during collection",
           "ea:searched": "sources gathered for this paper"
         }
@@ -230,7 +230,7 @@
       "ea:meaningToWorkers": {
         "ea:value": null,
         "ea:absence": {
-          "ea:kind": "not_asked",
+          "ea:absenceKind": "not_asked",
           "ea:reason": "the record measures labor, not what it means to those who do it"
         }
       },
