@@ -1,0 +1,240 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "ea": "https://chicafricanculture.github.io/foodway-record/ns#"
+  },
+  "@type": "ea:Foodway",
+  "ea:schemaVersion": "0.2",
+  "ea:kind": "recipe",
+  "name": "Bissap (hibiscus drink), Senegal",
+  "description": "The upstream labor that the recipe's prep time leaves out.",
+  "ea:standardRecord": {
+    "@type": "Recipe",
+    "name": "Bissap",
+    "prepTime": "PT10M"
+  },
+  "ea:sources": [
+    {
+      "ea:id": "ivy-bissap",
+      "ea:citation": "Newton, I. \"The Unseen Hands Behind a Cup of Hibiscus Tea, Plus a Bissap Recipe.\" The African Gourmet.",
+      "ea:sourceType": "author"
+    },
+    {
+      "ea:id": "fruits2009",
+      "ea:citation": "[Authors]. 2009. Fruits. doi:10.1051/fruits/2009006",
+      "ea:sourceType": "scholarly"
+    },
+    {
+      "ea:id": "chippaux2005",
+      "ea:citation": "Chippaux et al. 2005. Bulletin de la Société de Pathologie Exotique 98(4):277-282.",
+      "ea:sourceType": "scholarly"
+    },
+    {
+      "ea:id": "ansd2023",
+      "ea:citation": "ANSD. 2023. ENETS 2021 (national time-use survey).",
+      "ea:sourceType": "survey"
+    },
+    {
+      "ea:id": "wb2018",
+      "ea:citation": "World Bank. 2018. PAD2763, Senegal Rural Water Supply and Sanitation Project, p. 31.",
+      "ea:sourceType": "survey"
+    },
+    {
+      "ea:id": "gonzalez2001",
+      "ea:citation": "Gonzalez. 2001. Climate Research 17(2):217-228. doi:10.3354/cr017217",
+      "ea:sourceType": "scholarly"
+    },
+    {
+      "ea:id": "plotto2004",
+      "ea:citation": "Plotto, A. 2004. Hibiscus: Post-Production Management for Improved Market Access. FAO, p. 13.",
+      "ea:sourceType": "scholarly"
+    },
+    {
+      "ea:id": "wallace2017",
+      "ea:citation": "Wallace, M. 2017. Capstone report, International Agricultural Development, UC Davis.",
+      "ea:sourceType": "scholarly"
+    },
+    {
+      "ea:id": "dange2024",
+      "ea:citation": "Dange et al. 2024. Int. J. Advanced Biochemistry Research 8(5):1012-1015.",
+      "ea:sourceType": "scholarly"
+    }
+  ],
+  "ea:place": {
+    "ea:value": "Senegal: Kaolack, Diourbel, Thiès, Saint-Louis, Louga",
+    "ea:source": "fruits2009"
+  },
+  "ea:authorship": {
+    "ea:naming": {
+      "ea:value": "Bissap",
+      "ea:source": "ivy-bissap"
+    },
+    "ea:technique": {
+      "ea:value": "the author's recipe",
+      "ea:source": "ivy-bissap"
+    },
+    "ea:origin": {
+      "ea:value": "main growing areas in Senegal",
+      "ea:source": "fruits2009"
+    },
+    "ea:communalMeaning": {
+      "ea:value": null,
+      "ea:absence": {
+        "ea:kind": "not_found",
+        "ea:reason": "'national drink' is a popular label, not a documented status",
+        "ea:searched": "sources gathered for this paper"
+      }
+    }
+  },
+  "ea:upstreamLabor": [
+    {
+      "ea:stage": "Land clearing, planting, weeding",
+      "ea:who": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:kind": "not_found",
+          "ea:reason": "no Senegal source names who does this work",
+          "ea:searched": "sources gathered for this paper"
+        }
+      },
+      "ea:time": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:kind": "not_asked",
+          "ea:reason": "no study times this work in Senegal"
+        }
+      },
+      "ea:bodyCost": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:kind": "not_asked",
+          "ea:reason": "no study examines it"
+        }
+      },
+      "ea:documentedRisk": {
+        "ea:value": {
+          "risk": "snakebite during agricultural work",
+          "data": [
+            {
+              "site": "Nioro du Rip (Kaolack)",
+              "incidencePer100k": 304,
+              "mortalityPer100k": 3.6
+            },
+            {
+              "site": "Thiès",
+              "incidencePer100k": 43,
+              "mortalityPer100k": 1.8
+            },
+            {
+              "site": "Niakhar (Fatick)",
+              "incidencePer100k": 23,
+              "mortalityPer100k": 1.8,
+              "sexRatioMaleToFemale": "1.8:1",
+              "placeNote": "Fatick is outside the five main areas in Fruits 2009; keep only if argued as Groundnut Basin bissap country"
+            }
+          ]
+        },
+        "ea:source": "chippaux2005",
+        "ea:certainty": "measured",
+        "ea:note": "authors state true incidence is largely underestimated; risk falls on men and women"
+      },
+      "ea:meaningToWorkers": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:kind": "not_asked",
+          "ea:reason": "the record measures labor, not what it means to those who do it"
+        }
+      }
+    },
+    {
+      "ea:stage": "Harvest, coring, drying",
+      "ea:who": {
+        "ea:value": "women (harvest); women and children (coring)",
+        "ea:source": "fruits2009"
+      },
+      "ea:time": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:kind": "not_asked",
+          "ea:reason": "not timed in Senegal; timed studies exist only for Kenya (wallace2017) and India (dange2024)"
+        }
+      },
+      "ea:bodyCost": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:kind": "not_asked",
+          "ea:reason": "no study examines it"
+        }
+      },
+      "ea:documentedRisk": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:kind": "not_found",
+          "ea:reason": "no Senegal source on injury during harvest or coring",
+          "ea:searched": "sources gathered for this paper"
+        }
+      },
+      "ea:documentedContext": {
+        "ea:value": "author's estimate: about 95 minutes of hand labor per pound of dried hibiscus; all harvesting is done by hand",
+        "ea:source": [
+          "ivy-bissap",
+          "plotto2004"
+        ],
+        "ea:certainty": "illustrative"
+      },
+      "ea:meaningToWorkers": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:kind": "not_asked",
+          "ea:reason": "the record measures labor, not what it means to those who do it"
+        }
+      }
+    },
+    {
+      "ea:stage": "Household water and fuel",
+      "ea:who": {
+        "ea:value": "women; in the Groundnut Basin, 88% of adult women and 41% of young girls collect water, against 18% of boys",
+        "ea:source": "wb2018",
+        "ea:certainty": "measured"
+      },
+      "ea:time": {
+        "ea:value": {
+          "ruralWomenMinutesPerDay": 25,
+          "ruralMenMinutesPerDay": 5
+        },
+        "ea:source": "ansd2023",
+        "ea:certainty": "measured",
+        "ea:note": "water and fuel combined; per person per day, not per batch; cannot be added to the recipe's clock"
+      },
+      "ea:bodyCost": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:kind": "not_found",
+          "ea:reason": "no Senegal source on injury during collection",
+          "ea:searched": "sources gathered for this paper"
+        }
+      },
+      "ea:documentedRisk": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:kind": "not_found",
+          "ea:reason": "no Senegal source on injury or sexual violence during collection",
+          "ea:searched": "sources gathered for this paper"
+        }
+      },
+      "ea:documentedContext": {
+        "ea:value": "firewood use exceeded shrub production on over 90% of land in northwest Senegal (1993)",
+        "ea:source": "gonzalez2001",
+        "ea:certainty": "measured"
+      },
+      "ea:meaningToWorkers": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:kind": "not_asked",
+          "ea:reason": "the record measures labor, not what it means to those who do it"
+        }
+      },
+      "ea:linkToPractice": "Bissap is made with water, and heated in many versions; the household's water and fuel supply it. [Confirm against the author's recipe.]"
+    }
+  ]
+}

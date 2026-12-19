@@ -1,0 +1,360 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "ea": "https://chicafricanculture.github.io/foodway-record/ns#"
+  },
+  "@type": "ea:Foodway",
+  "ea:schemaVersion": "0.2",
+  "ea:kind": "ritual",
+  "name": "Palm Wine Libation",
+  "description": "The first palm wine from a newly tapped gourd is poured onto bare earth for the ancestors before the living drink.",
+  "ea:place": {
+    "ea:value": "West and Central Africa; accounts from Ghana and Nigeria",
+    "ea:source": [
+      "graphic2025",
+      "voa2021",
+      "bartle",
+      "mcdowell"
+    ]
+  },
+  "ea:sources": [
+    {
+      "ea:id": "graphic2025",
+      "ea:citation": "Apprey-Akuapem, G. 2025. \"40 Years of Palm Wine Tapping: Wisdom Appah Explains Process.\" Graphic Online, Feb 19.",
+      "url": "https://www.graphic.com.gh/lifestyle/life/40-years-of-palm-wine-tapping-wisdom-appah-explains-process.html",
+      "ea:sourceType": "news"
+    },
+    {
+      "ea:id": "voa2021",
+      "ea:citation": "AFP. 2021. \"Nigeria's Palm Wine Tappers Face Uphill Task.\" Voice of America, Oct 19.",
+      "url": "https://www.voanews.com/a/nigeria-palm-wine-tappers-face-uphill-task/6270483.html",
+      "ea:sourceType": "news"
+    },
+    {
+      "ea:id": "bartle",
+      "ea:citation": "Bartle, P. Akan Studies (palm wine, calabash, ancestors).",
+      "url": "https://cec.vcn.bc.ca/rdi/kw-abes.htm",
+      "ea:sourceType": "web"
+    },
+    {
+      "ea:id": "bartle-anc",
+      "ea:citation": "Bartle, P. Akan Studies: ancestors.",
+      "url": "https://cec.vcn.bc.ca/rdi/kw-anc.htm",
+      "ea:sourceType": "web"
+    },
+    {
+      "ea:id": "mcdowell",
+      "ea:citation": "McDowell, J. H. Text of a Ga libation, Oshieye, Ghana, 1987-88.",
+      "url": "https://blogs.iu.edu/jholmesmcd/?p=76",
+      "ea:sourceType": "archive"
+    },
+    {
+      "ea:id": "usc2020",
+      "ea:citation": "USC Digital Folklore Archives. 2020. \"Libation: Folk Religious Practice.\"",
+      "url": "https://folklore.usc.edu/?p=49697",
+      "ea:sourceType": "archive"
+    },
+    {
+      "ea:id": "ayim",
+      "ea:citation": "Ayim-Aboagye, D. \"Art, Music and Religious Experience in Libation Pouring of Akan Religion.\"",
+      "url": "https://journal.fi/scripta/article/view/67221/27519",
+      "ea:sourceType": "scholarly"
+    },
+    {
+      "ea:id": "vdgeest",
+      "ea:citation": "van der Geest, S. \"The Performativity of Akan Libations: A Comment.\"",
+      "url": "https://www.sjaakvandergeest.socsci.uva.nl/pdf/ghana/libationsx.pdf",
+      "ea:sourceType": "scholarly"
+    },
+    {
+      "ea:id": "ar",
+      "ea:citation": "Approaching Religion article on libation in Ghana.",
+      "url": "https://journal.fi/ar/article/view/112833/73099",
+      "ea:sourceType": "scholarly"
+    },
+    {
+      "ea:id": "rr",
+      "ea:citation": "Research Review (Univ. of Ghana), libation in highlife songs.",
+      "url": "https://d.lib.msu.edu/asrvns/181/OBJ/download",
+      "ea:sourceType": "scholarly"
+    },
+    {
+      "ea:id": "nnewi",
+      "ea:citation": "Nnewi City. \"Why People Pour Drink on the Ground.\"",
+      "url": "https://nnewicity.com/xnsc",
+      "ea:sourceType": "web"
+    },
+    {
+      "ea:id": "jrhr",
+      "ea:citation": "Journal of Religion and Human Relations, on Nkwu Elu.",
+      "url": "https://ajol.info/index.php/jrhr/article/view/119665/109125",
+      "ea:sourceType": "scholarly"
+    },
+    {
+      "ea:id": "ileoro",
+      "ea:citation": "Ilé Oro. \"The Sacred Art of Pouring Libation in Yorùbá and Diasporic Orisha Traditions.\"",
+      "url": "https://www.ileoro.org/post/a-guide-to-pouring-libation-in-yorùbá-tradition",
+      "ea:sourceType": "web"
+    },
+    {
+      "ea:id": "wiki-pw",
+      "ea:citation": "Wikipedia. \"Palm wine.\"",
+      "url": "https://en.wikipedia.org/wiki/Palm_wine",
+      "ea:sourceType": "web"
+    }
+  ],
+  "ea:authorship": {
+    "ea:naming": {
+      "ea:value": "terms kept only where a source confirms them",
+      "ea:source": [
+        "ar",
+        "rr",
+        "bartle-anc",
+        "nnewi",
+        "jrhr",
+        "ileoro",
+        "wiki-pw"
+      ]
+    },
+    "ea:technique": {
+      "ea:value": "composite of named or described officiants in Ghana and Nigeria",
+      "ea:source": [
+        "bartle",
+        "mcdowell",
+        "usc2020",
+        "ayim",
+        "vdgeest"
+      ]
+    },
+    "ea:origin": {
+      "ea:value": "West and Central Africa",
+      "ea:source": [
+        "wiki-pw"
+      ]
+    },
+    "ea:communalMeaning": {
+      "ea:value": "keeping the dead among the living by calling their names",
+      "ea:source": [
+        "usc2020",
+        "ayim"
+      ]
+    }
+  },
+  "ea:upstreamLabor": [
+    {
+      "ea:stage": "Tapping the palm",
+      "ea:who": {
+        "ea:value": "Wisdom Appah (Nana Pobi), 63, Akuapem Ayim, Ghana, taught by his grandfather; Wilson Ovwiroro, 50, Sapele, Nigeria, taught by his father",
+        "ea:source": [
+          "graphic2025",
+          "voa2021"
+        ]
+      },
+      "ea:time": {
+        "ea:value": "Ovwiroro: every morning, by canoe into the rainforest",
+        "ea:source": "voa2021",
+        "ea:certainty": "reported"
+      },
+      "ea:bodyCost": {
+        "ea:value": "Ovwiroro: \"I won't allow my children to do the work because it is too strong.\"",
+        "ea:source": "voa2021",
+        "ea:certainty": "reported"
+      },
+      "ea:documentedRisk": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:kind": "not_found",
+          "ea:reason": "no injury figures for tappers located",
+          "ea:searched": "Graphic 2025, VOA 2021"
+        }
+      },
+      "ea:meaningToWorkers": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:kind": "not_asked",
+          "ea:reason": "neither article asks what tapping means to the tapper"
+        }
+      },
+      "ea:linkToPractice": "The libation is poured from wine someone climbed for."
+    }
+  ],
+  "ea:steps": [
+    {
+      "ea:position": 1,
+      "text": "Pour a few drops onto the soil as the invocation begins. A large amount is rude.",
+      "ea:cue": {
+        "ea:value": "A few drops on the ground is polite.",
+        "ea:source": "bartle"
+      },
+      "ea:lineage": [
+        {
+          "ea:person": {
+            "ea:value": "Nana Noah Adofo II, Kontihene of Obo",
+            "ea:source": "bartle"
+          },
+          "ea:relation": "elder, head of his matrilineage",
+          "ea:generation": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:kind": "not_recorded",
+              "ea:reason": "not stated"
+            }
+          },
+          "ea:learnedBy": "documented",
+          "ea:quote": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:kind": "not_recorded",
+              "ea:reason": "his own words are not recorded; the account is Bartle's"
+            }
+          }
+        },
+        {
+          "ea:person": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:kind": "not_recorded",
+              "ea:reason": "named by office, not by name"
+            }
+          },
+          "ea:relation": "the chief's Linguist, Oshieye (Ga)",
+          "ea:generation": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:kind": "not_recorded",
+              "ea:reason": "not stated"
+            }
+          },
+          "ea:learnedBy": "documented",
+          "ea:contribution": "poured gin from a coconut-shell cup"
+        }
+      ]
+    },
+    {
+      "ea:position": 2,
+      "text": "Call God first, then the earth, then the ancestors by name: living family first, then the dead as far back as remembered, men before women.",
+      "ea:lineage": [
+        {
+          "ea:person": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:kind": "withheld",
+              "ea:reason": "the archive does not name the informant or her father"
+            }
+          },
+          "ea:relation": "Igbo Nigerian American, 56, describing her father",
+          "ea:generation": {
+            "ea:value": 2,
+            "ea:source": "usc2020"
+          },
+          "ea:learnedBy": "watched",
+          "ea:quote": {
+            "ea:value": "at times he is not the one talking",
+            "ea:source": "usc2020"
+          }
+        },
+        {
+          "ea:person": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:kind": "not_applicable",
+              "ea:reason": "scholarly summary of practice"
+            }
+          },
+          "ea:relation": "Akan practice",
+          "ea:generation": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:kind": "not_applicable",
+              "ea:reason": "general practice"
+            }
+          },
+          "ea:learnedBy": "documented",
+          "ea:contribution": "the Supreme Being's name, Kwame, is called first (source: ayim)"
+        }
+      ]
+    },
+    {
+      "ea:position": 3,
+      "text": "At pauses, the gathering answers: ampa or sio (Akan), Amee (Ga).",
+      "ea:lineage": [
+        {
+          "ea:person": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:kind": "not_applicable",
+              "ea:reason": "a collective act"
+            }
+          },
+          "ea:relation": "the gathering",
+          "ea:generation": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:kind": "not_applicable",
+              "ea:reason": "collective"
+            }
+          },
+          "ea:learnedBy": "documented"
+        }
+      ]
+    }
+  ],
+  "ea:names": [
+    {
+      "ea:language": "Akan (Twi)",
+      "ea:term": "nsaguo / gu nsa",
+      "ea:meaning": "libation; to pour a drink",
+      "ea:verified": true,
+      "ea:source": "ar"
+    },
+    {
+      "ea:language": "Akan (Twi)",
+      "ea:term": "de nsa kankye",
+      "ea:meaning": "using a drink to invoke",
+      "ea:verified": true,
+      "ea:source": "rr"
+    },
+    {
+      "ea:language": "Akan (Twi)",
+      "ea:term": "Nananom Nsamanfo",
+      "ea:meaning": "the respectful address to the ancestors",
+      "ea:verified": true,
+      "ea:source": "bartle-anc"
+    },
+    {
+      "ea:language": "Akan (Twi)",
+      "ea:term": "Aso",
+      "ea:meaning": "the shortest libation, said as the dregs hit the earth",
+      "ea:verified": true,
+      "ea:source": "bartle-anc"
+    },
+    {
+      "ea:language": "Igbo",
+      "ea:term": "ita mmanya n'ala / itu mmanya n'ani",
+      "ea:meaning": "pouring drink on the land",
+      "ea:verified": true,
+      "ea:source": "nnewi"
+    },
+    {
+      "ea:language": "Igbo",
+      "ea:term": "nkwu elu",
+      "ea:meaning": "up-wine, tapped from the standing palm",
+      "ea:verified": true,
+      "ea:source": "jrhr"
+    },
+    {
+      "ea:language": "Yoruba",
+      "ea:term": "ìtù omi / omi tútù",
+      "ea:meaning": "libation; cool water",
+      "ea:verified": true,
+      "ea:source": "ileoro"
+    },
+    {
+      "ea:language": "Kikongo ya Leta",
+      "ea:term": "kulosa malafu",
+      "ea:meaning": "spilling palm wine for the ancestors",
+      "ea:verified": true,
+      "ea:source": "wiki-pw"
+    }
+  ]
+}

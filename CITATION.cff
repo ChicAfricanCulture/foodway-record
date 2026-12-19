@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use the Foodway Record format, please cite it using these metadata."
+type: software
+title: "Foodway Record: a format for recording who speaks for, teaches and labors behind African food practices"
+version: 0.2.0
+date-released: 2026-12-19
+authors:
+  - given-names: Ivy
+    family-names: Newton
+    affiliation: "The African Gourmet"
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+license: CC-BY-4.0
+repository-code: "https://github.com/ChicAfricanCulture/foodway-record"
+url: "https://chicafricanculture.github.io/foodway-record/"
+keywords:
+  - African foodways
+  - culinary memory
+  - recipes
+  - provenance
+  - archival silence
+  - JSON Schema
+  - JSON-LD
+  - Edible Archives

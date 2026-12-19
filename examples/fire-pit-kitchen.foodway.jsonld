@@ -1,0 +1,146 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "ea": "https://chicafricanculture.github.io/foodway-record/ns#"
+  },
+  "@type": "ea:Foodway",
+  "ea:schemaVersion": "0.2",
+  "ea:kind": "kitchen",
+  "name": "The Fire Pit: A Mauritian Yard Kitchen",
+  "description": "The open foyer of three stones was once the everyday stove.",
+  "ea:sources": [
+    {
+      "ea:id": "firepit",
+      "ea:citation": "Newton, I. 2026. \"The Fire Pit Was a Stove: Tools and Fire.\" The African Gourmet.",
+      "url": "https://www.africanfood.recipes/2026/11/the-fire-pit-was-stove-tools-and-fire.html",
+      "ea:sourceType": "author"
+    },
+    {
+      "ea:id": "lexpress2026",
+      "ea:citation": "L'Express (Mauritius). 2026. Interview with Marie Georgette Médard, as cited in Newton 2026.",
+      "ea:sourceType": "news"
+    },
+    {
+      "ea:id": "uom2020",
+      "ea:citation": "Ramsamy-Iranah et al. 2020. University of Mauritius paper on the kitchen, as cited in Newton 2026.",
+      "ea:sourceType": "scholarly"
+    }
+  ],
+  "ea:place": {
+    "ea:value": "Mauritius",
+    "ea:source": "firepit"
+  },
+  "ea:authorship": {
+    "ea:naming": {
+      "ea:value": "foyer, marmite, roche cari, baba, van/seni, rechaud",
+      "ea:source": "firepit"
+    },
+    "ea:technique": {
+      "ea:value": "older residents' memories and one named interview",
+      "ea:source": [
+        "uom2020",
+        "lexpress2026"
+      ]
+    },
+    "ea:origin": {
+      "ea:value": "roche cari introduced by Indian immigrants in the 19th century",
+      "ea:source": "firepit"
+    },
+    "ea:communalMeaning": {
+      "ea:value": null,
+      "ea:absence": {
+        "ea:kind": "not_asked",
+        "ea:reason": "the sources describe tools and work, not what the kitchen meant to those who cooked there"
+      }
+    }
+  },
+  "ea:steps": [
+    {
+      "ea:position": 1,
+      "text": "Clean the rice in the van with a steady shake of the wrist.",
+      "ea:cue": {
+        "ea:value": "dust, grit and broken grains are gone",
+        "ea:source": "firepit"
+      },
+      "ea:lineage": [
+        {
+          "ea:person": {
+            "ea:value": "Marie Georgette Médard, 92",
+            "ea:source": "lexpress2026"
+          },
+          "ea:relation": "cook",
+          "ea:generation": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:kind": "not_recorded",
+              "ea:reason": "not stated"
+            }
+          },
+          "ea:learnedBy": "documented",
+          "ea:contribution": "cleaned rice daily in an aluminum seni"
+        }
+      ]
+    },
+    {
+      "ea:position": 2,
+      "text": "Grind spices on the roche cari.",
+      "ea:cue": {
+        "ea:value": "scrape and press until cumin, coriander and chili open up",
+        "ea:source": "firepit"
+      },
+      "ea:lineage": [
+        {
+          "ea:person": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:kind": "withheld",
+              "ea:reason": "study participants are anonymous"
+            }
+          },
+          "ea:relation": "older residents",
+          "ea:generation": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:kind": "not_recorded",
+              "ea:reason": "not stated"
+            }
+          },
+          "ea:learnedBy": "documented",
+          "ea:contribution": "most still use the stone despite owning electric mixers"
+        }
+      ]
+    }
+  ],
+  "ea:upstreamLabor": [
+    {
+      "ea:stage": "Gathering firewood",
+      "ea:who": {
+        "ea:value": "a granddaughter and her grandmother, carrying bundles on their heads",
+        "ea:source": "uom2020",
+        "ea:certainty": "reported"
+      },
+      "ea:time": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:kind": "not_recorded",
+          "ea:reason": "no duration given"
+        }
+      },
+      "ea:bodyCost": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:kind": "not_asked",
+          "ea:reason": "load carried on the head is described, not measured"
+        }
+      },
+      "ea:documentedRisk": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:kind": "not_asked",
+          "ea:reason": "no source examines it"
+        }
+      },
+      "ea:linkToPractice": "Wood was the foyer's only fuel."
+    }
+  ]
+}
