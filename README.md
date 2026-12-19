@@ -1,10 +1,12 @@
 # Foodway Record
-Why this exists: SARAH
+
 **Status: draft 0.3. Not yet stable.** Version 1.0 will follow a pilot on posts from [The African Gourmet](https://www.theafricangourmet.com).
+
+Why this exists: SARAH
 
 A Foodway Record is a structured record of an African food practice that keeps what recipe formats leave out: who spoke for the practice, who taught it, and who worked for it. When any of these is missing, the record says why.
 
-Part of the **Edible Archives** project by Ivy Newton, The African Gourmet.
+Part of the **SARAH** project by Ivy Newton, The African Gourmet.
 
 ## What it can record
 
