@@ -8,6 +8,7 @@ authors:
   - given-names: Ivy
     family-names: Newton
     affiliation: "The African Gourmet"
+    orcid: "https://orcid.org/0009-0005-1533-5414"
 license: CC-BY-4.0
 repository-code: "https://github.com/ChicAfricanCulture/foodway-record"
 url: "https://chicafricanculture.github.io/foodway-record/"
