@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SARAH: Seen. Asked. Recorded. Authored. Heard.</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222}
+h1{margin-bottom:.25rem} .sub{font-size:1.15rem;margin-top:0;color:#444}
+blockquote{border-left:4px solid #999;margin:1.5rem 0;padding:.25rem 1rem;font-style:italic}
+dt{margin-top:1rem;font-weight:600} dd{margin-left:1.5rem}
+code{background:#f3f3f3;padding:0 .2rem}
+</style>
+</head>
+<body>
+<h1>SARAH</h1>
+<p class="sub">Seen. Asked. Recorded. Authored. Heard.</p>
+<p>By Ivy Newton, The African Gourmet.</p>
+
+<blockquote>We know the body, but not the person.<br>— Ivy Newton</blockquote>
+
+<h2>Why this exists</h2>
+<p>Sarah Baartman was a Khoikhoi woman exhibited in London from 1810 and later in Paris, where she died. She was measured, drawn and examined while she lived. After her death her body was dissected and preserved.</p>
+<p>The archive kept her body. It did not keep what fed it.</p>
+<p>The only surviving record of her voice is an 1810 court interview, translated and paraphrased. It notes her pay, her Sunday coach rides and her wish for warmer clothes. It says nothing about what she ate. Whether she was not asked, or not transcribed, cannot be recovered. The one thing an anatomist wrote down about what she consumed was brandy, because it fit a story of excess.</p>
+<p>The fat was recorded. The food that made it was not.</p>
+<p>Her remains were returned to South Africa in 2002.</p>
+
+<h2>What SARAH asks</h2>
+<p>SARAH is the question every record in this archive has to answer, about every fact:</p>
+<dl>
+<dt>Seen</dt><dd>What does the record show?</dd>
+<dt>Asked</dt><dd>Did anyone ask? If not, the record says <code>not_asked</code>.</dd>
+<dt>Recorded</dt><dd>Was it written down? If not, the record says <code>not_recorded</code>, or <code>lost</code> if it was once known.</dd>
+<dt>Authored</dt><dd>Who names the food, explains it, places its origin and says what it means? These are the four acts in <code>ea:authorship</code>.</dd>
+<dt>Heard</dt><dd>Whose own words survive? These are kept in <code>ea:quote</code> and <code>ea:meaningToWorkers</code>.</dd>
+</dl>
+
+<h2>The rule</h2>
+<p>Every fact is either a value with its source, or empty with a reason. A blank without a reason is not allowed, and neither is filling the blank with a guess.</p>
+<p>Her meals cannot be made up. They are gone. What can be recorded is that they are gone, and why.</p>
+
+<h2>The format</h2>
+<p>SARAH is written in the <strong>Foodway Record</strong> format: a structured record of African food practices that keeps who spoke for them, who taught them and who worked for them.</p>
+<p><a href="./">README</a> &middot; <a href="ns.html">Terms</a> &middot; <a href="schema/foodway-record-0.3.schema.json">Schema</a> &middot; <a href="https://github.com/ChicAfricanCulture/foodway-record">Repository</a></p>
+
+<hr>
+<p>License: <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</p>
+</body>
+</html>
