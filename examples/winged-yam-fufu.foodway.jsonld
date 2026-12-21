@@ -1,0 +1,207 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "ea": "https://chicafricanculture.github.io/foodway-record/ns#"
+  },
+  "@type": "ea:Foodway",
+  "ea:schemaVersion": "0.4",
+  "ea:kind": "recipe",
+  "name": "Fufu from the winged yam in my yard",
+  "description": "A recipe that can be made in West Africa and cannot be made in the author's South Florida yard. The yard vine was identified by leaf and aerial bulbil and is not yet confirmed by an expert. Do not eat wild plants from this record.",
+  "ea:place": {
+    "ea:value": "West Africa; recorded in South Florida",
+    "ea:source": "author"
+  },
+  "ea:byPlace": [
+    {
+      "ea:where": "West Africa",
+      "ea:foodStatus": {
+        "ea:value": "food",
+        "ea:source": "adesokan2024"
+      },
+      "ea:canBeMade": {
+        "ea:value": true,
+        "ea:source": "adesokan2024"
+      }
+    },
+    {
+      "ea:where": "South Florida",
+      "ea:foodStatus": {
+        "ea:value": "unfood",
+        "ea:source": [
+          "uf-alata",
+          "uf-ag112"
+        ],
+        "ea:note": "Listed as a noxious weed. Wild plants are reported to be bitter and possibly poisonous."
+      },
+      "ea:canBeMade": {
+        "ea:value": false,
+        "ea:source": [
+          "uf-alata",
+          "uf-ag112"
+        ]
+      },
+      "ea:whyNot": [
+        {
+          "ea:absenceKind": "prohibited",
+          "ea:reason": "A listed noxious weed. It may not be kept or moved without a permit.",
+          "ea:source": [
+            "uf-alata",
+            "uf-ag112"
+          ]
+        },
+        {
+          "ea:absenceKind": "not_known_here",
+          "ea:reason": "The plant is growing here. The knowledge of it as food never reached the author.",
+          "ea:source": "author"
+        }
+      ]
+    }
+  ],
+  "ea:steps": [
+    {
+      "ea:position": 1,
+      "text": "Peel the tuber.",
+      "ea:where": "West Africa",
+      "ea:lineage": [
+        {
+          "ea:person": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "not_known_here",
+              "ea:reason": "No cook who pounds this yam taught the author. She knew the plant only as a weed."
+            }
+          },
+          "ea:relation": "cook",
+          "ea:generation": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "not_applicable",
+              "ea:reason": "general method, no single line of teaching"
+            }
+          },
+          "ea:learnedBy": "documented"
+        }
+      ]
+    },
+    {
+      "ea:position": 2,
+      "text": "Boil it until soft.",
+      "ea:where": "West Africa",
+      "ea:lineage": [
+        {
+          "ea:person": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "not_known_here",
+              "ea:reason": "No cook who pounds this yam taught the author. She knew the plant only as a weed."
+            }
+          },
+          "ea:relation": "cook",
+          "ea:generation": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "not_applicable",
+              "ea:reason": "general method, no single line of teaching"
+            }
+          },
+          "ea:learnedBy": "documented"
+        }
+      ]
+    },
+    {
+      "ea:position": 3,
+      "text": "Pound it until smooth.",
+      "ea:where": "West Africa",
+      "ea:lineage": [
+        {
+          "ea:person": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "not_known_here",
+              "ea:reason": "No cook who pounds this yam taught the author. She knew the plant only as a weed."
+            }
+          },
+          "ea:relation": "cook",
+          "ea:generation": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "not_applicable",
+              "ea:reason": "general method, no single line of teaching"
+            }
+          },
+          "ea:learnedBy": "documented"
+        }
+      ]
+    },
+    {
+      "ea:position": 4,
+      "text": "Find the vine.",
+      "ea:where": "South Florida",
+      "ea:lineage": [
+        {
+          "ea:person": {
+            "ea:value": "Ivy Newton",
+            "ea:source": "author"
+          },
+          "ea:relation": "self; author",
+          "ea:generation": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "not_applicable",
+              "ea:reason": "no line of teaching for this step"
+            }
+          },
+          "ea:learnedBy": "unknown"
+        }
+      ]
+    },
+    {
+      "ea:position": 5,
+      "text": "Stop. This recipe cannot be made here. Not legally. Not knowledgeably.",
+      "ea:where": "South Florida",
+      "ea:lineage": [
+        {
+          "ea:person": {
+            "ea:value": "Ivy Newton",
+            "ea:source": "author"
+          },
+          "ea:relation": "self; author",
+          "ea:generation": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "not_applicable",
+              "ea:reason": "no line of teaching for this step"
+            }
+          },
+          "ea:learnedBy": "unknown"
+        }
+      ]
+    }
+  ],
+  "ea:sources": [
+    {
+      "ea:id": "author",
+      "ea:citation": "Newton, I. 2026. Personal account of the vine in her South Florida yard.",
+      "ea:sourceType": "author"
+    },
+    {
+      "ea:id": "uf-alata",
+      "ea:citation": "University of Florida IFAS. Dioscorea alata (winged yam).",
+      "url": "https://plant-directory.ifas.ufl.edu/plant-directory/dioscorea-alata",
+      "ea:sourceType": "web"
+    },
+    {
+      "ea:id": "uf-ag112",
+      "ea:citation": "Enloe, S. F., and K. Langeland. 2021. Invasive Plants in Natural Areas: Air Potato (Dioscorea bulbifera). UF/IFAS.",
+      "url": "https://ask.ifas.ufl.edu/publication/ag112",
+      "ea:sourceType": "web"
+    },
+    {
+      "ea:id": "adesokan2024",
+      "ea:citation": "Adesokan, M., and others. 2024. Elite Genotypes of Water Yam (Dioscorea alata) Yield Food Product Quality Comparable to White Yam (Dioscorea rotundata). Applied Sciences.",
+      "url": "https://doaj.org/article/49dce69655c94705905733d4285d7297",
+      "ea:sourceType": "scholarly"
+    }
+  ]
+}

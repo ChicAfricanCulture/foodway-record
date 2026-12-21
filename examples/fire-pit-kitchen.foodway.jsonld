@@ -4,7 +4,7 @@
     "ea": "https://chicafricanculture.github.io/foodway-record/ns#"
   },
   "@type": "ea:Foodway",
-  "ea:schemaVersion": "0.3",
+  "ea:schemaVersion": "0.4",
   "ea:kind": "kitchen",
   "name": "The Fire Pit: A Mauritian Yard Kitchen",
   "description": "The open foyer of three stones was once the everyday stove.",

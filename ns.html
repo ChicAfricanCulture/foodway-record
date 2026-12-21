@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Foodway Record Namespace (v0.3)</title>
+<title>Foodway Record Namespace (v0.4)</title>
 <style>
 body{font-family:system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}
 dt{margin-top:1rem;font-weight:600} dd{margin-left:1.5rem} code{background:#f3f3f3;padding:0 .2rem}
@@ -11,11 +11,11 @@ dt{margin-top:1rem;font-weight:600} dd{margin-left:1.5rem} code{background:#f3f3
 </style>
 </head>
 <body>
-<h1>Foodway Record Namespace (v0.3)</h1>
-<p>By Ivy Newton, The African Gourmet. Draft 0.3.</p>
+<h1>Foodway Record Namespace (v0.4)</h1>
+<p>By Ivy Newton, The African Gourmet. Draft 0.4.</p>
 <p>Namespace: <code>ea:</code> = <code>https://chicafricanculture.github.io/foodway-record/ns#</code></p>
 <p>This page lists the terms of the Foodway Record format. Each term has an anchor, so <a href="#who"><code>ns#who</code></a> links straight to its entry.</p>
-<p><a href="./">README</a> &middot; <a href="schema/foodway-record-0.3.schema.json">Schema (foodway-record-0.3.schema.json)</a> &middot; <a href="https://github.com/ChicAfricanCulture/foodway-record">Repository</a></p>
+<p><a href="./">README</a> &middot; <a href="schema/foodway-record-0.4.schema.json">Schema (foodway-record-0.4.schema.json)</a> &middot; <a href="https://github.com/ChicAfricanCulture/foodway-record">Repository</a></p>
 
 <h2 id="claims">Claims: the one rule</h2>
 <p>Every fact in a record is a claim: either a value with its source, or <code>null</code> with a typed absence. A bare <code>null</code> is not allowed. Terms below marked <em>claim</em> follow this rule.</p>
@@ -34,7 +34,9 @@ not_recorded (it happened, but nobody wrote it down);
 not_found (searched for and not located; it may exist);
 lost (once known, now gone);
 withheld (kept private on purpose, such as sacred, family or anonymous knowledge);
-not_applicable (does not apply).</dd>
+not_applicable (does not apply);
+prohibited (the rules in this place do not allow it);
+not_known_here (it is present, but the knowledge of it as food did not reach the person making the record; others may know it).</dd>
 <dt id="reason"><code>ea:reason</code></dt><dd>The reason, in plain words.</dd>
 <dt id="lostAt"><code>ea:lostAt</code></dt><dd>Where the knowledge was lost, such as a generation.</dd>
 <dt id="searched"><code>ea:searched</code></dt><dd>What was searched, for not_found.</dd>
@@ -44,7 +46,7 @@ not_applicable (does not apply).</dd>
 <dl>
 <dt id="Foodway"><code>ea:Foodway</code></dt><dd>The type of every record: <code>"@type": "ea:Foodway"</code>.</dd>
 <dt id="kind"><code>ea:kind</code></dt><dd>The kind of record. One of: recipe, ritual, kitchen, practice, ingredient.</dd>
-<dt id="schemaVersion"><code>ea:schemaVersion</code></dt><dd>The format version, &quot;0.3&quot;.</dd>
+<dt id="schemaVersion"><code>ea:schemaVersion</code></dt><dd>The format version, &quot;0.4&quot;.</dd>
 <dt id="place"><code>ea:place</code></dt><dd><em>Claim.</em> Where the practice comes from or is recorded.</dd>
 <dt id="standardRecord"><code>ea:standardRecord</code></dt><dd>What existing formats already hold, such as a Schema.org Recipe with prepTime, kept beside what they leave out.</dd>
 <dt id="authorship"><code>ea:authorship</code></dt><dd>The four acts of narrative authorship.</dd>
@@ -87,6 +89,15 @@ documented (known from a written or recorded source);
 unknown.</dd>
 <dt id="contribution"><code>ea:contribution</code></dt><dd>What this person added or passed on.</dd>
 <dt id="quote"><code>ea:quote</code></dt><dd><em>Claim.</em> Their own words.</dd>
+</dl>
+
+<h2>By place (ea:byPlace)</h2>
+<dl>
+<dt id="byPlace"><code>ea:byPlace</code></dt><dd>What the same plant or practice is in different places.</dd>
+<dt id="where"><code>ea:where</code></dt><dd>The place an entry or a step applies to.</dd>
+<dt id="foodStatus"><code>ea:foodStatus</code></dt><dd><em>Claim.</em> One of: food (people eat it there); unfood (eaten in one place, classed as something else in this one, such as a weed or pest).</dd>
+<dt id="canBeMade"><code>ea:canBeMade</code></dt><dd><em>Claim.</em> Whether the dish can be made there: true or false.</dd>
+<dt id="whyNot"><code>ea:whyNot</code></dt><dd>Why it cannot be made there: one or more kinds of absence, each with a reason and a source. Required when <code>ea:canBeMade</code> is false.</dd>
 </dl>
 
 <h2>Upstream labor (ea:upstreamLabor)</h2>

@@ -4,7 +4,7 @@
     "ea": "https://chicafricanculture.github.io/foodway-record/ns#"
   },
   "@type": "ea:Foodway",
-  "ea:schemaVersion": "0.3",
+  "ea:schemaVersion": "0.4",
   "ea:kind": "recipe",
   "name": "Ugali",
   "description": "Cornmeal boiled into a firm dough, from East and Southern Africa.",

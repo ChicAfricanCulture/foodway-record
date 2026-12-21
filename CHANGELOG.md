@@ -1,5 +1,18 @@
 # Changelog
 
+From version 0.4 on, each entry says why a term was added, as well as what was added.
+
+## 0.4.0 (draft, 2026-12-21)
+
+**Why:** On December 21, 2026, the author compared two vines in her South Florida yard. She had thought both were poisonous weeds. One appears to be winged yam (*Dioscorea alata*), a food in West Africa and a prohibited plant in Florida. The format had no word for a food that is present but not allowed, or present but not known to the person standing beside it. The plant is not yet confirmed by an expert. If it turns out to be something else, that will be recorded here.
+
+**What:**
+
+- Two new kinds of absence: `prohibited` (the rules here do not allow it) and `not_known_here` (it is present, but the knowledge of it as food did not reach the person making the record).
+- Added `ea:byPlace`: what the same plant or practice is in different places. Each place has `ea:foodStatus` (`food` or `unfood`), `ea:canBeMade`, and `ea:whyNot` when it cannot be made.
+- Steps can carry `ea:where`, so directions can differ by place.
+- New example: a winged yam fufu that cannot be made in South Florida.
+
 ## 0.3.0 (draft, 2026-12-19)
 
 - Renamed the kind of absence from `ea:kind` to `ea:absenceKind`, so `ea:kind` only means the kind of record.

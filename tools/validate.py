@@ -12,7 +12,7 @@ import sys
 import jsonschema
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCHEMA = os.path.join(HERE, "..", "schema", "foodway-record-0.3.schema.json")
+SCHEMA = os.path.join(HERE, "..", "schema", "foodway-record-0.4.schema.json")
 
 
 def source_ids_used(obj, found):

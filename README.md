@@ -1,6 +1,6 @@
 # Foodway Record
 
-**Status: draft 0.3. Not yet stable.** Version 1.0 will follow a pilot on posts from [The African Gourmet](https://www.theafricangourmet.com).
+**Status: draft 0.4. Not yet stable.** Version 1.0 will follow a pilot on posts from [The African Gourmet](https://www.theafricangourmet.com).
 
 Why this exists: SARAH
 
@@ -38,6 +38,8 @@ A bare `null` fails validation. A gap in the record has to say what kind of gap 
 | `lost` | Once known, now gone. Say where in `ea:lostAt`. |
 | `withheld` | Kept private on purpose: sacred, family or anonymous knowledge. |
 | `not_applicable` | Does not apply, such as a collective act with no single person. |
+| `prohibited` | The rules in this place do not allow it. |
+| `not_known_here` | It is here, but the knowledge of it as food did not reach the person making the record. Others may know it. |
 
 ## The parts
 
@@ -46,6 +48,7 @@ A bare `null` fails validation. A gap in the record has to say what kind of gap 
 | `ea:standardRecord` | What existing formats already hold, such as Schema.org `prepTime` |
 | `ea:authorship` | The four acts of narrative authorship: naming, technique, origin, communal meaning |
 | `ea:steps` + `ea:lineage` | Who gave each step, which generation, how it was learned |
+| `ea:byPlace` | What the same plant is in each place: `food` or `unfood`, whether the dish can be made there, and why not |
 | `ea:upstreamLabor` | Who worked before the counter, how long, the cost to the body, risk, and what the work means to the workers |
 | `ea:names` | Local terms; `ea:verified: true` requires a source |
 | `ea:corrections` | Claims checked and found wrong, including in the author's own post, and what to do about them |
@@ -58,7 +61,7 @@ A claim with a value can carry `ea:certainty`: `measured`, `estimated`, `reporte
 ## Files
 
 ```
-schema/foodway-record-0.3.schema.json   the format (JSON Schema 2020-12)
+schema/foodway-record-0.4.schema.json   the format (JSON Schema 2020-12)
 ns.html                                 the list of terms
 examples/                               example records
 tools/validate.py                       checks records against the schema
@@ -68,6 +71,7 @@ Examples:
 
 - `ugali.foodway.jsonld`: recipe
 - `fufu.foodway.jsonld`: recipe
+- `winged-yam-fufu.foodway.jsonld`: a recipe that cannot be made where the author lives
 - `shea-butter.foodway.jsonld`: ingredient
 - `palm-wine-libation.foodway.jsonld`: ritual
 - `fire-pit-kitchen.foodway.jsonld`: kitchen

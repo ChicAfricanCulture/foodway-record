@@ -1,0 +1,499 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chicafricanculture.github.io/foodway-record/schema/foodway-record-0.4.schema.json",
+  "title": "Foodway Record (Edible Archives) v0.4",
+  "description": "A record of a food practice that keeps who spoke, who taught and who worked, and says why when any of these is missing.",
+  "type": "object",
+  "required": [
+    "@type",
+    "ea:kind",
+    "name",
+    "ea:sources"
+  ],
+  "properties": {
+    "@context": {},
+    "@type": {
+      "const": "ea:Foodway"
+    },
+    "ea:kind": {
+      "enum": [
+        "recipe",
+        "ritual",
+        "kitchen",
+        "practice",
+        "ingredient"
+      ]
+    },
+    "ea:schemaVersion": {
+      "const": "0.4"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "ea:place": {
+      "$ref": "#/$defs/claim"
+    },
+    "ea:standardRecord": {
+      "description": "What existing formats already hold, such as a Schema.org Recipe with prepTime. Kept beside what they leave out.",
+      "type": "object"
+    },
+    "ea:authorship": {
+      "description": "The four acts of narrative authorship: naming, technique, origin, communal meaning.",
+      "type": "object",
+      "required": [
+        "ea:naming",
+        "ea:technique",
+        "ea:origin",
+        "ea:communalMeaning"
+      ],
+      "properties": {
+        "ea:naming": {
+          "$ref": "#/$defs/claim"
+        },
+        "ea:technique": {
+          "$ref": "#/$defs/claim"
+        },
+        "ea:origin": {
+          "$ref": "#/$defs/claim"
+        },
+        "ea:communalMeaning": {
+          "$ref": "#/$defs/claim"
+        }
+      }
+    },
+    "ea:steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ea:position",
+          "text",
+          "ea:lineage"
+        ],
+        "properties": {
+          "ea:position": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "text": {
+            "type": "string"
+          },
+          "ea:cue": {
+            "$ref": "#/$defs/claim"
+          },
+          "ea:ratio": {
+            "type": "object",
+            "required": [
+              "ea:written",
+              "ea:originalForm"
+            ],
+            "properties": {
+              "ea:written": {
+                "type": "string"
+              },
+              "ea:originalForm": {
+                "$ref": "#/$defs/claim"
+              }
+            }
+          },
+          "ea:lineage": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/link"
+            }
+          },
+          "ea:where": {
+            "type": "string",
+            "description": "The place this step applies to, when directions differ by place."
+          }
+        }
+      }
+    },
+    "ea:upstreamLabor": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ea:stage",
+          "ea:who",
+          "ea:time",
+          "ea:bodyCost",
+          "ea:documentedRisk"
+        ],
+        "properties": {
+          "ea:stage": {
+            "type": "string"
+          },
+          "ea:who": {
+            "$ref": "#/$defs/claim"
+          },
+          "ea:time": {
+            "$ref": "#/$defs/claim"
+          },
+          "ea:bodyCost": {
+            "$ref": "#/$defs/claim"
+          },
+          "ea:documentedRisk": {
+            "$ref": "#/$defs/claim"
+          },
+          "ea:documentedContext": {
+            "$ref": "#/$defs/claim"
+          },
+          "ea:meaningToWorkers": {
+            "$ref": "#/$defs/claim"
+          },
+          "ea:linkToPractice": {
+            "type": "string",
+            "description": "Why this labor belongs to this foodway."
+          }
+        }
+      }
+    },
+    "ea:names": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ea:language",
+          "ea:term",
+          "ea:verified"
+        ],
+        "properties": {
+          "ea:language": {
+            "type": "string"
+          },
+          "ea:term": {
+            "type": "string"
+          },
+          "ea:meaning": {
+            "type": "string"
+          },
+          "ea:verified": {
+            "type": "boolean"
+          },
+          "ea:source": {
+            "$ref": "#/$defs/sourceRef"
+          }
+        },
+        "if": {
+          "properties": {
+            "ea:verified": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "ea:source"
+          ]
+        }
+      }
+    },
+    "ea:sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ea:id",
+          "ea:citation"
+        ],
+        "properties": {
+          "ea:id": {
+            "type": "string"
+          },
+          "ea:citation": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "ea:sourceType": {
+            "enum": [
+              "scholarly",
+              "news",
+              "survey",
+              "archive",
+              "oral",
+              "author",
+              "web",
+              "standard"
+            ]
+          }
+        }
+      }
+    },
+    "ea:corrections": {
+      "description": "Claims a record has checked and found wrong, including claims in the author's own post.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ea:originalClaim",
+          "ea:foundIn",
+          "ea:finding",
+          "ea:action",
+          "ea:status"
+        ],
+        "properties": {
+          "ea:originalClaim": {
+            "type": "string"
+          },
+          "ea:foundIn": {
+            "$ref": "#/$defs/sourceRef"
+          },
+          "ea:finding": {
+            "$ref": "#/$defs/claim"
+          },
+          "ea:action": {
+            "enum": [
+              "remove",
+              "revise",
+              "keep_with_note"
+            ]
+          },
+          "ea:status": {
+            "enum": [
+              "open",
+              "done"
+            ]
+          }
+        }
+      }
+    },
+    "ea:byPlace": {
+      "description": "What the same plant or practice is in different places, and whether it can be made there.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "ea:where",
+          "ea:foodStatus",
+          "ea:canBeMade"
+        ],
+        "properties": {
+          "ea:where": {
+            "type": "string"
+          },
+          "ea:foodStatus": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/claim"
+              },
+              {
+                "properties": {
+                  "ea:value": {
+                    "enum": [
+                      "food",
+                      "unfood",
+                      null
+                    ]
+                  }
+                }
+              }
+            ],
+            "description": "food: people eat it there. unfood: eaten in one place, classed as something else in this one, such as a weed or pest."
+          },
+          "ea:canBeMade": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/claim"
+              },
+              {
+                "properties": {
+                  "ea:value": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "ea:whyNot": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/absence"
+                },
+                {
+                  "required": [
+                    "ea:source"
+                  ],
+                  "properties": {
+                    "ea:source": {
+                      "$ref": "#/$defs/sourceRef"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "ea:canBeMade": {
+              "properties": {
+                "ea:value": {
+                  "const": false
+                }
+              },
+              "required": [
+                "ea:value"
+              ]
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "ea:whyNot"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sourceRef": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      ],
+      "description": "One or more ea:id values from ea:sources."
+    },
+    "absence": {
+      "type": "object",
+      "required": [
+        "ea:absenceKind",
+        "ea:reason"
+      ],
+      "properties": {
+        "ea:reason": {
+          "type": "string"
+        },
+        "ea:lostAt": {
+          "type": "string"
+        },
+        "ea:searched": {
+          "type": "string",
+          "description": "What was searched, for not_found."
+        },
+        "ea:absenceKind": {
+          "enum": [
+            "not_asked",
+            "not_recorded",
+            "not_found",
+            "lost",
+            "withheld",
+            "not_applicable",
+            "prohibited",
+            "not_known_here"
+          ],
+          "description": "not_asked: no source examines it. not_recorded: it happened but nobody wrote it down. not_found: searched for and not located; it may exist. lost: once known, now gone. withheld: kept private on purpose, such as sacred or family knowledge. not_applicable: does not apply. prohibited: the rules in this place do not allow it. not_known_here: the plant or practice is present, but the knowledge of it as food did not reach the person making the record; others may know it."
+        }
+      }
+    },
+    "claim": {
+      "description": "Every fact is either a value with its source, or null with a typed absence. A bare null is not allowed.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "ea:value",
+            "ea:source"
+          ],
+          "properties": {
+            "ea:value": {
+              "not": {
+                "type": "null"
+              }
+            },
+            "ea:source": {
+              "$ref": "#/$defs/sourceRef"
+            },
+            "ea:certainty": {
+              "enum": [
+                "measured",
+                "estimated",
+                "reported",
+                "illustrative"
+              ]
+            },
+            "ea:note": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "ea:value",
+            "ea:absence"
+          ],
+          "properties": {
+            "ea:value": {
+              "type": "null"
+            },
+            "ea:absence": {
+              "$ref": "#/$defs/absence"
+            },
+            "ea:note": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "link": {
+      "type": "object",
+      "required": [
+        "ea:person",
+        "ea:relation",
+        "ea:generation",
+        "ea:learnedBy"
+      ],
+      "properties": {
+        "ea:person": {
+          "$ref": "#/$defs/claim"
+        },
+        "ea:relation": {
+          "type": "string"
+        },
+        "ea:generation": {
+          "$ref": "#/$defs/claim"
+        },
+        "ea:learnedBy": {
+          "enum": [
+            "taught",
+            "watched",
+            "alongside",
+            "corrected",
+            "documented",
+            "unknown"
+          ],
+          "description": "taught: told or shown on purpose. watched: learned by observing. alongside: learned hands-on, working beside the teacher as they cooked. corrected: learned by being corrected. documented: known from a written or recorded source. unknown: not known."
+        },
+        "ea:contribution": {
+          "type": "string"
+        },
+        "ea:quote": {
+          "$ref": "#/$defs/claim"
+        }
+      }
+    }
+  }
+}
