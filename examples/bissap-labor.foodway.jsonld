@@ -11,17 +11,18 @@
   "ea:standardRecord": {
     "@type": "Recipe",
     "name": "Bissap",
-    "prepTime": "PT10M"
+    "prepTime": "PT10M",
+    "cookTime": "PT30M"
   },
   "ea:sources": [
     {
       "ea:id": "ivy-bissap",
-      "ea:citation": "Newton, I. \"The Unseen Hands Behind a Cup of Hibiscus Tea, Plus a Bissap Recipe.\" The African Gourmet.",
+      "ea:citation": "Newton, I. \"The Unseen Hands Behind a Cup of Hibiscus Tea, Plus a Bissap Recipe.\" The African Gourmet. https://www.theafricangourmet.com/2026/11/the-unseen-hands-behind-crimson-cup.html",
       "ea:sourceType": "author"
     },
     {
       "ea:id": "fruits2009",
-      "ea:citation": "[Authors]. 2009. Fruits. doi:10.1051/fruits/2009006",
+      "ea:citation": "Cisse, M., Dornier, M., Sakho, M., Mar Diop, C., Reynes, M., and Sock, O. 2009. La production du bissap (Hibiscus sabdariffa L.) au Sénégal. Fruits 64(2):111-124. doi:10.1051/fruits/2009006",
       "ea:sourceType": "scholarly"
     },
     {
@@ -82,7 +83,7 @@
       "ea:absence": {
         "ea:absenceKind": "not_found",
         "ea:reason": "'national drink' is a popular label, not a documented status",
-        "ea:searched": "sources gathered for this paper"
+        "ea:searched": "the sources listed in this record"
       }
     }
   },
@@ -94,7 +95,7 @@
         "ea:absence": {
           "ea:absenceKind": "not_found",
           "ea:reason": "no Senegal source names who does this work",
-          "ea:searched": "sources gathered for this paper"
+          "ea:searched": "the sources listed in this record"
         }
       },
       "ea:time": {
@@ -130,7 +131,7 @@
               "incidencePer100k": 23,
               "mortalityPer100k": 1.8,
               "sexRatioMaleToFemale": "1.8:1",
-              "placeNote": "Fatick is outside the five main areas in Fruits 2009; keep only if argued as Groundnut Basin bissap country"
+              "placeNote": "Fatick is outside the five main growing areas named in Cisse et al. 2009"
             }
           ]
         },
@@ -171,7 +172,7 @@
         "ea:absence": {
           "ea:absenceKind": "not_found",
           "ea:reason": "no Senegal source on injury during harvest or coring",
-          "ea:searched": "sources gathered for this paper"
+          "ea:searched": "the sources listed in this record"
         }
       },
       "ea:documentedContext": {
@@ -211,7 +212,7 @@
         "ea:absence": {
           "ea:absenceKind": "not_found",
           "ea:reason": "no Senegal source on injury during collection",
-          "ea:searched": "sources gathered for this paper"
+          "ea:searched": "the sources listed in this record"
         }
       },
       "ea:documentedRisk": {
@@ -219,7 +220,7 @@
         "ea:absence": {
           "ea:absenceKind": "not_found",
           "ea:reason": "no Senegal source on injury or sexual violence during collection",
-          "ea:searched": "sources gathered for this paper"
+          "ea:searched": "the sources listed in this record"
         }
       },
       "ea:documentedContext": {
@@ -234,7 +235,7 @@
           "ea:reason": "the record measures labor, not what it means to those who do it"
         }
       },
-      "ea:linkToPractice": "Bissap is made with water, and heated in many versions; the household's water and fuel supply it. [Confirm against the author's recipe.]"
+      "ea:linkToPractice": "The author's recipe boils 8 cups (2 liters) of water. In a home that carries its water and gathers its wood, that work comes before the recipe begins."
     }
   ]
 }

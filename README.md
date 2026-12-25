@@ -1,6 +1,6 @@
 # Foodway Record
 
-**Status: draft 0.4. Not yet stable.** Version 1.0 will follow a pilot on posts from [The African Gourmet](https://www.theafricangourmet.com).
+**Status: draft 0.5. Not yet stable.** Version 1.0 will follow a pilot on posts from [The African Gourmet](https://www.theafricangourmet.com).
 
 Why this exists: SARAH
 
@@ -48,6 +48,8 @@ A bare `null` fails validation. A gap in the record has to say what kind of gap 
 | `ea:standardRecord` | What existing formats already hold, such as Schema.org `prepTime` |
 | `ea:authorship` | The four acts of narrative authorship: naming, technique, origin, communal meaning |
 | `ea:steps` + `ea:lineage` | Who gave each step, which generation, how it was learned |
+| `ea:senses` | What people saw, smelled, tasted, felt and heard, what it told them, and who noticed. All five senses, or a stated gap |
+| `ea:season` | When the food is gathered or eaten, where, and why then. Sources that disagree can both be kept |
 | `ea:byPlace` | What the same plant is in each place: `food` or `unfood`, whether the dish can be made there, and why not |
 | `ea:upstreamLabor` | Who worked before the counter, how long, the cost to the body, risk, and what the work means to the workers |
 | `ea:names` | Local terms; `ea:verified: true` requires a source |
@@ -61,7 +63,7 @@ A claim with a value can carry `ea:certainty`: `measured`, `estimated`, `reporte
 ## Files
 
 ```
-schema/foodway-record-0.4.schema.json   the format (JSON Schema 2020-12)
+schema/foodway-record-0.5.schema.json   the format (JSON Schema 2020-12)
 ns.html                                 the list of terms
 examples/                               example records
 tools/validate.py                       checks records against the schema
@@ -69,7 +71,9 @@ tools/validate.py                       checks records against the schema
 
 Examples:
 
-- `ugali.foodway.jsonld`: recipe
+- `ugali.foodway.jsonld`: recipe, with the five senses
+- `smiley.foodway.jsonld`: recipe, with the five senses and the work behind it
+- `desert-date.foodway.jsonld`: ingredient, with the five senses and four calendars that disagree
 - `fufu.foodway.jsonld`: recipe
 - `winged-yam-fufu.foodway.jsonld`: a recipe that cannot be made where the author lives
 - `shea-butter.foodway.jsonld`: ingredient
@@ -85,7 +89,7 @@ pip install jsonschema
 python tools/validate.py examples/*.jsonld
 ```
 
-The validator checks the schema and confirms that every source id used in a record is listed in its `ea:sources`.
+The validator checks each record against the version it says it uses, and confirms that every source id used in a record is listed in its `ea:sources`.
 
 ## Namespace
 

@@ -1,0 +1,488 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "ea": "https://chicafricanculture.github.io/foodway-record/ns#"
+  },
+  "@type": "ea:Foodway",
+  "ea:schemaVersion": "0.5",
+  "ea:kind": "recipe",
+  "name": "Smiley",
+  "description": "A whole sheep's head, singed clean, boiled until tender and shared by hand, from South Africa.",
+  "ea:standardRecord": {
+    "@type": "Recipe",
+    "name": "Smiley (South African Sheep's Head)",
+    "prepTime": "PT30M",
+    "cookTime": "PT4H",
+    "totalTime": "PT4H30M",
+    "recipeIngredient": [
+      "1 whole sheep's head, singed to remove the wool",
+      "Coarse salt, to taste",
+      "Water, to cover"
+    ]
+  },
+  "ea:sources": [
+    {
+      "ea:id": "smiley-post",
+      "ea:citation": "Newton, I. 2023, updated December 2026. \"Smiley: South African Sheep's Head (Xhosa and Zulu).\" African Food Recipes.",
+      "url": "https://www.africanfood.recipes/2023/07/smiley-sheeps-head-south-africa.html",
+      "ea:sourceType": "author"
+    },
+    {
+      "ea:id": "dewet",
+      "ea:citation": "de Wet, E. 2023. \"Smileys in SA: Women's Work, Social Value, and the Complex Story of 'Recycled Meat.'\" FoodAnthropology, September 18, 2023.",
+      "url": "https://foodanthro.com/2023/09/18/smileys-in-sa-womens-work-social-value-and-the-complex-story-of-recycled-meat/",
+      "ea:sourceType": "scholarly"
+    },
+    {
+      "ea:id": "argus",
+      "ea:citation": "Konco, T. 2021. \"Smileys Are Putting Smiles on Street Vendors' Faces.\" Weekend Argus, October 16, 2021.",
+      "url": "https://weekendargus.co.za/news/2021-10-16-smileys-are-putting-smiles-on-street-vendors-faces/",
+      "ea:sourceType": "news"
+    },
+    {
+      "ea:id": "groundup",
+      "ea:citation": "Sefali, P. 2014. \"Making a Living Selling Smileys.\" GroundUp, November 3, 2014.",
+      "url": "https://groundup.org.za/article/making-living-selling-smileys_2411",
+      "ea:sourceType": "news"
+    },
+    {
+      "ea:id": "foodhome",
+      "ea:citation": "Jacobs, M.-L. 2023. \"Guide to Preparing Skopo.\" Food & Home, August 7, 2023.",
+      "url": "https://www.foodandhome.co.za/how-to/guide-to-preparing-skopo",
+      "ea:sourceType": "web"
+    },
+    {
+      "ea:id": "headtopics",
+      "ea:citation": "Head Topics South Africa. 2026. \"Keith Lee Food Review, Cape Town.\" December 11, 2026.",
+      "url": "https://za.headtopics.com/news/keith-lee-food-review-cape-town-south-africa-dining-90665584",
+      "ea:sourceType": "news"
+    }
+  ],
+  "ea:place": {
+    "ea:value": "Cape Town, South Africa",
+    "ea:source": "dewet",
+    "ea:certainty": "reported",
+    "ea:note": "sellers there also come from the Eastern Cape"
+  },
+  "ea:authorship": {
+    "ea:naming": {
+      "ea:value": "Smiley; also skopo",
+      "ea:source": [
+        "dewet",
+        "foodhome"
+      ],
+      "ea:certainty": "reported",
+      "ea:note": "named for the lips, which curl up in the heat"
+    },
+    "ea:technique": {
+      "ea:value": "a woman cooking and selling in Cape Town, as watched by an anthropologist",
+      "ea:source": "dewet",
+      "ea:certainty": "reported"
+    },
+    "ea:origin": {
+      "ea:value": "Black women moving into the townships under apartheid had few jobs open to them, and many sold the parts formal markets did not",
+      "ea:source": "dewet",
+      "ea:certainty": "reported"
+    },
+    "ea:communalMeaning": {
+      "ea:value": "Shared meals that build relationships. At Xhosa ceremonies only elder men eat it, while women in Cape Town eat it when they like.",
+      "ea:source": "dewet",
+      "ea:certainty": "reported",
+      "ea:note": "the cook dislikes hearing her business called recycling"
+    }
+  },
+  "ea:steps": [
+    {
+      "ea:position": 1,
+      "text": "Shear off the long wool.",
+      "ea:lineage": [
+        {
+          "ea:person": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "withheld",
+              "ea:reason": "the anthropologist calls her Yonela, which is not her real name"
+            }
+          },
+          "ea:relation": "cook and seller in Cape Town",
+          "ea:generation": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "not_recorded",
+              "ea:reason": "the article does not say who came before her"
+            }
+          },
+          "ea:learnedBy": "unknown",
+          "ea:contribution": "does this step as Emily de Wet watched and helped"
+        }
+      ]
+    },
+    {
+      "ea:position": 2,
+      "text": "Char the head over the fire and rub off the rest of the wool with steel wool.",
+      "ea:lineage": [
+        {
+          "ea:person": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "withheld",
+              "ea:reason": "the anthropologist calls her Yonela, which is not her real name"
+            }
+          },
+          "ea:relation": "cook and seller in Cape Town",
+          "ea:generation": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "not_recorded",
+              "ea:reason": "the article does not say who came before her"
+            }
+          },
+          "ea:learnedBy": "unknown",
+          "ea:contribution": "does this step as Emily de Wet watched and helped"
+        }
+      ]
+    },
+    {
+      "ea:position": 3,
+      "text": "Sear the skin with a hot, flat metal rod.",
+      "ea:cue": {
+        "ea:value": "a sharp squeak as the metal presses in",
+        "ea:source": "dewet",
+        "ea:certainty": "reported"
+      },
+      "ea:lineage": [
+        {
+          "ea:person": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "withheld",
+              "ea:reason": "the anthropologist calls her Yonela, which is not her real name"
+            }
+          },
+          "ea:relation": "cook and seller in Cape Town",
+          "ea:generation": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "not_recorded",
+              "ea:reason": "the article does not say who came before her"
+            }
+          },
+          "ea:learnedBy": "unknown",
+          "ea:contribution": "does this step as Emily de Wet watched and helped"
+        }
+      ]
+    },
+    {
+      "ea:position": 4,
+      "text": "Scrub in large pots of water, split with an axe, throw the brain away, and boil for two hours.",
+      "ea:lineage": [
+        {
+          "ea:person": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "withheld",
+              "ea:reason": "the anthropologist calls her Yonela, which is not her real name"
+            }
+          },
+          "ea:relation": "cook and seller in Cape Town",
+          "ea:generation": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "not_recorded",
+              "ea:reason": "the article does not say who came before her"
+            }
+          },
+          "ea:learnedBy": "unknown",
+          "ea:contribution": "does this step as Emily de Wet watched and helped"
+        },
+        {
+          "ea:person": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "not_recorded",
+              "ea:reason": "her name is not given"
+            }
+          },
+          "ea:relation": "grandmother",
+          "ea:generation": {
+            "ea:value": 1,
+            "ea:source": "argus",
+            "ea:certainty": "reported"
+          },
+          "ea:learnedBy": "unknown",
+          "ea:contribution": "her knowledge came down to her granddaughter"
+        },
+        {
+          "ea:person": {
+            "ea:value": "Nokuzola Audrey Gaika",
+            "ea:source": "argus",
+            "ea:certainty": "reported"
+          },
+          "ea:relation": "granddaughter; seller in Gugulethu, Cape Town",
+          "ea:generation": {
+            "ea:value": 3,
+            "ea:source": "argus",
+            "ea:certainty": "reported"
+          },
+          "ea:learnedBy": "unknown"
+        }
+      ]
+    }
+  ],
+  "ea:season": [
+    {
+      "ea:of": "harvest",
+      "ea:when": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_applicable",
+          "ea:reason": "a sheep's head has no harvest season"
+        }
+      }
+    },
+    {
+      "ea:where": "South African townships and taxi ranks",
+      "ea:when": {
+        "ea:value": "any day, as street food",
+        "ea:source": "foodhome",
+        "ea:certainty": "reported"
+      }
+    }
+  ],
+  "ea:senses": {
+    "ea:sight": [
+      {
+        "ea:notice": {
+          "ea:value": "lips curled up, like a smile",
+          "ea:source": "dewet",
+          "ea:certainty": "reported"
+        },
+        "ea:tells": {
+          "ea:value": "the head has been through the heat",
+          "ea:source": "dewet",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "Emily de Wet, an anthropologist"
+      },
+      {
+        "ea:of": "skopo finished in the oven",
+        "ea:notice": {
+          "ea:value": "golden brown",
+          "ea:source": "foodhome",
+          "ea:certainty": "reported"
+        },
+        "ea:tells": {
+          "ea:value": "it is ready",
+          "ea:source": "foodhome",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "the writer of a South African cooking guide"
+      }
+    ],
+    "ea:smell": [
+      {
+        "ea:of": "skopo finished in the oven",
+        "ea:notice": {
+          "ea:value": "a smell that can't be ignored",
+          "ea:source": "foodhome",
+          "ea:certainty": "reported",
+          "ea:note": "says how strong the smell is, not what it is like"
+        },
+        "ea:tells": {
+          "ea:value": "it is ready",
+          "ea:source": "foodhome",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "the writer of a South African cooking guide"
+      },
+      {
+        "ea:of": "the head charring over the fire",
+        "ea:notice": {
+          "ea:value": null,
+          "ea:absence": {
+            "ea:absenceKind": "not_recorded",
+            "ea:reason": "the anthropologist describes the smoke, not its smell"
+          }
+        }
+      }
+    ],
+    "ea:taste": [
+      {
+        "ea:notice": {
+          "ea:value": "delicious",
+          "ea:source": "dewet",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "people in Cape Town, as told by Emily de Wet"
+      },
+      {
+        "ea:of": "the ears",
+        "ea:notice": {
+          "ea:value": "tastiest to nibble on",
+          "ea:source": "dewet",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "Emily de Wet, an anthropologist"
+      },
+      {
+        "ea:notice": {
+          "ea:value": "much less gamey than expected",
+          "ea:source": "headtopics",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "Keith Lee, an American food reviewer"
+      },
+      {
+        "ea:of": "skopo cooked with stock cubes and finished in the oven",
+        "ea:notice": {
+          "ea:value": "a rich, meaty flavor",
+          "ea:source": "foodhome",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "the writer of a South African cooking guide"
+      }
+    ],
+    "ea:touch": [
+      {
+        "ea:of": "the cheeks",
+        "ea:notice": {
+          "ea:value": "the most succulent meat",
+          "ea:source": "dewet",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "Emily de Wet, an anthropologist"
+      },
+      {
+        "ea:of": "skopo finished in the oven",
+        "ea:notice": {
+          "ea:value": "tender enough to fall off the bone",
+          "ea:source": "foodhome",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "the writer of a South African cooking guide"
+      }
+    ],
+    "ea:sound": [
+      {
+        "ea:of": "the hot metal rod pressed into the skin",
+        "ea:notice": {
+          "ea:value": "a sharp squeak",
+          "ea:source": "dewet",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "Emily de Wet, an anthropologist"
+      },
+      {
+        "ea:of": "the pot",
+        "ea:notice": {
+          "ea:value": null,
+          "ea:absence": {
+            "ea:absenceKind": "not_found",
+            "ea:reason": "no source read for this record describes it",
+            "ea:searched": "de Wet, Weekend Argus, GroundUp, Food & Home, Head Topics"
+          }
+        }
+      }
+    ]
+  },
+  "ea:upstreamLabor": [
+    {
+      "ea:stage": "Cleaning, singeing and boiling the heads",
+      "ea:who": {
+        "ea:value": "Black women in the Cape Town townships",
+        "ea:source": "dewet",
+        "ea:certainty": "reported",
+        "ea:note": "one Gugulethu business run by a woman employs 15 men, per Weekend Argus"
+      },
+      "ea:time": {
+        "ea:value": "the fire burns most of the day",
+        "ea:source": "dewet",
+        "ea:certainty": "reported"
+      },
+      "ea:bodyCost": {
+        "ea:value": "heavy work with blisteringly hot rods and heads, in the smoke",
+        "ea:source": "dewet",
+        "ea:certainty": "reported"
+      },
+      "ea:documentedRisk": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_found",
+          "ea:reason": "none of the articles reports injuries",
+          "ea:searched": "de Wet, Weekend Argus, GroundUp"
+        }
+      },
+      "ea:linkToPractice": "The recipe says to buy the head already singed. This is the work that takes out."
+    },
+    {
+      "ea:stage": "Selling",
+      "ea:who": {
+        "ea:value": "Nombulelo Mtibe, who learned from her mother, at a roadside stand in Langa",
+        "ea:source": "groundup",
+        "ea:certainty": "reported"
+      },
+      "ea:time": {
+        "ea:value": "8 a.m. to about 11:30 p.m.",
+        "ea:source": "groundup",
+        "ea:certainty": "reported"
+      },
+      "ea:bodyCost": {
+        "ea:value": "long days, cold winters, and working while unwell",
+        "ea:source": "groundup",
+        "ea:certainty": "reported"
+      },
+      "ea:documentedRisk": {
+        "ea:value": "some days nothing sells",
+        "ea:source": "groundup",
+        "ea:certainty": "reported"
+      },
+      "ea:linkToPractice": "Smiley is street food, so the seller's day is part of the dish."
+    }
+  ],
+  "ea:names": [
+    {
+      "ea:language": "South African English",
+      "ea:term": "smiley",
+      "ea:meaning": "cooked sheep's head",
+      "ea:verified": true,
+      "ea:source": "dewet"
+    },
+    {
+      "ea:language": "South Africa",
+      "ea:term": "skopo",
+      "ea:meaning": "cooked sheep's head",
+      "ea:verified": true,
+      "ea:source": "foodhome"
+    },
+    {
+      "ea:language": "not given in the post",
+      "ea:term": "inhloko",
+      "ea:meaning": "cooked sheep's head",
+      "ea:verified": false
+    }
+  ],
+  "ea:corrections": [
+    {
+      "ea:originalClaim": "Smell: not recorded yet.",
+      "ea:foundIn": "smiley-post",
+      "ea:finding": {
+        "ea:value": "A cooking guide the post already cites says it is ready when it is golden brown and the smell can't be ignored.",
+        "ea:source": "foodhome",
+        "ea:certainty": "reported"
+      },
+      "ea:action": "revise",
+      "ea:status": "done"
+    },
+    {
+      "ea:originalClaim": "Tender enough to pull off with your hands, credited to TasteAtlas",
+      "ea:foundIn": "smiley-post",
+      "ea:finding": {
+        "ea:value": "The TasteAtlas page, read December 24, 2026, says nothing about texture. The cooking guide calls the meat fall-off-the-bone tender.",
+        "ea:source": "foodhome",
+        "ea:certainty": "reported"
+      },
+      "ea:action": "revise",
+      "ea:status": "done"
+    }
+  ]
+}

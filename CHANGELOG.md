@@ -2,6 +2,19 @@
 
 From version 0.4 on, each entry says why a term was added, as well as what was added.
 
+## 0.5.0 (draft, 2026-12-24)
+
+**Why:** The author's recipe posts have a table of the five senses, but the format had no place for smell, taste, touch, sound or sight. A cook often knows food is ready by its smell, and that knowledge was being left out of the record.
+
+**What:**
+
+- Added `ea:senses`, with `ea:sight`, `ea:smell`, `ea:taste`, `ea:touch` and `ea:sound`. All five must be there when the part is used, so a sense nobody wrote down shows as a gap.
+- Each observation holds what was noticed (`ea:notice`), what it tells the cook (`ea:tells`), who noticed it (`ea:noticedBy`), and what was being sensed (`ea:of`) when that is not the finished dish.
+- Ugali is the first record to use it. Its sound is recorded as `not_found`.
+- Added `ea:season`: when a food is gathered or eaten, where, and why then. Building the desert date record showed there was no place for it, and four sources gave four different calendars.
+- New examples: smiley and desert date.
+- The validator now checks each record against the version it says it uses, so older records stay valid.
+
 ## 0.4.0 (draft, 2026-12-21)
 
 **Why:** On December 21, 2026, the author compared two vines in her South Florida yard. She had thought both were poisonous weeds. One appears to be winged yam (*Dioscorea alata*), a food in West Africa and a prohibited plant in Florida. The format had no word for a food that is present but not allowed, or present but not known to the person standing beside it. The plant is not yet confirmed by an expert. If it turns out to be something else, that will be recorded here.

@@ -1,0 +1,465 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "ea": "https://chicafricanculture.github.io/foodway-record/ns#"
+  },
+  "@type": "ea:Foodway",
+  "ea:schemaVersion": "0.5",
+  "ea:kind": "ingredient",
+  "name": "Desert date",
+  "description": "The bittersweet fruit of a thorny dryland tree, Balanites aegyptiaca. People also eat its leaves, flowers, kernels and oil.",
+  "ea:sources": [
+    {
+      "ea:id": "dd-post",
+      "ea:citation": "Newton, I. 2026, updated December 2026. \"Desert Date (Balanites aegyptiaca): Fruit, Leaves and Oil.\" African Food Recipes.",
+      "url": "https://www.africanfood.recipes/2026/05/desert-date-balanites-aegyptiaca.html",
+      "ea:sourceType": "author"
+    },
+    {
+      "ea:id": "nrc",
+      "ea:citation": "National Research Council. 2008. \"Balanites.\" In Lost Crops of Africa, Volume III: Fruits.",
+      "url": "https://books.nap.edu/read/11879/chapter/3",
+      "ea:sourceType": "scholarly"
+    },
+    {
+      "ea:id": "abdelaziz",
+      "ea:citation": "Abdelaziz, S. M., and others. 2020. \"Phytochemicals, Antioxidant Activity and Ethnobotanical Uses of Balanites aegyptiaca Fruits from Mauritania.\" Plants 9(3): 401.",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7154911/",
+      "ea:sourceType": "scholarly"
+    },
+    {
+      "ea:id": "kane",
+      "ea:citation": "Kane, R., and others. 2024. \"Balanites aegyptiaca: Fruits Biological Activities and Jam Valuation.\" Food & Nutrition Journal 9(3).",
+      "url": "https://www.gavinpublishers.com/article/view/balanites-aegyptiaca-l-delile-desert-date--palm-a-plant-of-mauritanian-flora-fruits-biological-activities-and-jam-valuation",
+      "ea:sourceType": "scholarly"
+    },
+    {
+      "ea:id": "dailytrust",
+      "ea:citation": "Matazu, H. K. 2024. \"Aduwa in Maiduguri.\" Daily Trust, February 25, 2024.",
+      "url": "https://dailytrust.com/aduwa-maiduguri-residents-find-natural-remedy-for-cold-pile/",
+      "ea:sourceType": "news"
+    },
+    {
+      "ea:id": "agroforestry",
+      "ea:citation": "World Agroforestry. \"Balanites aegyptiaca.\" Agroforestree Database.",
+      "url": "https://apps.worldagroforestry.org/treedb/AFTPDFS/Balanites_aegyptiaca.PDF",
+      "ea:sourceType": "scholarly"
+    },
+    {
+      "ea:id": "upenn",
+      "ea:citation": "University of Pennsylvania, African Studies Center. \"Balanites aegyptiaca.\" Famine Food Field Guide, Ethiopia.",
+      "url": "https://www.africa.upenn.edu/faminefood/category2/cat2_Balanites_aegyptiaca.htm",
+      "ea:sourceType": "web"
+    },
+    {
+      "ea:id": "djondang",
+      "ea:citation": "Djondang, K., and Ehnon Gongnet, E. 2025. \"Contribution des fruits de Balanites aegyptiaca (L.) Del. à l'économie des ménages et à la sécurité alimentaire au Tchad.\" African Crop Science Journal 33(1): 9-20.",
+      "url": "https://www.ajol.info/index.php/acsj/article/view/290966/273808",
+      "ea:sourceType": "scholarly"
+    },
+    {
+      "ea:id": "icraf",
+      "ea:citation": "Wekesa, B., and others. \"Edible Trees in Refugee Settlements and Host Communities in Arua, NW Uganda.\" ICRAF.",
+      "url": "https://data.unhcr.org/ar/documents/download/64202",
+      "ea:sourceType": "scholarly"
+    }
+  ],
+  "ea:place": {
+    "ea:value": "Dry parts of Africa, including Mauritania, Chad, Nigeria, Ethiopia and Uganda",
+    "ea:source": [
+      "abdelaziz",
+      "djondang",
+      "dailytrust",
+      "upenn",
+      "icraf"
+    ],
+    "ea:certainty": "reported"
+  },
+  "ea:authorship": {
+    "ea:naming": {
+      "ea:value": "Lalob, aduwa, sump, logbo, badana and other local names; desert date in English",
+      "ea:source": [
+        "agroforestry",
+        "dailytrust",
+        "abdelaziz",
+        "icraf",
+        "upenn"
+      ],
+      "ea:certainty": "reported"
+    },
+    "ea:technique": {
+      "ea:value": "Peel the fruit and suck or chew the pulp off the stone",
+      "ea:source": "dd-post",
+      "ea:certainty": "reported"
+    },
+    "ea:origin": {
+      "ea:value": "A wild tree of the African drylands",
+      "ea:source": "nrc",
+      "ea:certainty": "reported"
+    },
+    "ea:communalMeaning": {
+      "ea:value": "Children eat it whenever it is ripe. In food shortages adults eat it too.",
+      "ea:source": "upenn",
+      "ea:certainty": "reported",
+      "ea:note": "this is custom in one guide from Ethiopia, not a rule about who may eat it; no source read gives such a rule"
+    }
+  },
+  "ea:steps": [
+    {
+      "ea:position": 1,
+      "text": "Break off the brittle skin and suck the pulp from the stone. The kernels need long treatment before they can be eaten, and that is not given here.",
+      "ea:lineage": [
+        {
+          "ea:person": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "not_applicable",
+              "ea:reason": "many people, no single teacher"
+            }
+          },
+          "ea:relation": "children and adults who eat the fruit",
+          "ea:generation": {
+            "ea:value": null,
+            "ea:absence": {
+              "ea:absenceKind": "not_recorded",
+              "ea:reason": "no source says how the habit is passed on"
+            }
+          },
+          "ea:learnedBy": "unknown"
+        }
+      ]
+    }
+  ],
+  "ea:season": [
+    {
+      "ea:where": "Nigeria",
+      "ea:of": "ripe fruit",
+      "ea:when": {
+        "ea:value": "December and January, sometimes March to July",
+        "ea:source": "agroforestry",
+        "ea:certainty": "reported"
+      }
+    },
+    {
+      "ea:where": "Nigeria (fruit sold in Maiduguri)",
+      "ea:of": "harvest",
+      "ea:when": {
+        "ea:value": "typically late summer",
+        "ea:source": "dailytrust",
+        "ea:certainty": "reported",
+        "ea:note": "does not match the entry above; both are kept"
+      }
+    },
+    {
+      "ea:where": "Mayo-Kebbi Est, Chad",
+      "ea:of": "harvest",
+      "ea:when": {
+        "ea:value": "November to February, for 97% of 100 households",
+        "ea:source": "djondang",
+        "ea:certainty": "measured"
+      }
+    },
+    {
+      "ea:where": "Mauritania",
+      "ea:of": "harvest",
+      "ea:when": {
+        "ea:value": "March to May, the answer of 43 of 70 people in Nouakchott",
+        "ea:source": "abdelaziz",
+        "ea:certainty": "measured",
+        "ea:note": "the authors' own text favors winter"
+      }
+    },
+    {
+      "ea:of": "leaves",
+      "ea:when": {
+        "ea:value": "deep into the dry season, when grasses have withered",
+        "ea:source": "nrc",
+        "ea:certainty": "reported"
+      },
+      "ea:why": {
+        "ea:value": "a deep taproot can reach the water table",
+        "ea:source": "nrc",
+        "ea:certainty": "reported"
+      }
+    }
+  ],
+  "ea:senses": {
+    "ea:sight": [
+      {
+        "ea:of": "young fruit",
+        "ea:notice": {
+          "ea:value": "green",
+          "ea:source": "nrc",
+          "ea:certainty": "reported"
+        },
+        "ea:tells": {
+          "ea:value": "not ripe yet",
+          "ea:source": "nrc",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "writers of Lost Crops of Africa"
+      },
+      {
+        "ea:notice": {
+          "ea:value": "yellow-red, and sometimes wrinkled",
+          "ea:source": "nrc",
+          "ea:certainty": "reported"
+        },
+        "ea:tells": {
+          "ea:value": "ripe",
+          "ea:source": "nrc",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "writers of Lost Crops of Africa"
+      },
+      {
+        "ea:notice": {
+          "ea:value": "brown or pale brown",
+          "ea:source": "agroforestry",
+          "ea:certainty": "reported"
+        },
+        "ea:tells": {
+          "ea:value": "ripe",
+          "ea:source": "agroforestry",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "World Agroforestry"
+      }
+    ],
+    "ea:smell": [
+      {
+        "ea:of": "fresh fruit",
+        "ea:notice": {
+          "ea:value": null,
+          "ea:absence": {
+            "ea:absenceKind": "not_found",
+            "ea:reason": "no source read describes it",
+            "ea:searched": "National Research Council, Abdelaziz and others, Kane and others, Daily Trust, World Agroforestry, University of Pennsylvania, Djondang and Gongnet, ICRAF"
+          }
+        }
+      },
+      {
+        "ea:of": "jam made from the fruit",
+        "ea:notice": {
+          "ea:value": "acceptable to 73%, pleasant to 18%, unpleasant to 8%",
+          "ea:source": "kane",
+          "ea:certainty": "measured",
+          "ea:note": "they rated it but did not say what it smelled like"
+        },
+        "ea:noticedBy": "60 tasters in Mauritania"
+      },
+      {
+        "ea:of": "roasted kernels",
+        "ea:notice": {
+          "ea:value": "an enticing aroma",
+          "ea:source": "nrc",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "writers of Lost Crops of Africa"
+      }
+    ],
+    "ea:taste": [
+      {
+        "ea:notice": {
+          "ea:value": "sweet and bitter together",
+          "ea:source": "abdelaziz",
+          "ea:certainty": "measured"
+        },
+        "ea:noticedBy": "62 of 70 people in Nouakchott, Mauritania"
+      },
+      {
+        "ea:of": "green fruit",
+        "ea:notice": {
+          "ea:value": "bitter",
+          "ea:source": "nrc",
+          "ea:certainty": "reported"
+        },
+        "ea:tells": {
+          "ea:value": "not ripe yet",
+          "ea:source": "nrc",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "writers of Lost Crops of Africa"
+      },
+      {
+        "ea:of": "kernel oil",
+        "ea:notice": {
+          "ea:value": "almost tasteless",
+          "ea:source": "nrc",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "writers of Lost Crops of Africa"
+      }
+    ],
+    "ea:touch": [
+      {
+        "ea:notice": {
+          "ea:value": "a brittle coat over sticky pulp and a hard stone",
+          "ea:source": "agroforestry",
+          "ea:certainty": "reported"
+        },
+        "ea:tells": {
+          "ea:value": "ripe",
+          "ea:source": "agroforestry",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "World Agroforestry"
+      },
+      {
+        "ea:of": "the pulp",
+        "ea:notice": {
+          "ea:value": "gummy and often stringy",
+          "ea:source": "nrc",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "writers of Lost Crops of Africa"
+      },
+      {
+        "ea:of": "jam made from the fruit",
+        "ea:notice": {
+          "ea:value": "like honey",
+          "ea:source": "kane",
+          "ea:certainty": "measured"
+        },
+        "ea:noticedBy": "80% of 60 tasters in Mauritania"
+      }
+    ],
+    "ea:sound": [
+      {
+        "ea:notice": {
+          "ea:value": null,
+          "ea:absence": {
+            "ea:absenceKind": "not_found",
+            "ea:reason": "the skin is called brittle, but no source read says what it sounds like",
+            "ea:searched": "National Research Council, Abdelaziz and others, Kane and others, Daily Trust, World Agroforestry, University of Pennsylvania, Djondang and Gongnet, ICRAF"
+          }
+        }
+      }
+    ]
+  },
+  "ea:upstreamLabor": [
+    {
+      "ea:stage": "Gathering the fruit",
+      "ea:who": {
+        "ea:value": "Women in 82% of households and children in 79%, in Mayo-Kebbi Est, Chad",
+        "ea:source": "djondang",
+        "ea:certainty": "measured"
+      },
+      "ea:time": {
+        "ea:value": "5 to 10 hours a week for 41% of gatherers, 11 to 20 hours for 33%, more than 20 hours for 25%",
+        "ea:source": "djondang",
+        "ea:certainty": "measured"
+      },
+      "ea:bodyCost": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_asked",
+          "ea:reason": "the study counts hours, not the strain"
+        }
+      },
+      "ea:documentedRisk": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_found",
+          "ea:reason": "no source read reports injuries, though the tree is thorny",
+          "ea:searched": "National Research Council, Abdelaziz and others, Kane and others, Daily Trust, World Agroforestry, University of Pennsylvania, Djondang and Gongnet, ICRAF"
+        }
+      },
+      "ea:linkToPractice": "The fruit comes mostly from wild trees, so gathering is the first cost."
+    },
+    {
+      "ea:stage": "Selling in Maiduguri, Nigeria",
+      "ea:who": {
+        "ea:value": "mostly young boys, many of them 14 or 15, some out of school",
+        "ea:source": "dailytrust",
+        "ea:certainty": "reported"
+      },
+      "ea:time": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_recorded",
+          "ea:reason": "the article does not give their hours"
+        }
+      },
+      "ea:bodyCost": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_asked",
+          "ea:reason": "the article does not ask"
+        }
+      },
+      "ea:documentedRisk": {
+        "ea:value": null,
+        "ea:absence": {
+          "ea:absenceKind": "not_asked",
+          "ea:reason": "the article does not ask"
+        }
+      },
+      "ea:linkToPractice": "The article is about aduwa as a remedy. The boys selling it are in the background."
+    }
+  ],
+  "ea:names": [
+    {
+      "ea:language": "Arabic",
+      "ea:term": "lalob",
+      "ea:meaning": "the fruit",
+      "ea:verified": true,
+      "ea:source": "agroforestry"
+    },
+    {
+      "ea:language": "Arabic",
+      "ea:term": "heglig",
+      "ea:meaning": "the tree",
+      "ea:verified": true,
+      "ea:source": "agroforestry"
+    },
+    {
+      "ea:language": "northern Nigeria",
+      "ea:term": "aduwa",
+      "ea:meaning": "desert date",
+      "ea:verified": true,
+      "ea:source": "dailytrust"
+    },
+    {
+      "ea:language": "Wolof",
+      "ea:term": "sump",
+      "ea:meaning": "desert date",
+      "ea:verified": true,
+      "ea:source": "abdelaziz"
+    },
+    {
+      "ea:language": "Hassaniya",
+      "ea:term": "toogga",
+      "ea:meaning": "desert date",
+      "ea:verified": true,
+      "ea:source": "abdelaziz"
+    },
+    {
+      "ea:language": "Amharic",
+      "ea:term": "badana, guasa",
+      "ea:meaning": "desert date",
+      "ea:verified": true,
+      "ea:source": "upenn"
+    },
+    {
+      "ea:language": "Lugbara",
+      "ea:term": "logbo",
+      "ea:meaning": "desert date",
+      "ea:verified": true,
+      "ea:source": "icraf"
+    }
+  ],
+  "ea:corrections": [
+    {
+      "ea:originalClaim": "In northwest Uganda, the oil is a major source of income for women.",
+      "ea:foundIn": "dd-post",
+      "ea:finding": {
+        "ea:value": "The report says this about shea. It calls desert date products a ready source of income but does not say whose.",
+        "ea:source": "icraf",
+        "ea:certainty": "reported"
+      },
+      "ea:action": "revise",
+      "ea:status": "done"
+    }
+  ]
+}

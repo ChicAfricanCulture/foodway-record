@@ -4,7 +4,7 @@
     "ea": "https://chicafricanculture.github.io/foodway-record/ns#"
   },
   "@type": "ea:Foodway",
-  "ea:schemaVersion": "0.4",
+  "ea:schemaVersion": "0.5",
   "ea:kind": "recipe",
   "name": "Ugali",
   "description": "Cornmeal boiled into a firm dough, from East and Southern Africa.",
@@ -48,6 +48,30 @@
       "ea:citation": "World Bank. Africa Myths and Facts: Women, Agriculture and Work in Africa.",
       "url": "https://www.worldbank.org/en/programs/africa-myths-and-facts/publication/women-agriculture-and-work-in-africa",
       "ea:sourceType": "survey"
+    },
+    {
+      "ea:id": "nairobi-kitchen",
+      "ea:citation": "Nairobi Kitchen. 2017. \"How to Cook Perfect Ugali.\"",
+      "url": "https://nairobikitchen.blogspot.com/2017/07/how-to-cook-perfect-ugali.html",
+      "ea:sourceType": "web"
+    },
+    {
+      "ea:id": "dutchesswanga",
+      "ea:citation": "Dutchesswanga. 2018. \"Let's Cook Kenya's Most Popular Meal: Ugali and Sukuma Wiki.\" Steemit, February 22, 2018.",
+      "url": "https://steemit.com/food/@dutchesswanga/let-s-cook-kenya-s-most-popular-meal-ugali-and-sukumawiki",
+      "ea:sourceType": "web"
+    },
+    {
+      "ea:id": "wafula",
+      "ea:citation": "Wafula. \"Indigenous Technical Knowledge and Formulations of Ugali and Uji in Kenya.\" SlideShare.",
+      "url": "https://slideshare.net/GeorgeWafula/indigenous-technical-knowledge-and-formulations-of-ugali-and-uji-in-kenya",
+      "ea:sourceType": "scholarly"
+    },
+    {
+      "ea:id": "icrisat",
+      "ea:citation": "Mukuru, S., Mushonga, J. N., and Murty, D. S. \"Sorghum Ugali.\" ICRISAT.",
+      "url": "https://oar.icrisat.org/4081/1/CP_82.pdf",
+      "ea:sourceType": "scholarly"
     }
   ],
   "ea:place": {
@@ -153,6 +177,148 @@
       ]
     }
   ],
+  "ea:senses": {
+    "ea:sight": [
+      {
+        "ea:notice": {
+          "ea:value": "it comes away from the sides of the pot",
+          "ea:source": "nairobi-kitchen",
+          "ea:certainty": "reported"
+        },
+        "ea:tells": {
+          "ea:value": "it is ready",
+          "ea:source": "nairobi-kitchen",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "the cook who writes Nairobi Kitchen"
+      },
+      {
+        "ea:of": "sorghum ugali",
+        "ea:notice": {
+          "ea:value": "no lumps",
+          "ea:source": "icrisat",
+          "ea:certainty": "reported"
+        },
+        "ea:tells": {
+          "ea:value": "it was made well",
+          "ea:source": "icrisat",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "ICRISAT researchers and Kenyan taste panels"
+      }
+    ],
+    "ea:smell": [
+      {
+        "ea:notice": {
+          "ea:value": "a sort of nutty smell",
+          "ea:source": "dutchesswanga",
+          "ea:certainty": "reported"
+        },
+        "ea:tells": {
+          "ea:value": "it is ready",
+          "ea:source": "dutchesswanga",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "Dutchesswanga, a Kenyan home cook"
+      },
+      {
+        "ea:notice": {
+          "ea:value": "slightly burnt",
+          "ea:source": "wafula",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "the authors of the Kenya study"
+      },
+      {
+        "ea:of": "ugali with roasted finger millet or sorghum mixed in",
+        "ea:notice": {
+          "ea:value": "lightly roasted",
+          "ea:source": "wafula",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "the authors of the Kenya study"
+      }
+    ],
+    "ea:taste": [
+      {
+        "ea:notice": {
+          "ea:value": "bland and starchy",
+          "ea:source": "wafula",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "the authors of the Kenya study"
+      },
+      {
+        "ea:of": "badly cooked ugali",
+        "ea:notice": {
+          "ea:value": "bitter",
+          "ea:source": "wafula",
+          "ea:certainty": "reported"
+        },
+        "ea:tells": {
+          "ea:value": "it was badly cooked",
+          "ea:source": "wafula",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "focus groups of women from ten counties in western Kenya"
+      }
+    ],
+    "ea:touch": [
+      {
+        "ea:notice": {
+          "ea:value": "kneads into a ball while it is warm",
+          "ea:source": "wafula",
+          "ea:certainty": "reported"
+        },
+        "ea:tells": {
+          "ea:value": "it was cooked well",
+          "ea:source": "wafula",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "focus groups of women from ten counties in western Kenya"
+      },
+      {
+        "ea:of": "badly cooked ugali",
+        "ea:notice": {
+          "ea:value": "gummy, and sticks to the roof of the mouth",
+          "ea:source": "wafula",
+          "ea:certainty": "reported"
+        },
+        "ea:tells": {
+          "ea:value": "it was badly cooked",
+          "ea:source": "wafula",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "the Kenya study"
+      },
+      {
+        "ea:of": "sorghum ugali",
+        "ea:notice": {
+          "ea:value": "does not stick to the fingers or teeth",
+          "ea:source": "icrisat",
+          "ea:certainty": "reported"
+        },
+        "ea:tells": {
+          "ea:value": "it was made well",
+          "ea:source": "icrisat",
+          "ea:certainty": "reported"
+        },
+        "ea:noticedBy": "ICRISAT researchers and Kenyan taste panels"
+      }
+    ],
+    "ea:sound": [
+      {
+        "ea:notice": {
+          "ea:value": null,
+          "ea:absence": {
+            "ea:absenceKind": "not_found",
+            "ea:reason": "none of the four sources read for the senses says what it sounds like",
+            "ea:searched": "Nairobi Kitchen, Dutchesswanga, Wafula (first part of the study), and ICRISAT"
+          }
+        }
+      }
+    ]
+  },
   "ea:upstreamLabor": [
     {
       "ea:stage": "Growing and milling the maize",

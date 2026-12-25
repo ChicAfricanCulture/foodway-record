@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Foodway Record Namespace (v0.4)</title>
+<title>Foodway Record Namespace (v0.5)</title>
 <style>
 body{font-family:system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}
 dt{margin-top:1rem;font-weight:600} dd{margin-left:1.5rem} code{background:#f3f3f3;padding:0 .2rem}
@@ -11,11 +11,11 @@ dt{margin-top:1rem;font-weight:600} dd{margin-left:1.5rem} code{background:#f3f3
 </style>
 </head>
 <body>
-<h1>Foodway Record Namespace (v0.4)</h1>
-<p>By Ivy Newton, The African Gourmet. Draft 0.4.</p>
+<h1>Foodway Record Namespace (v0.5)</h1>
+<p>By Ivy Newton, The African Gourmet. Draft 0.5.</p>
 <p>Namespace: <code>ea:</code> = <code>https://chicafricanculture.github.io/foodway-record/ns#</code></p>
 <p>This page lists the terms of the Foodway Record format. Each term has an anchor, so <a href="#who"><code>ns#who</code></a> links straight to its entry.</p>
-<p><a href="./">README</a> &middot; <a href="schema/foodway-record-0.4.schema.json">Schema (foodway-record-0.4.schema.json)</a> &middot; <a href="https://github.com/ChicAfricanCulture/foodway-record">Repository</a></p>
+<p><a href="./">README</a> &middot; <a href="schema/foodway-record-0.5.schema.json">Schema (foodway-record-0.5.schema.json)</a> &middot; <a href="https://github.com/ChicAfricanCulture/foodway-record">Repository</a></p>
 
 <h2 id="claims">Claims: the one rule</h2>
 <p>Every fact in a record is a claim: either a value with its source, or <code>null</code> with a typed absence. A bare <code>null</code> is not allowed. Terms below marked <em>claim</em> follow this rule.</p>
@@ -46,11 +46,12 @@ not_known_here (it is present, but the knowledge of it as food did not reach the
 <dl>
 <dt id="Foodway"><code>ea:Foodway</code></dt><dd>The type of every record: <code>"@type": "ea:Foodway"</code>.</dd>
 <dt id="kind"><code>ea:kind</code></dt><dd>The kind of record. One of: recipe, ritual, kitchen, practice, ingredient.</dd>
-<dt id="schemaVersion"><code>ea:schemaVersion</code></dt><dd>The format version, &quot;0.4&quot;.</dd>
+<dt id="schemaVersion"><code>ea:schemaVersion</code></dt><dd>The format version, &quot;0.5&quot;.</dd>
 <dt id="place"><code>ea:place</code></dt><dd><em>Claim.</em> Where the practice comes from or is recorded.</dd>
 <dt id="standardRecord"><code>ea:standardRecord</code></dt><dd>What existing formats already hold, such as a Schema.org Recipe with prepTime, kept beside what they leave out.</dd>
 <dt id="authorship"><code>ea:authorship</code></dt><dd>The four acts of narrative authorship.</dd>
 <dt id="steps"><code>ea:steps</code></dt><dd>The steps of the practice, each with its lineage.</dd>
+<dt id="senses"><code>ea:senses</code></dt><dd>What people noticed with each of the five senses.</dd>
 <dt id="upstreamLabor"><code>ea:upstreamLabor</code></dt><dd>The work that comes before the counter.</dd>
 <dt id="names"><code>ea:names</code></dt><dd>Local terms for the practice and its parts.</dd>
 <dt id="corrections"><code>ea:corrections</code></dt><dd>Claims checked and found wrong, including claims in the author's own post.</dd>
@@ -89,6 +90,28 @@ documented (known from a written or recorded source);
 unknown.</dd>
 <dt id="contribution"><code>ea:contribution</code></dt><dd>What this person added or passed on.</dd>
 <dt id="quote"><code>ea:quote</code></dt><dd><em>Claim.</em> Their own words.</dd>
+</dl>
+
+<h2>Senses (ea:senses)</h2>
+<p>When a record uses this part, all five senses must be there. A sense nobody wrote down is recorded as a gap, not left out.</p>
+<dl>
+<dt id="sight"><code>ea:sight</code></dt><dd>What people saw. One or more observations.</dd>
+<dt id="smell"><code>ea:smell</code></dt><dd>What people smelled.</dd>
+<dt id="taste"><code>ea:taste</code></dt><dd>What people tasted.</dd>
+<dt id="touch"><code>ea:touch</code></dt><dd>What people felt, in the hand or the mouth.</dd>
+<dt id="sound"><code>ea:sound</code></dt><dd>What people heard.</dd>
+<dt id="notice"><code>ea:notice</code></dt><dd><em>Claim.</em> What was noticed.</dd>
+<dt id="of"><code>ea:of</code></dt><dd>What was being sensed, when it is not the finished dish: a stage, a part or a version.</dd>
+<dt id="tells"><code>ea:tells</code></dt><dd><em>Claim.</em> What the sign tells the cook or eater.</dd>
+<dt id="noticedBy"><code>ea:noticedBy</code></dt><dd>Who noticed it. Required when there is something noticed. This can be a different person from the author of the source.</dd>
+</dl>
+
+<h2>Season (ea:season)</h2>
+<p>One entry for each place, part or occasion. Sources that disagree can both be kept. Uses <code>ea:where</code> and <code>ea:of</code>.</p>
+<dl>
+<dt id="season"><code>ea:season</code></dt><dd>When the food is gathered or eaten.</dd>
+<dt id="when"><code>ea:when</code></dt><dd><em>Claim.</em> The time of year, or the occasion.</dd>
+<dt id="why"><code>ea:why</code></dt><dd><em>Claim.</em> Why then: weather, water, custom or work.</dd>
 </dl>
 
 <h2>By place (ea:byPlace)</h2>

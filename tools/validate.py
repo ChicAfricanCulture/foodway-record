@@ -12,7 +12,8 @@ import sys
 import jsonschema
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCHEMA = os.path.join(HERE, "..", "schema", "foodway-record-0.4.schema.json")
+SCHEMAS = os.path.join(HERE, "..", "schema")
+LATEST = "0.5"
 
 
 def source_ids_used(obj, found):
@@ -27,12 +28,20 @@ def source_ids_used(obj, found):
     return found
 
 
+def validator_for(record):
+    """Check each record against the version of the format it says it uses."""
+    version = str(record.get("ea:schemaVersion", LATEST))
+    path = os.path.join(SCHEMAS, f"foodway-record-{version}.schema.json")
+    if not os.path.exists(path):
+        path = os.path.join(SCHEMAS, f"foodway-record-{LATEST}.schema.json")
+    return jsonschema.Draft202012Validator(json.load(open(path, encoding="utf-8")))
+
+
 def main(paths):
-    validator = jsonschema.Draft202012Validator(json.load(open(SCHEMA, encoding="utf-8")))
     failed = False
     for path in paths:
         record = json.load(open(path, encoding="utf-8"))
-        errors = list(validator.iter_errors(record))
+        errors = list(validator_for(record).iter_errors(record))
         listed = {s["ea:id"] for s in record.get("ea:sources", [])}
         missing = source_ids_used(record, set()) - listed
         if errors or missing:
