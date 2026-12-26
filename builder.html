@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foodway Record Builder — Edible Archives</title>
+<style>
+:root{--bg:#fbf6ed;--paper:#fffdf8;--ink:#30291f;--muted:#665b4c;--line:#dfd3c0;--accent:#8c3f20;--accent-dark:#6d2e16;--soft:#f3e8d6;--green:#315c43;--red:#a1261c}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#493522;color:#fff9ed;padding:2rem 1rem 1.6rem}
+header .inner,main{max-width:1120px;margin:0 auto}
+header a{color:#fff0d5}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;margin:0 0 .4rem}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .6rem}
+h1{font-size:clamp(2rem,5vw,3rem)} h2{font-size:1.45rem} h3{font-size:1.15rem}
+header p{margin:.4rem 0;max-width:48rem}
+main{padding:1.25rem 1rem 3rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+button{font:inherit;cursor:pointer;border:1px solid #bca98e;background:var(--paper);color:var(--ink);border-radius:9px;padding:.55rem .85rem;min-height:42px}
+button:hover{background:var(--soft)}
+button.primary{background:var(--accent);border-color:var(--accent);color:white;font-weight:600}
+button.primary:hover{background:var(--accent-dark)}
+button.small{font-size:.88rem;padding:.3rem .65rem;min-height:36px}
+button.remove{border:0;background:transparent;color:var(--red);text-decoration:underline;padding-left:.3rem;padding-right:.3rem}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #b56b22;outline-offset:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:1.25rem;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1.15rem;margin:0 0 1rem;min-width:0}
+.hint{color:var(--muted);font-size:.91rem;margin:.15rem 0 .8rem}
+.field{margin:.8rem 0;min-width:0}
+label,.label{display:block;font-weight:600;font-size:.95rem;margin-bottom:.3rem}
+input[type=text],input[type=url],input[type=number],input[type=date],select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid #bfb19c;border-radius:8px;padding:.6rem .7rem;min-height:43px}
+textarea{resize:vertical;min-height:76px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 .8rem}
+.check{display:flex;align-items:flex-start;gap:.5rem;font-weight:400;margin:.35rem 0;cursor:pointer}
+.check input{width:18px;height:18px;margin:.2rem 0 0;accent-color:var(--accent);flex:none}
+.fact{border-left:3px solid var(--soft);padding-left:.75rem;margin:1rem 0}
+.fact .check{font-size:.88rem;color:var(--muted)}
+.fact.missing{border-left-color:#c68a43;background:#fff8e9;padding:.5rem .75rem;border-radius:0 8px 8px 0}
+.item{border:1px solid var(--line);border-radius:10px;padding:.85rem;margin:.85rem 0;background:#fffefa}
+.itemhead{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+.itemhead h3{margin:0}
+.actions{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}
+details.card>summary{cursor:pointer;font-family:Georgia,serif;font-size:1.2rem;font-weight:700}
+details.card[open]>summary{margin-bottom:.8rem}
+.choices{display:flex;flex-wrap:wrap;gap:.4rem;border:0;padding:0;margin:.8rem 0}
+.choices legend{font-weight:600;font-size:.95rem;margin-bottom:.35rem}
+.choices .check{margin:0;border:1px solid var(--line);border-radius:20px;padding:.3rem .7rem;background:white;align-items:center;font-size:.92rem}
+.choices .check:has(input:checked){background:#f1dfc8;border-color:var(--accent)}
+.output{position:sticky;top:1rem}
+.tabs{display:flex;gap:.35rem;border-bottom:1px solid var(--line);margin-bottom:1rem;flex-wrap:wrap}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;padding:.5rem}
+.tabs button[aria-selected=true]{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#30291f;color:#fff8e9;padding:1rem;border-radius:9px;font-size:.8rem;max-height:65vh;overflow:auto}
+#plain{max-height:65vh;overflow:auto;overflow-wrap:anywhere}
+#plain h3{font-size:1.7rem}
+#plain h4{margin:1.1rem 0 .3rem;color:var(--accent);font-size:1rem}
+#plain p{margin:.3rem 0}
+#plain ul,#plain ol{padding-left:1.3rem;margin:.3rem 0}
+#plain li{margin:.35rem 0}
+.gap{color:#80501b;font-style:italic}
+.src{color:var(--muted);font-size:.82rem}
+.errors{background:#fff0e9;border:1px solid #e5b9a4;border-radius:9px;padding:.7rem .8rem .7rem 1.8rem;color:#852c1d;font-size:.9rem}
+.ready{color:var(--green);font-weight:600;font-size:.92rem}
+.warning{background:#fff3d6;padding:.7rem;border-radius:8px;font-size:.9rem}
+#status{min-height:1.5rem;font-size:.92rem}
+[hidden]{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:1.5rem}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.output{position:static}#plain,pre{max-height:none}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.card{padding:.9rem}.item{padding:.65rem}header{padding-top:1.4rem}}
+</style>
+</head>
+<body>
+<header><div class="inner">
+<p class="eyebrow">Edible Archives · SARAH · Foodway Record draft 0.6</p>
+<h1>Tell the story of a food</h1>
+<p>Write down a dish or a food practice, who passed it on, and what people remember. Start with what you know. The form builds the archive file for you.</p>
+<p><a href="./">About Foodway Record</a> · <a href="ns.html">List of terms</a></p>
+</div></header>
+<main>
+<div class="toolbar" aria-label="Start a record">
+<button type="button" id="loadSample">Load sample (Kampala orphanage posho)</button>
+<button type="button" id="loadStarter">Load simple starter</button>
+<button type="button" id="clearForm">Clear form</button>
+</div>
+<div class="layout">
+<form id="form" novalidate></form>
+<aside class="card output" aria-label="Your record">
+<h2>Your record</h2>
+<div class="tabs" role="tablist" aria-label="Preview format">
+<button type="button" role="tab" id="tabPlain" aria-controls="plain" aria-selected="true">Plain-English preview</button>
+<button type="button" role="tab" id="tabJson" aria-controls="json" aria-selected="false">Real v0.6 file (.jsonld)</button>
+</div>
+<div id="plain" role="tabpanel" aria-labelledby="tabPlain"></div>
+<pre id="json" role="tabpanel" aria-labelledby="tabJson" hidden></pre>
+<div id="validation" aria-live="polite"></div>
+<div class="toolbar" style="margin-top:1rem;margin-bottom:.3rem">
+<button type="button" class="primary" id="download">Download .foodway.jsonld</button>
+<button type="button" id="copy">Copy JSON</button>
+</div>
+<div id="status" role="status"></div>
+<p class="hint">Everything stays in this browser. Nothing is uploaded or saved automatically. Download your file before closing the page.</p>
+</aside>
+</div>
+<noscript>This form needs JavaScript to build a record.</noscript>
+<footer>Foodway Record by Ivy Newton, The African Gourmet · CC BY 4.0</footer>
+</main>
+<script>
+const SAMPLES = {
+  "kampala": {
+    "@context": {
+      "@vocab": "https://schema.org/",
+      "ea": "https://chicafricanculture.github.io/foodway-record/ns#"
+    },
+    "@type": "ea:Foodway",
+    "ea:schemaVersion": "0.6",
+    "ea:kind": "practice",
+    "name": "Posho and beans in Kampala children's homes",
+    "description": "Daily meal of posho (maize meal) and beans in five children's homes in Kampala, Uganda, described by 43 resident girls aged 12 to 17 in 2013. First Foodway Record 0.6 pilot, from Ivy Newton's orphanage foodways essay.",
+    "ea:place": {
+      "ea:value": "Kampala, Uganda (five children's homes)",
+      "ea:source": "vogt2016"
+    },
+    "ea:setting": "orphanage",
+    "ea:lineage": [
+      {
+        "ea:person": {
+          "ea:value": null,
+          "ea:absence": {
+            "ea:absenceKind": "not_asked",
+            "ea:reason": "Neither the cooks nor who taught them to cook the dish were interviewed or named in the study."
+          }
+        },
+        "ea:relation": "institutional cook (teacher unknown)",
+        "ea:generation": {
+          "ea:value": null,
+          "ea:absence": {
+            "ea:absenceKind": "not_asked",
+            "ea:reason": "The cooks' lineage was not investigated."
+          }
+        },
+        "ea:learnedBy": "unknown"
+      }
+    ],
+    "ea:authorship": {
+      "ea:technique": {
+        "ea:value": "Beans are fried as part of preparation, though some girls criticized that they were not fried properly.",
+        "ea:source": "vogt2016",
+        "ea:note": "No full cooking method was recorded."
+      },
+      "ea:communalMeaning": [
+        {
+          "ea:value": "Some girls liked the daily posho and beans; others grew tired of it.",
+          "ea:source": "vogt2016"
+        },
+        {
+          "ea:value": "In one Kampala home, asking for more food could lead to being chased away or beaten.",
+          "ea:source": "vogt2016"
+        },
+        {
+          "ea:value": "Separate study of residential care: a meal can be meant as comfort and received as a rule.",
+          "ea:source": "dorrer2010"
+        },
+        {
+          "ea:value": "God's Golden Acre, KwaZulu-Natal (separate home): the traditional Zulu menu was intended to keep children's food consistent with home.",
+          "ea:source": "colby2006"
+        },
+        {
+          "ea:value": "God's Golden Acre, KwaZulu-Natal (separate home): Caroline Horn worried that the diet was too high in carbohydrates.",
+          "ea:source": "colby2006"
+        }
+      ]
+    },
+    "ea:voices": [
+      {
+        "ea:speaker": {
+          "ea:value": "resident girls aged 12 to 17",
+          "ea:source": "vogt2016"
+        },
+        "ea:role": "child",
+        "ea:quote": {
+          "ea:value": "The beans were not fried properly.",
+          "ea:source": "vogt2016",
+          "ea:note": "Reported complaint of some of the girls."
+        },
+        "ea:about": "taste"
+      },
+      {
+        "ea:speaker": {
+          "ea:value": "resident girls aged 12 to 17",
+          "ea:source": "vogt2016"
+        },
+        "ea:role": "child",
+        "ea:quote": {
+          "ea:value": "Girls reported firewood shortages as the main obstacle to boiling drinking water.",
+          "ea:source": "vogt2016",
+          "ea:note": "Reported statement, not a verbatim quotation."
+        },
+        "ea:about": "firewood and water"
+      },
+      {
+        "ea:speaker": {
+          "ea:value": "Caroline Horn",
+          "ea:source": "colby2006"
+        },
+        "ea:role": "observer",
+        "ea:quote": {
+          "ea:value": "very high in carbohydrates; not too good for them",
+          "ea:source": "colby2006",
+          "ea:note": "Volunteer at God's Golden Acre, KwaZulu-Natal."
+        },
+        "ea:about": "nutrition"
+      }
+    ],
+    "ea:comparedTo": [
+      {
+        "ea:baseline": "Kampala girls' family meals before separation",
+        "ea:comparison": {
+          "ea:value": null,
+          "ea:absence": {
+            "ea:absenceKind": "not_found",
+            "ea:reason": "No comparison with the Kampala girls' earlier home meals was found in the accounts used here."
+          }
+        }
+      },
+      {
+        "ea:baseline": "Family meals of children at God's Golden Acre, KwaZulu-Natal (separate South African home)",
+        "ea:comparison": {
+          "ea:value": "A volunteer described a traditional Zulu menu of rice, puthu, porridge, samp and beans, curried beans, and sometimes chicken or beef. No child or cook confirmed that it matched home food.",
+          "ea:source": "colby2006"
+        },
+        "ea:intent": {
+          "ea:value": "Children visited their families on weekends and holidays; leaders wanted their eating to stay consistent.",
+          "ea:source": "colby2006"
+        }
+      }
+    ],
+    "ea:senses": {
+      "ea:taste": [
+        {
+          "ea:notice": {
+            "ea:value": "Varied by home: girls at one home were content with the taste; at another, most liked it, though some complained the beans were not fried properly.",
+            "ea:source": "vogt2016"
+          },
+          "ea:of": "beans and posho",
+          "ea:noticedBy": "resident girls aged 12 to 17"
+        }
+      ]
+    },
+    "ea:upstreamLabor": [
+      {
+        "ea:stage": "Firewood supply and boiling drinking water",
+        "ea:who": {
+          "ea:value": null,
+          "ea:absence": {
+            "ea:absenceKind": "not_recorded",
+            "ea:reason": "The study does not record who supplied the firewood."
+          }
+        },
+        "ea:time": {
+          "ea:value": null,
+          "ea:absence": {
+            "ea:absenceKind": "not_asked",
+            "ea:reason": "Time spent supplying firewood was not examined."
+          }
+        },
+        "ea:bodyCost": {
+          "ea:value": null,
+          "ea:absence": {
+            "ea:absenceKind": "not_asked",
+            "ea:reason": "Smoke and physical strain on the cooks were not measured."
+          }
+        },
+        "ea:documentedRisk": {
+          "ea:value": "Shortage of firewood prevented boiling water, blocking access to clean drinking water.",
+          "ea:source": "vogt2016"
+        },
+        "ea:linkToPractice": "Fuel and water affect what the kitchen can cook and serve."
+      }
+    ],
+    "ea:consent": {
+      "ea:permission": "unknown",
+      "ea:note": "From published studies; no child is named. Separate permission for this archive is not recorded."
+    },
+    "ea:sources": [
+      {
+        "ea:id": "vogt2016",
+        "ea:citation": "Vogt, L. E., Rukooko, B., Iversen, P. O., and Eide, W. B. (2016). Human rights dimensions of food, health and care in children's homes in Kampala, Uganda: a qualitative study. BMC International Health and Human Rights.",
+        "url": "https://doi.org/10.1186/s12914-016-0086-y",
+        "ea:sourceType": "scholarly"
+      },
+      {
+        "ea:id": "dorrer2010",
+        "ea:citation": "Dorrer, McIntosh, Punch, et al. (2010). Children and food practices in residential care: ambivalence in the 'institutional' home. Children's Geographies.",
+        "url": "https://doi.org/10.1080/14733285.2010.494863",
+        "ea:sourceType": "scholarly"
+      },
+      {
+        "ea:id": "colby2006",
+        "ea:citation": "Colby-Newton, M. (2006). Raising the Future: An Introduction to Three Organizations Caring for Orphans and Vulnerable Children Using the Cluster Foster Care Model in Kwa-Zulu Natal. Independent Study Project, SIT Study Abroad. Food passages on pages 39 and 42.",
+        "url": "https://digitalcollections.sit.edu/isp_collection/256",
+        "ea:sourceType": "archive"
+      }
+    ]
+  },
+  "starter": {
+    "@context": {
+      "@vocab": "https://schema.org/",
+      "ea": "https://chicafricanculture.github.io/foodway-record/ns#"
+    },
+    "@type": "ea:Foodway",
+    "ea:schemaVersion": "0.6",
+    "ea:kind": "recipe",
+    "name": "Mandazi",
+    "description": "An illustrative record of small fried breads.",
+    "ea:setting": "household",
+    "ea:place": {
+      "ea:value": null,
+      "ea:absence": {
+        "ea:absenceKind": "not_known_here",
+        "ea:reason": "The person recording this was never told where the family recipe began."
+      }
+    },
+    "ea:lineage": [
+      {
+        "ea:person": {
+          "ea:value": "Aunt Mary",
+          "ea:source": "recorder",
+          "ea:certainty": "illustrative"
+        },
+        "ea:relation": "aunt",
+        "ea:generation": {
+          "ea:value": 1,
+          "ea:source": "recorder",
+          "ea:certainty": "illustrative"
+        },
+        "ea:learnedBy": "alongside"
+      }
+    ],
+    "ea:steps": [
+      {
+        "text": "Mix the flour, sugar, coconut milk and baking powder into a soft dough."
+      },
+      {
+        "text": "Roll out the dough and cut it into triangles."
+      },
+      {
+        "text": "Fry the triangles, turning them once.",
+        "ea:cue": {
+          "ea:value": "The outside is golden brown.",
+          "ea:source": "recorder",
+          "ea:certainty": "illustrative"
+        }
+      }
+    ],
+    "ea:sources": [
+      {
+        "ea:id": "recorder",
+        "ea:citation": "Illustrative example for Foodway Record 0.6; not a real person's account.",
+        "ea:sourceType": "author"
+      }
+    ]
+  }
+};
+
+(function () {
+"use strict";
+const clone = x => x === undefined ? undefined : JSON.parse(JSON.stringify(x));
+const CONTEXT = {"@vocab":"https://schema.org/","ea":"https://chicafricanculture.github.io/foodway-record/ns#"};
+const KINDS = [["recipe","Recipe"],["ritual","Ritual"],["kitchen","Kitchen"],["practice","Food practice"],["ingredient","Ingredient"]];
+const SETTINGS = [["household","Household"],["school","School"],["orphanage","Orphanage or children's home"],["foster_home","Foster home"],["camp","Camp"],["street","Street"],["market","Market"],["community","Community"],["ceremonial","Ceremony"],["institution","Other institution"],["other","Other"]];
+const ABSENCES = [
+["not_asked","Nobody asked"],
+["not_recorded","Never written down"],
+["not_found","Searched and didn't find"],
+["lost","Once known, now lost"],
+["withheld","Kept private on purpose"],
+["not_applicable","Doesn't apply"],
+["prohibited","Not allowed here"],
+["not_known_here","Not known here"]
+];
+const LEARNED = [
+["taught","Taught — told or shown on purpose"],
+["watched","Watched — learned by observing"],
+["alongside","Alongside — worked beside the teacher"],
+["corrected","Corrected — learned by being corrected"],
+["improvised","Improvised — worked out by trial and adaptation"],
+["institutional","Institutional — absorbed from an institutional routine or staff"],
+["peer","Peer — learned from peers or older children, such as on a kitchen rota"],
+["documented","Documented — learned from a written or recorded source"],
+["unknown","Unknown — not known"]
+];
+const ROLES=[["child","Child"],["eater","Eater"],["cook","Cook"],["caregiver","Caregiver"],["staff","Staff"],["vendor","Vendor"],["elder","Elder"],["observer","Observer"],["other","Other"]];
+const ACTS=[["ea:naming","Naming","Who named it, and what do they call it?"],["ea:technique","Technique","Whose way of preparing it is this?"],["ea:origin","Origin","Where does it come from?"],["ea:communalMeaning","Shared meaning","What does it mean to the people who share it?"]];
+const SENSES=[["ea:sight","Sight"],["ea:smell","Smell"],["ea:taste","Taste"],["ea:touch","Touch"],["ea:sound","Sound"]];
+const SOURCE_TYPES=[["oral","Spoken account"],["author","My own knowledge or writing"],["scholarly","Research or book"],["news","News"],["survey","Survey"],["archive","Archive"],["web","Website"],["standard","Standard"]];
+const PERMISSIONS=[["","Leave permission unrecorded"],["public_named","Public — may share with names"],["public_anonymous","Public — share without identifying names"],["community_only","Community only"],["restricted","Restricted — do not share publicly"],["unknown","Unknown — permission not established"]];
+const labelOf=(list,val)=> (list.find(x=>x[0]===val)||[val,val])[1];
+
+function rest(o,keys){
+ const out={};
+ if(o && typeof o==="object") for(const k of Object.keys(o)) if(!keys.includes(k)) out[k]=clone(o[k]);
+ return out;
+}
+let uidCounter=0;
+const uid=()=>"u"+(++uidCounter);
+
+function fact(c, initial=""){
+ const f={value:initial,missing:false,kind:"not_asked",reason:"",sources:[],extra:{},absenceExtra:{},original:undefined};
+ if(c){
+   f.original=clone(c);
+   f.missing=c["ea:value"]===null;
+   f.value=f.missing?"":String(c["ea:value"]);
+   if(c["ea:source"]!==undefined) f.sources=Array.isArray(c["ea:source"])?clone(c["ea:source"]):[c["ea:source"]];
+   if(c["ea:absence"]){
+     f.kind=c["ea:absence"]["ea:absenceKind"]||"not_asked";
+     f.reason=c["ea:absence"]["ea:reason"]||"";
+     f.absenceExtra=rest(c["ea:absence"],["ea:absenceKind","ea:reason"]);
+   }
+   f.extra=rest(c,["ea:value","ea:source","ea:absence"]);
+ }
+ return f;
+}
+const filled=f=>!!f && (f.missing || String(f.value).trim()!=="");
+
+function newLink(gen="1"){
+ return {person:fact(),relation:"",generation:fact(null,gen),learnedBy:"taught",quote:fact(),personRef:"",extra:{}};
+}
+function linkUsed(l){
+ return filled(l.person)||!!l.relation.trim()||filled(l.quote)||!!l.personRef||l.generation.missing;
+}
+function newStep(){return {key:uid(),text:"",cue:fact(),written:"",original:fact(),different:false,lineage:[newLink()],extra:{}};}
+function newSource(id){return {id,citation:"",url:"",type:"oral",extra:{}};}
+function newVoice(){return {speaker:fact(),role:"child",quote:fact(),about:"",step:"",reported:false,extra:{}};}
+function newComparison(){return {baseline:"",comparison:fact(),intent:fact(),extra:{}};}
+function newPerson(id){return {id,name:"",other:"",relation:"",note:"",extra:{}};}
+function newSense(){return {notice:fact(),by:"",of:"",tells:fact(),extra:{}};}
+
+function blank(){
+ return {
+ name:"",kind:"recipe",settings:[],settingWasArray:false,place:fact(),description:"",
+ sources:[newSource("source1")],lineage:[newLink()],steps:[newStep()],
+ voices:[],comparisons:[],consent:{permission:"",grantedBy:"",date:"",note:"",extra:{}},
+ people:[],authorship:{"ea:naming":[],"ea:technique":[],"ea:origin":[],"ea:communalMeaning":[]},
+ authorshipArrays:{},senses:{"ea:sight":[],"ea:smell":[],"ea:taste":[],"ea:touch":[],"ea:sound":[]},
+ extra:{}
+ };
+}
+function nextId(list,prefix){
+ let n=1; while(list.some(x=>x.id===prefix+n)) n++;
+ return prefix+n;
+}
+function readLink(l){
+ if(!l) return newLink();
+ return {person:fact(l["ea:person"]),relation:l["ea:relation"]||"",generation:fact(l["ea:generation"]),learnedBy:l["ea:learnedBy"]||"unknown",quote:fact(l["ea:quote"]),personRef:l["ea:personRef"]||"",extra:rest(l,["ea:person","ea:relation","ea:generation","ea:learnedBy","ea:quote","ea:personRef"])};
+}
+function fromRecord(r){
+ const s=blank();
+ s.name=r.name||"";s.kind=r["ea:kind"]||"recipe";s.description=r.description||"";
+ s.settingWasArray=Array.isArray(r["ea:setting"]);
+ s.settings=r["ea:setting"]?(s.settingWasArray?clone(r["ea:setting"]):[r["ea:setting"]]):[];
+ s.place=fact(r["ea:place"]);
+ s.sources=(r["ea:sources"]||[]).map(x=>({id:x["ea:id"],citation:x["ea:citation"]||"",url:x.url||"",type:x["ea:sourceType"]||"",extra:rest(x,["ea:id","ea:citation","url","ea:sourceType"])}));
+ if(!s.sources.length)s.sources=[newSource("source1")];
+ s.lineage=r["ea:lineage"]?r["ea:lineage"].map(readLink):[newLink()];
+ s.steps=(r["ea:steps"]||[]).map(x=>({
+   key:uid(),text:x.text||"",cue:fact(x["ea:cue"]),
+   written:x["ea:ratio"]?x["ea:ratio"]["ea:written"]||"":"",
+   original:fact(x["ea:ratio"]&&x["ea:ratio"]["ea:originalForm"]),
+   ratioExtra:rest(x["ea:ratio"],["ea:written","ea:originalForm"]),
+   different:!!x["ea:lineage"],lineage:x["ea:lineage"]?x["ea:lineage"].map(readLink):[newLink()],
+   extra:rest(x,["ea:position","text","ea:cue","ea:ratio","ea:lineage"])
+ }));
+ s.voices=(r["ea:voices"]||[]).map(v=>{
+   let step="";
+   if(v["ea:stepPosition"]){
+     const i=(r["ea:steps"]||[]).findIndex((x,j)=>(x["ea:position"]||j+1)===v["ea:stepPosition"]);
+     if(i>=0)step=s.steps[i].key;
+   }
+   return {speaker:fact(v["ea:speaker"]),role:v["ea:role"]||"other",quote:fact(v["ea:quote"]),about:v["ea:about"]||"",step,reported:false,extra:rest(v,["ea:speaker","ea:role","ea:quote","ea:about","ea:stepPosition"])};
+ });
+ s.comparisons=(r["ea:comparedTo"]||[]).map(x=>({baseline:x["ea:baseline"]||"",comparison:fact(x["ea:comparison"]),intent:fact(x["ea:intent"]),extra:rest(x,["ea:baseline","ea:comparison","ea:intent"])}));
+ if(r["ea:consent"]){
+   const c=r["ea:consent"];
+   s.consent={permission:c["ea:permission"]||"",grantedBy:c["ea:grantedBy"]||"",date:c["ea:date"]||"",note:c["ea:note"]||"",extra:rest(c,["ea:permission","ea:grantedBy","ea:date","ea:note"])};
+ }
+ s.people=(r["ea:people"]||[]).map(p=>({id:p["ea:id"],name:p["ea:preferredName"]||"",other:(p["ea:otherNames"]||[]).join("\n"),relation:p["ea:relation"]||"",note:p["ea:note"]||"",extra:rest(p,["ea:id","ea:preferredName","ea:otherNames","ea:relation","ea:note"])}));
+ for(const [k] of ACTS){
+   const a=r["ea:authorship"]&&r["ea:authorship"][k];
+   if(a){s.authorship[k]=(Array.isArray(a)?a:[a]).map(x=>fact(x));s.authorshipArrays[k]=Array.isArray(a);}
+ }
+ for(const [k] of SENSES){
+   s.senses[k]=((r["ea:senses"]||{})[k]||[]).map(o=>({notice:fact(o["ea:notice"]),by:o["ea:noticedBy"]||"",of:o["ea:of"]||"",tells:fact(o["ea:tells"]),extra:rest(o,["ea:notice","ea:noticedBy","ea:of","ea:tells"])}));
+ }
+ s.extra=rest(r,["@context","@type","ea:schemaVersion","ea:kind","name","description","ea:setting","ea:place","ea:lineage","ea:steps","ea:voices","ea:comparedTo","ea:consent","ea:people","ea:authorship","ea:senses","ea:sources"]);
+ s.authorshipExtra=rest(r["ea:authorship"],ACTS.map(x=>x[0]));
+ return s;
+}
+
+function build(s){
+ const errors=[];
+ const err=m=>errors.push(m);
+ const main=s.sources[0] ? s.sources[0].id : "";
+ const r={"@context":clone(CONTEXT),"@type":"ea:Foodway","ea:schemaVersion":"0.6","ea:kind":s.kind,"name":s.name.trim()};
+ if(!r.name)err("Give the dish or practice a name.");
+ if(s.description.trim())r.description=s.description.trim();
+
+ function claim(f,label,required=false,numeric=false){
+   if(!filled(f)){if(required)err(label+": fill this in or tick “Missing / don't know”.");return undefined;}
+   if(f.missing){
+     const a={"ea:absenceKind":f.kind,"ea:reason":f.reason.trim()||labelOf(ABSENCES,f.kind),...clone(f.absenceExtra)};
+     return {"ea:value":null,"ea:absence":a,...clone(f.extra)};
+   }
+   let value=String(f.value).trim();
+   if(numeric){
+     if(!/^\d+$/.test(value)){err(label+": enter a whole number, starting at 0.");}
+     else value=Number(value);
+   } else if(f.original && typeof f.original["ea:value"]!=="string" && f.original["ea:value"]!==null && String(f.original["ea:value"])===value){
+     value=clone(f.original["ea:value"]);
+   }
+   const ids=f.sources.length?f.sources:[main];
+   for(const id of ids)if(!s.sources.some(x=>x.id===id))err(label+": choose a source that is still listed.");
+   return {"ea:value":value,"ea:source":ids.length===1?ids[0]:clone(ids),...clone(f.extra)};
+ }
+ function put(o,k,v){if(v!==undefined)o[k]=v;}
+
+ put(r,"ea:place",claim(s.place,"Place"));
+ if(s.settings.length)r["ea:setting"]=(s.settings.length===1&&!s.settingWasArray)?s.settings[0]:clone(s.settings);
+
+ function links(list,label,force=false){
+   const out=[];
+   list.forEach((l,i)=>{
+     if(!force&&!linkUsed(l))return;
+     const n=label+(list.length>1?" "+(i+1):"");
+     const o={...clone(l.extra)};
+     o["ea:person"]=claim(l.person,n+" — person or group",true);
+     o["ea:relation"]=l.relation.trim();
+     if(!o["ea:relation"]){
+       const p=s.people.find(p=>p.id===l.personRef);
+       if(p&&p.relation.trim())o["ea:relation"]=p.relation.trim();
+       else if(l.person.missing)o["ea:relation"]="unknown";
+       else err(n+": say who this person or group is to the cook, such as aunt or neighbor.");
+     }
+     o["ea:generation"]=claim(l.generation,n+" — generation",true,true);
+     o["ea:learnedBy"]=l.learnedBy;
+     put(o,"ea:quote",claim(l.quote,n+" — words"));
+     if(l.personRef){
+       if(!s.people.some(p=>p.id===l.personRef))err(n+": the linked person was removed.");
+       o["ea:personRef"]=l.personRef;
+     }
+     out.push(o);
+   });
+   return out;
+ }
+ const defaultLinks=links(s.lineage,"Who taught it");
+ if(defaultLinks.length)r["ea:lineage"]=defaultLinks;
+
+ const stepPositions={};
+ const steps=[];
+ s.steps.forEach((x,i)=>{
+   const used=x.text.trim()||filled(x.cue)||x.written.trim()||filled(x.original)||x.different;
+   if(!used)return;
+   const n="Step "+(steps.length+1);
+   if(!x.text.trim())err(n+": describe what happens.");
+   const o={...clone(x.extra),"ea:position":steps.length+1,text:x.text.trim()};
+   stepPositions[x.key]=o["ea:position"];
+   put(o,"ea:cue",claim(x.cue,n+" — sensory sign"));
+   if(x.written.trim()||filled(x.original)){
+     if(!x.written.trim())err(n+": add the written measurement, or clear the original measurement.");
+     o["ea:ratio"]={...clone(x.ratioExtra||{}),"ea:written":x.written.trim(),"ea:originalForm":claim(x.original,n+" — original measurement",true)};
+   }
+   if(x.different)o["ea:lineage"]=links(x.lineage,n+" — different teacher",true);
+   steps.push(o);
+ });
+ if(steps.length)r["ea:steps"]=steps;
+
+ if(s.voices.length)r["ea:voices"]=s.voices.map((v,i)=>{
+   const n="Voice "+(i+1),o={...clone(v.extra)};
+   put(o,"ea:speaker",claim(v.speaker,n+" — speaker"));
+   o["ea:role"]=v.role;
+   o["ea:quote"]=claim(v.quote,n+" — words",true);
+   if(v.reported&&o["ea:quote"])o["ea:quote"]["ea:note"]=o["ea:quote"]["ea:note"]||"Reported statement, not a verbatim quotation.";
+   if(v.about.trim())o["ea:about"]=v.about.trim();
+   if(v.step){
+     if(stepPositions[v.step])o["ea:stepPosition"]=stepPositions[v.step];
+     else err(n+": the linked step is empty or was removed.");
+   }
+   return o;
+ });
+ if(s.comparisons.length)r["ea:comparedTo"]=s.comparisons.map((c,i)=>{
+   const n="Comparison "+(i+1),o={...clone(c.extra)};
+   if(!c.baseline.trim())err(n+": say what you are comparing this food with.");
+   o["ea:baseline"]=c.baseline.trim();
+   o["ea:comparison"]=claim(c.comparison,n,true);
+   put(o,"ea:intent",claim(c.intent,n+" — reason"));
+   return o;
+ });
+ const c=s.consent;
+ if(c.permission){
+   r["ea:consent"]={...clone(c.extra),"ea:permission":c.permission};
+   if(c.grantedBy.trim())r["ea:consent"]["ea:grantedBy"]=c.grantedBy.trim();
+   if(c.date){
+     const dt=new Date(c.date+"T00:00:00Z");
+     if(!/^\d{4}-\d{2}-\d{2}$/.test(c.date)||isNaN(dt)||dt.toISOString().slice(0,10)!==c.date)err("Consent: enter a valid date.");
+     r["ea:consent"]["ea:date"]=c.date;
+   }
+   if(c.note.trim())r["ea:consent"]["ea:note"]=c.note.trim();
+ }else if(c.grantedBy.trim()||c.date||c.note.trim())err("Consent: choose what permission was given.");
+
+ if(s.people.length)r["ea:people"]=s.people.map((p,i)=>{
+   if(!p.name.trim())err("Person "+(i+1)+": enter the name they use.");
+   const o={...clone(p.extra),"ea:id":p.id,"ea:preferredName":p.name.trim()};
+   const names=p.other.split("\n").map(x=>x.trim()).filter(Boolean);
+   if(names.length)o["ea:otherNames"]=names;
+   if(p.relation.trim())o["ea:relation"]=p.relation.trim();
+   if(p.note.trim())o["ea:note"]=p.note.trim();
+   return o;
+ });
+ const auth=clone(s.authorshipExtra||{});
+ for(const [k,label] of ACTS){
+   const list=s.authorship[k];
+   const vals=list.map((f,i)=>claim(f,label+(list.length>1?" "+(i+1):""),true));
+   if(vals.length)auth[k]=(vals.length===1&&!s.authorshipArrays[k])?vals[0]:vals;
+ }
+ if(Object.keys(auth).length)r["ea:authorship"]=auth;
+
+ const senses={};
+ for(const [k,label] of SENSES){
+   if(!s.senses[k].length)continue;
+   senses[k]=s.senses[k].map((o,i)=>{
+     const n=label+(s.senses[k].length>1?" "+(i+1):"");
+     const out={...clone(o.extra),"ea:notice":claim(o.notice,n,true)};
+     if(o.of.trim())out["ea:of"]=o.of.trim();
+     put(out,"ea:tells",claim(o.tells,n+" — what it tells"));
+     if(o.by.trim())out["ea:noticedBy"]=o.by.trim();
+     else if(out["ea:notice"]&&out["ea:notice"]["ea:value"]!==null){
+       const ids=o.notice.sources.length?o.notice.sources:[main];
+       out["ea:noticedBy"]=ids.map(id=>{const src=s.sources.find(x=>x.id===id);return src?src.citation.trim():"";}).filter(Boolean).join("; ")||"Not specified";
+     }
+     return out;
+   });
+ }
+ if(Object.keys(senses).length)r["ea:senses"]=senses;
+ Object.assign(r,clone(s.extra));
+
+ r["ea:sources"]=s.sources.map((x,i)=>{
+   if(!x.citation.trim())err((i===0?"Who is recording / main source":"Source "+(i+1))+": say who told you or where you found this.");
+   const o={...clone(x.extra),"ea:id":x.id,"ea:citation":x.citation.trim()};
+   if(x.url.trim())o.url=x.url.trim();
+   if(x.type)o["ea:sourceType"]=x.type;
+   return o;
+ });
+ return {record:r,errors};
+}
+
+
+if (typeof module !== "undefined" && module.exports) {
+ module.exports={blank,fromRecord,build,fact,newLink,newStep,newVoice,newComparison,newPerson,newSense,SAMPLES:typeof SAMPLES!=="undefined"?SAMPLES:null};
+}
+if (typeof document !== "undefined") {
+ const $=id=>document.getElementById(id);
+ let state=blank(), dirty=false, fieldId=0;
+ const form=$("form");
+ const openSections=new Set();
+
+ function el(tag,attrs={},children=[]){
+   const e=document.createElement(tag);
+   for(const [k,v] of Object.entries(attrs)){
+     if(k==="text")e.textContent=v;
+     else if(k==="class")e.className=v;
+     else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);
+     else if(v!==false&&v!==undefined&&v!==null)e.setAttribute(k,v===true?"":v);
+   }
+   for(const c of [].concat(children))if(c!==null&&c!==undefined)e.append(c instanceof Node?c:document.createTextNode(String(c)));
+   return e;
+ }
+ function button(text,fn,cls="small"){return el("button",{type:"button",class:cls,text,onclick:fn});}
+ function hint(text){return el("p",{class:"hint",text});}
+ function changed(){dirty=true;update();}
+ function renderKeep(){
+   const y=window.scrollY;
+   render();
+   window.scrollTo(0,y);
+ }
+ function input(parent,obj,key,label,opts={}){
+   const id="f"+(++fieldId);
+   const wrap=el("div",{class:"field"});
+   wrap.append(el("label",{for:id,text:label}));
+   let control;
+   if(opts.options){
+     control=el("select",{id});
+     for(const [v,t] of opts.options)control.append(el("option",{value:v,text:t}));
+     control.value=obj[key]??"";
+   }else if(opts.area){
+     control=el("textarea",{id,rows:opts.rows||2,placeholder:opts.placeholder||""});
+     control.value=obj[key]??"";
+   }else{
+     control=el("input",{id,type:opts.type||"text",placeholder:opts.placeholder||"",min:opts.min,step:opts.step});
+     control.value=obj[key]??"";
+   }
+   if(opts.help){control.setAttribute("aria-describedby",id+"h");}
+   wrap.append(control);
+   if(opts.help)wrap.append(el("div",{id:id+"h",class:"hint",text:opts.help}));
+   control.addEventListener(opts.options?"change":"input",()=>{
+     obj[key]=control.value;
+     if(opts.onChange)opts.onChange(control.value);
+     changed();
+   });
+   parent.append(wrap);
+   return control;
+ }
+ function checkbox(parent,label,checked,fn){
+   const c=el("input",{type:"checkbox"});
+   c.checked=!!checked;
+   c.addEventListener("change",()=>{fn(c.checked);changed();});
+   parent.append(el("label",{class:"check"},[c,el("span",{text:label})]));
+   return c;
+ }
+ function sourceName(x,i){
+   const t=x.citation.trim();
+   return (i===0?"Main source":"Source "+(i+1))+(t?" — "+(t.length>65?t.slice(0,62)+"…":t):"");
+ }
+ function sourceOptions(f){
+   const opts=state.sources.map((x,i)=>[JSON.stringify(i===0?[]:[x.id]),sourceName(x,i)]);
+   const current=JSON.stringify(f.sources);
+   if(!opts.some(o=>o[0]===current)){
+     const names=f.sources.map(id=>{const i=state.sources.findIndex(x=>x.id===id);return i<0?"Removed source":sourceName(state.sources[i],i);});
+     opts.push([current,names.join(" + ")]);
+   }
+   return opts;
+ }
+ function factBox(parent,f,label,opts={}){
+   const wrap=el("div",{class:"fact"+(f.missing?" missing":"")});
+   parent.append(wrap);
+   function draw(){
+     wrap.replaceChildren();
+     wrap.classList.toggle("missing",f.missing);
+     if(!f.missing){
+       input(wrap,f,"value",label,{area:opts.area,placeholder:opts.placeholder,type:opts.numeric?"number":"text",min:opts.numeric?"0":undefined,step:opts.numeric?"1":undefined,help:opts.help});
+     }else{
+       wrap.append(el("div",{class:"label",text:label}));
+       input(wrap,f,"kind","What kind of gap is it?",{options:ABSENCES});
+       input(wrap,f,"reason","Why? (one line)",{placeholder:"For example: I forgot to ask during the interview."});
+     }
+     checkbox(wrap,"Missing / don't know",f.missing,v=>{f.missing=v;draw();});
+     if(!f.missing&&(state.sources.length>1||f.sources.length>0)){
+       const id="f"+(++fieldId);
+       const sel=el("select",{id,"data-source":"yes"});
+       const refresh=()=>{
+         sel.replaceChildren();
+         for(const [v,t] of sourceOptions(f))sel.append(el("option",{value:v,text:t}));
+         sel.value=JSON.stringify(f.sources);
+       };
+       refresh();
+       sel.addEventListener("change",()=>{f.sources=JSON.parse(sel.value);changed();});
+       sel._refresh=refresh;
+       wrap.append(el("div",{class:"field"},[el("label",{for:id,text:"Where does this information come from?"}),sel]));
+     }
+   }
+   draw();
+   return wrap;
+ }
+ function grid(parent){const g=el("div",{class:"grid"});parent.append(g);return g;}
+ function card(title,description){
+   const c=el("section",{class:"card"},[el("h2",{text:title})]);
+   if(description)c.append(hint(description));
+   form.append(c);return c;
+ }
+ function section(key,title,description){
+   const d=el("details",{class:"card",id:"section-"+key});
+   d.open=openSections.has(key);
+   d.append(el("summary",{text:title}));
+   d.addEventListener("toggle",()=>{if(d.open)openSections.add(key);else openSections.delete(key);});
+   d.append(hint(description));form.append(d);return d;
+ }
+ function item(parent,list,index,title){
+   const box=el("div",{class:"item"});
+   box.append(el("div",{class:"itemhead"},[
+     el("h3",{text:title}),
+     button("Remove",()=>{list.splice(index,1);dirty=true;renderKeep();},"remove")
+   ]));
+   parent.append(box);return box;
+ }
+ function add(parent,label,fn){parent.append(button(label,()=>{fn();dirty=true;renderKeep();}));}
+
+ function lineageEditor(parent,list,isStep=false){
+   list.forEach((l,i)=>{
+     const box=list.length>1?item(parent,list,i,(isStep?"Different teacher ":"Teacher or source ")+(i+1)):el("div");
+     if(list.length===1)parent.append(box);
+     factBox(box,l.person,"Person or group",{placeholder:"For example: Aunt Mary, or the older children in the kitchen"});
+     const g=grid(box);
+     input(g,l,"relation","Who are they to the cook?",{placeholder:"Aunt, neighbor, older children…"});
+     input(g,l,"learnedBy","How was it learned?",{options:LEARNED});
+     factBox(box,l.generation,"Generation",{numeric:true,help:"0 = the cook themselves; 1 = the person who taught the cook; 2 = that person's teacher; and so on."});
+     factBox(box,l.quote,"Their words (optional)",{area:true});
+     if(state.people.length){
+       input(box,l,"personRef","Link to a person and their other names (optional)",{options:[["","No linked person"],...state.people.map((p,j)=>[p.id,p.name||"Person "+(j+1)])]});
+     }
+   });
+   add(parent,"+ Add another teacher or earlier generation",()=>{
+     const prev=list[list.length-1];
+     const n=prev&&!prev.generation.missing&&/^\d+$/.test(prev.generation.value)?Number(prev.generation.value)+1:1;
+     list.push(newLink(String(n)));
+   });
+ }
+ function sourceEditor(parent,x,i){
+   input(parent,x,"citation",i===0?"Who is recording / main source":"Source "+(i+1),{
+     placeholder:i===0?"Your name, or the person, book or study this comes from":"Person, book, study or interview",
+     onChange:()=>form.querySelectorAll("select[data-source]").forEach(s=>s._refresh&&s._refresh())
+   });
+   const g=grid(parent);
+   const types=x.type?SOURCE_TYPES:[["","Not specified"],...SOURCE_TYPES];
+   input(g,x,"type","Type of source",{options:types});
+   input(g,x,"url","Web link (optional)",{type:"url",placeholder:"https://"});
+ }
+
+ function render(){
+   form.replaceChildren();
+   const basic=card("1. The food","Start here. You can make a short record in about five minutes.");
+   const g=grid(basic);
+   input(g,state,"name","Dish or practice name",{placeholder:"For example: Aunt Mary's mandazi"});
+   input(g,state,"kind","Kind of record",{options:KINDS});
+   const choices=el("fieldset",{class:"choices"},[el("legend",{text:"Where does it happen? Choose any that apply (optional)."})]);
+   for(const [v,t] of SETTINGS)checkbox(choices,t,state.settings.includes(v),on=>{
+     state.settings=on?[...state.settings,v]:state.settings.filter(x=>x!==v);
+   });
+   basic.append(choices);
+   factBox(basic,state.place,"Place (optional)",{placeholder:"Town, region or country"});
+   input(basic,state,"description","Short description (optional)",{area:true});
+   sourceEditor(basic,state.sources[0],0);
+   basic.append(hint("This main source is attached automatically to what you write. Add other sources under Sources below."));
+
+   const lineage=card("2. Who taught it","Enter this once for the whole record. Every step will use it unless you say otherwise. Leave it blank if you are not recording a teacher.");
+   lineageEditor(lineage,state.lineage);
+
+   const steps=card("3. Steps (optional)","Write the steps in order. If you only know about the food and not how it was made, leave the steps out.");
+   state.steps.forEach((x,i)=>{
+     const box=el("div",{class:"item"});steps.append(box);
+     const actions=el("div",{class:"actions"});
+     if(i>0)actions.append(button("Move up",()=>{[state.steps[i-1],state.steps[i]]=[state.steps[i],state.steps[i-1]];dirty=true;renderKeep();}));
+     if(i<state.steps.length-1)actions.append(button("Move down",()=>{[state.steps[i+1],state.steps[i]]=[state.steps[i],state.steps[i+1]];dirty=true;renderKeep();}));
+     actions.append(button("Remove",()=>{
+       state.steps.splice(i,1);
+       state.voices.forEach(v=>{if(v.step===x.key)v.step="";});
+       dirty=true;renderKeep();
+     },"remove"));
+     box.append(el("div",{class:"itemhead"},[el("h3",{text:"Step "+(i+1)}),actions]));
+     input(box,x,"text","What happens?",{area:true});
+     factBox(box,x.cue,"How do you know it's ready? (optional)",{placeholder:"For example: when it pulls away from the pot"});
+     const ratio=el("details");
+     ratio.open=!!(x.written||filled(x.original));
+     ratio.append(el("summary",{text:"Measurements (optional)"}));
+     factBox(ratio,x.original,"How the amount was originally judged",{placeholder:"For example: two handfuls of flour"});
+     input(ratio,x,"written","Amount as written",{placeholder:"For example: about 1 cup"});
+     box.append(ratio);
+     const diff=el("div",{style:"margin-top:.8rem"});
+     checkbox(diff,"Different teacher for this step?",x.different,v=>{x.different=v;renderKeep();});
+     if(x.different)lineageEditor(diff,x.lineage,true);
+     box.append(diff);
+   });
+   add(steps,"+ Add step",()=>state.steps.push(newStep()));
+
+   form.append(el("h2",{text:"More to remember (optional)",style:"margin:1.5rem 0 .4rem"}));
+   form.append(hint("Open only the parts you need."));
+
+   const voices=section("voices","Voices (children, eaters, cooks, staff)","Include people who eat, criticize or remember the food, even if they did not teach it.");
+   state.voices.forEach((v,i)=>{
+     const b=item(voices,state.voices,i,"Voice "+(i+1));
+     factBox(b,v.speaker,"Who spoke? (optional)",{placeholder:"A name, or a description such as resident girls aged 12 to 17"});
+     input(b,v,"role","Their role",{options:ROLES});
+     factBox(b,v.quote,"What did they say?",{area:true});
+     checkbox(b,"These are my summary of their words, not an exact quotation",v.reported||!!(v.quote.extra["ea:note"]&&/reported/i.test(v.quote.extra["ea:note"])),on=>{
+       v.reported=on;
+       if(!on&&v.quote.extra["ea:note"]&&/reported/i.test(v.quote.extra["ea:note"]))delete v.quote.extra["ea:note"];
+     });
+     const g=grid(b);
+     input(g,v,"about","What is it about? (optional)",{placeholder:"Taste, portion, home compared with here…"});
+     const opts=[["","The whole dish or practice"]];
+     state.steps.forEach((x,j)=>{if(x.text.trim())opts.push([x.key,"Step "+(Object.keys(Object.fromEntries(state.steps.slice(0,j+1).filter(y=>y.text.trim()).map(y=>[y.key,1]))).length)+" — "+x.text.slice(0,50)]);});
+     input(g,v,"step","Linked step (optional)",{options:opts});
+   });
+   add(voices,"+ Add a voice",()=>state.voices.push(newVoice()));
+
+   const comps=section("comparisons","Comparisons (home vs. institution, or household variations)","Compare this food with food at home, in another household, or in another place. If nobody checked, record that gap.");
+   state.comparisons.forEach((c,i)=>{
+     const b=item(comps,state.comparisons,i,"Comparison "+(i+1));
+     input(b,c,"baseline","Compared with what?",{placeholder:"For example: my neighbor's version, or meals before entering care"});
+     factBox(b,c.comparison,"What is the same, and what changed?",{area:true});
+     factBox(b,c.intent,"Why was it kept the same or changed? (optional)",{area:true});
+   });
+   add(comps,"+ Add a comparison",()=>state.comparisons.push(newComparison()));
+
+   const consent=section("consent","Consent & Privacy","Record what the people involved agreed to. Leaving this blank does not mean they gave permission.");
+   consent.append(el("p",{class:"warning",text:"This form does not lock or hide a downloaded file. Before sharing, remove any names or details that should remain private."}));
+   input(consent,state.consent,"permission","What permission was given?",{options:PERMISSIONS});
+   const cg=grid(consent);
+   input(cg,state.consent,"grantedBy","Who gave permission? (optional)");
+   input(cg,state.consent,"date","Date (optional)",{type:"date"});
+   input(consent,state.consent,"note","Conditions or notes (optional)",{area:true});
+
+   const people=section("people","People & Name Changes","Keep one person together even when records use a maiden name, married name, nickname or different spelling.");
+   state.people.forEach((p,i)=>{
+     const b=item(people,state.people,i,"Person "+(i+1));
+     input(b,p,"name","Name this person uses");
+     input(b,p,"other","Other names (optional, one per line)",{area:true});
+     input(b,p,"relation","Who are they? (optional)",{placeholder:"Grandmother, aunt…"});
+     input(b,p,"note","Note about their names (optional)",{area:true});
+   });
+   add(people,"+ Add a person",()=>state.people.push(newPerson(nextId(state.people,"person"))));
+
+   const auth=section("authorship","Four Acts of Authorship","Fill in only what you know. Add another account whenever people disagree or see the same food differently.");
+   for(const [k,label,help] of ACTS){
+     const b=el("div",{class:"item"});auth.append(b);
+     b.append(el("h3",{text:label}),hint(help));
+     state.authorship[k].forEach((f,i)=>{
+       const row=el("div");b.append(row);
+       factBox(row,f,label+(state.authorship[k].length>1?" — account "+(i+1):""),{area:true});
+       row.append(button("Remove this account",()=>{state.authorship[k].splice(i,1);dirty=true;renderKeep();},"remove"));
+     });
+     add(b,state.authorship[k].length?"+ Add another perspective":"+ Add "+label.toLowerCase(),()=>state.authorship[k].push(fact()));
+   }
+
+   const senses=section("senses","The Five Senses","Fill in only the senses you actually observed. You may also record an explicit gap if that matters.");
+   for(const [k,label] of SENSES){
+     const b=el("div",{class:"item"});senses.append(b);
+     b.append(el("h3",{text:label}));
+     state.senses[k].forEach((o,i)=>{
+       const row=item(b,state.senses[k],i,label+" observation "+(i+1));
+       factBox(row,o.notice,"What was noticed?",{area:true});
+       input(row,o,"by","Who noticed it? (optional)",{help:"If left blank, the source of this observation is named as the one who noticed it."});
+       input(row,o,"of","Which part or stage? (optional)",{placeholder:"For example: the beans while frying"});
+       factBox(row,o.tells,"What did it tell them? (optional)");
+     });
+     add(b,"+ Add "+label.toLowerCase(),()=>state.senses[k].push(newSense()));
+   }
+
+   const sources=section("sources","Sources","Your main source is at the top of the form. Add other people, books or studies here, then choose the right source beside each fact.");
+   sources.append(el("p",{text:"Main source: "+(state.sources[0].citation||"not yet entered")}));
+   state.sources.slice(1).forEach((x,j)=>{
+     const i=j+1;
+     const b=el("div",{class:"item"});sources.append(b);
+     sourceEditor(b,x,i);
+     b.append(button("Remove this source",()=>{
+       const result=build(state).record;
+       let used=false;
+       (function walk(o){if(o&&typeof o==="object"){for(const [k,v] of Object.entries(o)){if(k==="ea:source"&&(v===x.id||(Array.isArray(v)&&v.includes(x.id))))used=true;walk(v);}}})(result);
+       if(used){status("This source is still used by a fact. Change that fact's source before removing it.");return;}
+       state.sources.splice(i,1);dirty=true;renderKeep();
+     },"remove"));
+   });
+   add(sources,"+ Add a source",()=>state.sources.push(newSource(nextId(state.sources,"source"))));
+
+   if(Object.keys(state.extra).length){
+     const extra=section("extra","Other information kept from this record","This information is kept in the downloaded file and shown in the preview.");
+     extra.append(el("pre",{text:JSON.stringify(state.extra,null,2)}));
+   }
+   update();
+ }
+
+ function status(t){$("status").textContent=t;}
+ function pretty(r){return JSON.stringify(r,null,2)+"\n";}
+
+ function plain(r){
+   const root=$("plain");root.replaceChildren();
+   const source=ids=>{
+     const arr=Array.isArray(ids)?ids:[ids];
+     return arr.map(id=>{const i=r["ea:sources"].findIndex(x=>x["ea:id"]===id);return i===0?"main source":"source "+(i+1);}).join(", ");
+   };
+   function c(parent,f,prefix=""){
+     if(!f)return;
+     if(Array.isArray(f)){f.forEach(x=>c(parent,x,prefix));return;}
+     const p=el("p");
+     if(prefix)p.append(el("strong",{text:prefix}));
+     if(f["ea:value"]===null){
+       const a=f["ea:absence"]||{};
+       p.append(el("span",{class:"gap",text:labelOf(ABSENCES,a["ea:absenceKind"])+(a["ea:reason"]&&a["ea:reason"]!==labelOf(ABSENCES,a["ea:absenceKind"])?" — "+a["ea:reason"]:"")}));
+     }else{
+       p.append(document.createTextNode(String(f["ea:value"])));
+       p.append(el("span",{class:"src",text:" ("+source(f["ea:source"])+")"}));
+     }
+     if(f["ea:note"])p.append(el("span",{class:"src",text:" — "+f["ea:note"]}));
+     parent.append(p);
+   }
+   const h=t=>root.append(el("h4",{text:t}));
+   const p=(t,parent=root)=>parent.append(el("p",{text:t}));
+   root.append(el("h3",{text:r.name||"Untitled food record"}));
+   p([labelOf(KINDS,r["ea:kind"]),...(r["ea:setting"]?[].concat(r["ea:setting"]).map(x=>labelOf(SETTINGS,x)):[])].join(" · "));
+   if(r.description)p(r.description);
+   c(root,r["ea:place"],"Place: ");
+   function showLinks(parent,list){
+     for(const l of list){
+       const b=el("div");parent.append(b);
+       c(b,l["ea:person"],"From: ");
+       p((l["ea:relation"]?l["ea:relation"]+" · ":"")+labelOf(LEARNED,l["ea:learnedBy"]),b);
+       c(b,l["ea:generation"],"Generation: ");
+       c(b,l["ea:quote"],"Words: ");
+       if(l["ea:personRef"]){const person=(r["ea:people"]||[]).find(x=>x["ea:id"]===l["ea:personRef"]);if(person)p("Linked person: "+person["ea:preferredName"],b);}
+     }
+   }
+   if(r["ea:lineage"]){h("Who taught it");showLinks(root,r["ea:lineage"]);}
+   if(r["ea:steps"]){
+     h("Steps");const ol=el("ol");root.append(ol);
+     r["ea:steps"].forEach(x=>{
+       const li=el("li",{text:x.text});ol.append(li);
+       c(li,x["ea:cue"],"How to tell: ");
+       if(x["ea:ratio"]){p("Written amount: "+x["ea:ratio"]["ea:written"],li);c(li,x["ea:ratio"]["ea:originalForm"],"Originally: ");}
+       if(x["ea:lineage"]){p("Different teacher for this step:",li);showLinks(li,x["ea:lineage"]);}
+     });
+   }
+   if(r["ea:voices"]){
+     h("Voices");
+     r["ea:voices"].forEach(v=>{
+       const b=el("div",{class:"item"});root.append(b);
+       if(v["ea:speaker"])c(b,v["ea:speaker"],labelOf(ROLES,v["ea:role"])+": ");else p(labelOf(ROLES,v["ea:role"]),b);
+       c(b,v["ea:quote"]);
+       if(v["ea:about"]||v["ea:stepPosition"])p([v["ea:about"]?"About: "+v["ea:about"].replaceAll("_"," "):"",v["ea:stepPosition"]?"Step "+v["ea:stepPosition"]:""].filter(Boolean).join(" · "),b);
+     });
+   }
+   if(r["ea:comparedTo"]){
+     h("Comparisons");
+     r["ea:comparedTo"].forEach(x=>{const b=el("div",{class:"item"});root.append(b);p("Compared with: "+x["ea:baseline"],b);c(b,x["ea:comparison"]);c(b,x["ea:intent"],"Why: ");});
+   }
+   if(r["ea:authorship"]){
+     h("Naming, technique, origin and meaning");
+     for(const [k,label] of ACTS)c(root,r["ea:authorship"][k],label+": ");
+   }
+   if(r["ea:senses"]){
+     h("The senses");
+     for(const [k,label] of SENSES)for(const o of r["ea:senses"][k]||[]){
+       c(root,o["ea:notice"],label+(o["ea:of"]?" ("+o["ea:of"]+")":"")+": ");
+       if(o["ea:noticedBy"])p("Noticed by: "+o["ea:noticedBy"]);
+       c(root,o["ea:tells"],"What it tells: ");
+     }
+   }
+   if(r["ea:upstreamLabor"]){
+     h("Work and supplies behind the food");
+     const names={"ea:who":"Who: ","ea:time":"Time: ","ea:bodyCost":"Cost to the body: ","ea:documentedRisk":"Risk: ","ea:documentedContext":"Context: ","ea:meaningToWorkers":"Meaning to workers: "};
+     for(const u of r["ea:upstreamLabor"]){p(u["ea:stage"]);for(const [k,t] of Object.entries(names))c(root,u[k],t);}
+   }
+   if(r["ea:people"]){
+     h("People and their names");
+     for(const x of r["ea:people"])p(x["ea:preferredName"]+(x["ea:otherNames"]?" — also known as "+x["ea:otherNames"].join(", "):"")+(x["ea:relation"]?" ("+x["ea:relation"]+")":"")+(x["ea:note"]?" — "+x["ea:note"]:""));
+   }
+   if(r["ea:consent"]){
+     h("Consent and privacy");const x=r["ea:consent"];
+     p(labelOf(PERMISSIONS,x["ea:permission"]));
+     if(x["ea:grantedBy"])p("Granted by: "+x["ea:grantedBy"]);
+     if(x["ea:date"])p("Date: "+x["ea:date"]);
+     if(x["ea:note"])p(x["ea:note"]);
+   }
+   h("Sources");
+   const ul=el("ul");root.append(ul);
+   r["ea:sources"].forEach((x,i)=>ul.append(el("li",{text:(i===0?"Main source":"Source "+(i+1))+": "+(x["ea:citation"]||"not yet entered")})));
+ }
+
+ function update(){
+   const {record,errors}=build(state);
+   plain(record);
+   $("json").textContent=pretty(record);
+   const v=$("validation");v.replaceChildren();
+   if(errors.length){
+     const ul=el("ul",{class:"errors"});
+     [...new Set(errors)].forEach(e=>ul.append(el("li",{text:e})));
+     v.append(el("p",{class:"hint",text:"Before downloading:"}),ul);
+   }else v.append(el("p",{class:"ready",text:"Ready to download as a Foodway Record 0.6 file."}));
+ }
+ function ready(){
+   const result=build(state);
+   if(result.errors.length){status("Please complete the items listed above.");update();return null;}
+   return result.record;
+ }
+ function load(s){
+   if(dirty&&!window.confirm("Replace what is in the form? Download your current record first if you want to keep it."))return;
+   state=s;dirty=false;openSections.clear();render();status("");window.scrollTo(0,0);
+ }
+ $("loadSample").addEventListener("click",()=>load(fromRecord(clone(SAMPLES.kampala))));
+ $("loadStarter").addEventListener("click",()=>load(fromRecord(clone(SAMPLES.starter))));
+ $("clearForm").addEventListener("click",()=>load(blank()));
+ $("download").addEventListener("click",()=>{
+   const r=ready();if(!r)return;
+   const blob=new Blob([pretty(r)],{type:"application/ld+json;charset=utf-8"});
+   const url=URL.createObjectURL(blob);
+   const slug=r.name.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70)||"foodway";
+   const a=el("a",{href:url,download:slug+".foodway.jsonld"});
+   document.body.append(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),1000);
+   status("Downloaded "+slug+".foodway.jsonld");
+ });
+ $("copy").addEventListener("click",async()=>{
+   const r=ready();if(!r)return;
+   const text=pretty(r);
+   try{
+     if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);
+     else{
+       const t=el("textarea",{style:"position:fixed;left:-9999px"});t.value=text;document.body.append(t);t.select();
+       const ok=document.execCommand("copy");t.remove();if(!ok)throw new Error("copy failed");
+     }
+     status("Copied the JSON file contents.");
+   }catch(e){showTab(false);status("Select and copy the file contents shown above.");}
+ });
+ function showTab(isPlain){
+   $("plain").hidden=!isPlain;$("json").hidden=isPlain;
+   $("tabPlain").setAttribute("aria-selected",String(isPlain));
+   $("tabJson").setAttribute("aria-selected",String(!isPlain));
+   $("tabPlain").tabIndex=isPlain?0:-1;$("tabJson").tabIndex=isPlain?-1:0;
+ }
+ $("tabPlain").addEventListener("click",()=>showTab(true));
+ $("tabJson").addEventListener("click",()=>showTab(false));
+ for(const id of ["tabPlain","tabJson"])$(id).addEventListener("keydown",e=>{
+   if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();const toPlain=id==="tabJson";showTab(toPlain);$(toPlain?"tabPlain":"tabJson").focus();}
+ });
+ form.addEventListener("submit",e=>e.preventDefault());
+ render();showTab(true);
+}
+})();
+
+</script>
+</body>
+</html>

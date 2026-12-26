@@ -1,0 +1,29 @@
+{
+  "@context": {"@vocab": "https://schema.org/", "ea": "https://chicafricanculture.github.io/foodway-record/ns#"},
+  "@type": "ea:Foodway",
+  "ea:schemaVersion": "0.6",
+  "ea:kind": "recipe",
+  "name": "Mandazi",
+  "description": "An illustrative record of small fried breads.",
+  "ea:setting": "household",
+  "ea:place": {"ea:value": null, "ea:absence": {"ea:absenceKind": "not_known_here", "ea:reason": "The person recording this was never told where the family recipe began."}},
+  "ea:lineage": [
+    {
+      "ea:person": {"ea:value": "Aunt Mary", "ea:source": "recorder", "ea:certainty": "illustrative"},
+      "ea:relation": "aunt",
+      "ea:generation": {"ea:value": 1, "ea:source": "recorder", "ea:certainty": "illustrative"},
+      "ea:learnedBy": "alongside"
+    }
+  ],
+  "ea:steps": [
+    {"text": "Mix the flour, sugar, coconut milk and baking powder into a soft dough."},
+    {"text": "Roll out the dough and cut it into triangles."},
+    {
+      "text": "Fry the triangles, turning them once.",
+      "ea:cue": {"ea:value": "The outside is golden brown.", "ea:source": "recorder", "ea:certainty": "illustrative"}
+    }
+  ],
+  "ea:sources": [
+    {"ea:id": "recorder", "ea:citation": "Illustrative example for Foodway Record 0.6; not a real person's account.", "ea:sourceType": "author"}
+  ]
+}

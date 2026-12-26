@@ -1,0 +1,87 @@
+{
+  "@context": {"@vocab": "https://schema.org/", "ea": "https://chicafricanculture.github.io/foodway-record/ns#"},
+  "@type": "ea:Foodway",
+  "ea:schemaVersion": "0.6",
+  "ea:kind": "practice",
+  "name": "Posho and beans in Kampala children's homes",
+  "description": "Daily meal of posho (maize meal) and beans in five children's homes in Kampala, Uganda, described by 43 resident girls aged 12 to 17 in 2013. First Foodway Record 0.6 pilot, from Ivy Newton's orphanage foodways essay.",
+  "ea:place": {"ea:value": "Kampala, Uganda (five children's homes)", "ea:source": "vogt2016"},
+  "ea:setting": "orphanage",
+  "ea:lineage": [
+    {
+      "ea:person": {"ea:value": null, "ea:absence": {"ea:absenceKind": "not_asked", "ea:reason": "Neither the cooks nor who taught them to cook the dish were interviewed or named in the study."}},
+      "ea:relation": "institutional cook (teacher unknown)",
+      "ea:generation": {"ea:value": null, "ea:absence": {"ea:absenceKind": "not_asked", "ea:reason": "The cooks' lineage was not investigated."}},
+      "ea:learnedBy": "unknown"
+    }
+  ],
+  "ea:authorship": {
+    "ea:technique": {"ea:value": "Beans are fried as part of preparation, though some girls criticized that they were not fried properly.", "ea:source": "vogt2016", "ea:note": "No full cooking method was recorded."},
+    "ea:communalMeaning": [
+      {"ea:value": "Some girls liked the daily posho and beans; others grew tired of it.", "ea:source": "vogt2016"},
+      {"ea:value": "In one Kampala home, asking for more food could lead to being chased away or beaten.", "ea:source": "vogt2016"},
+      {"ea:value": "Separate study of residential care: a meal can be meant as comfort and received as a rule.", "ea:source": "dorrer2010"},
+      {"ea:value": "God's Golden Acre, KwaZulu-Natal (separate home): the traditional Zulu menu was intended to keep children's food consistent with home.", "ea:source": "colby2006"},
+      {"ea:value": "God's Golden Acre, KwaZulu-Natal (separate home): Caroline Horn worried that the diet was too high in carbohydrates.", "ea:source": "colby2006"}
+    ]
+  },
+  "ea:voices": [
+    {
+      "ea:speaker": {"ea:value": "resident girls aged 12 to 17", "ea:source": "vogt2016"},
+      "ea:role": "child",
+      "ea:quote": {"ea:value": "The beans were not fried properly.", "ea:source": "vogt2016", "ea:note": "Reported complaint of some of the girls."},
+      "ea:about": "taste"
+    },
+    {
+      "ea:speaker": {"ea:value": "resident girls aged 12 to 17", "ea:source": "vogt2016"},
+      "ea:role": "child",
+      "ea:quote": {"ea:value": "Girls reported firewood shortages as the main obstacle to boiling drinking water.", "ea:source": "vogt2016", "ea:note": "Reported statement, not a verbatim quotation."},
+      "ea:about": "firewood and water"
+    },
+    {
+      "ea:speaker": {"ea:value": "Caroline Horn", "ea:source": "colby2006"},
+      "ea:role": "observer",
+      "ea:quote": {"ea:value": "very high in carbohydrates; not too good for them", "ea:source": "colby2006", "ea:note": "Volunteer at God's Golden Acre, KwaZulu-Natal."},
+      "ea:about": "nutrition"
+    }
+  ],
+  "ea:comparedTo": [
+    {
+      "ea:baseline": "Kampala girls' family meals before separation",
+      "ea:comparison": {"ea:value": null, "ea:absence": {"ea:absenceKind": "not_found", "ea:reason": "No comparison with the Kampala girls' earlier home meals was found in the accounts used here."}}
+    },
+    {
+      "ea:baseline": "Family meals of children at God's Golden Acre, KwaZulu-Natal (separate South African home)",
+      "ea:comparison": {"ea:value": "A volunteer described a traditional Zulu menu of rice, puthu, porridge, samp and beans, curried beans, and sometimes chicken or beef. No child or cook confirmed that it matched home food.", "ea:source": "colby2006"},
+      "ea:intent": {"ea:value": "Children visited their families on weekends and holidays; leaders wanted their eating to stay consistent.", "ea:source": "colby2006"}
+    }
+  ],
+  "ea:senses": {
+    "ea:taste": [
+      {
+        "ea:notice": {"ea:value": "Varied by home: girls at one home were content with the taste; at another, most liked it, though some complained the beans were not fried properly.", "ea:source": "vogt2016"},
+        "ea:of": "beans and posho",
+        "ea:noticedBy": "resident girls aged 12 to 17"
+      }
+    ]
+  },
+  "ea:upstreamLabor": [
+    {
+      "ea:stage": "Firewood supply and boiling drinking water",
+      "ea:who": {"ea:value": null, "ea:absence": {"ea:absenceKind": "not_recorded", "ea:reason": "The study does not record who supplied the firewood."}},
+      "ea:time": {"ea:value": null, "ea:absence": {"ea:absenceKind": "not_asked", "ea:reason": "Time spent supplying firewood was not examined."}},
+      "ea:bodyCost": {"ea:value": null, "ea:absence": {"ea:absenceKind": "not_asked", "ea:reason": "Smoke and physical strain on the cooks were not measured."}},
+      "ea:documentedRisk": {"ea:value": "Shortage of firewood prevented boiling water, blocking access to clean drinking water.", "ea:source": "vogt2016"},
+      "ea:linkToPractice": "Fuel and water affect what the kitchen can cook and serve."
+    }
+  ],
+  "ea:consent": {
+    "ea:permission": "unknown",
+    "ea:note": "From published studies; no child is named. Separate permission for this archive is not recorded."
+  },
+  "ea:sources": [
+    {"ea:id": "vogt2016", "ea:citation": "Vogt, L. E., Rukooko, B., Iversen, P. O., and Eide, W. B. (2016). Human rights dimensions of food, health and care in children's homes in Kampala, Uganda: a qualitative study. BMC International Health and Human Rights.", "url": "https://doi.org/10.1186/s12914-016-0086-y", "ea:sourceType": "scholarly"},
+    {"ea:id": "dorrer2010", "ea:citation": "Dorrer, McIntosh, Punch, et al. (2010). Children and food practices in residential care: ambivalence in the 'institutional' home. Children's Geographies.", "url": "https://doi.org/10.1080/14733285.2010.494863", "ea:sourceType": "scholarly"},
+    {"ea:id": "colby2006", "ea:citation": "Colby-Newton, M. (2006). Raising the Future: An Introduction to Three Organizations Caring for Orphans and Vulnerable Children Using the Cluster Foster Care Model in Kwa-Zulu Natal. Independent Study Project, SIT Study Abroad. Food passages on pages 39 and 42.", "url": "https://digitalcollections.sit.edu/isp_collection/256", "ea:sourceType": "archive"}
+  ]
+}

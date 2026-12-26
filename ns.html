@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Foodway Record Namespace (v0.5)</title>
+<title>Foodway Record Namespace (v0.6)</title>
 <style>
 body{font-family:system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}
 dt{margin-top:1rem;font-weight:600} dd{margin-left:1.5rem} code{background:#f3f3f3;padding:0 .2rem}
@@ -11,18 +11,18 @@ dt{margin-top:1rem;font-weight:600} dd{margin-left:1.5rem} code{background:#f3f3
 </style>
 </head>
 <body>
-<h1>Foodway Record Namespace (v0.5)</h1>
-<p>By Ivy Newton, The African Gourmet. Draft 0.5.</p>
+<h1>Foodway Record Namespace (v0.6)</h1>
+<p>By Ivy Newton, The African Gourmet. Draft 0.6.</p>
 <p>Namespace: <code>ea:</code> = <code>https://chicafricanculture.github.io/foodway-record/ns#</code></p>
 <p>This page lists the terms of the Foodway Record format. Each term has an anchor, so <a href="#who"><code>ns#who</code></a> links straight to its entry.</p>
-<p><a href="./">README</a> &middot; <a href="schema/foodway-record-0.5.schema.json">Schema (foodway-record-0.5.schema.json)</a> &middot; <a href="https://github.com/ChicAfricanCulture/foodway-record">Repository</a></p>
+<p><a href="./">README</a> &middot; <a href="builder.html">Record builder</a> &middot; <a href="schema/foodway-record-0.6.schema.json">Schema (foodway-record-0.6.schema.json)</a> &middot; <a href="https://github.com/ChicAfricanCulture/foodway-record">Repository</a></p>
 
 <h2 id="claims">Claims: the one rule</h2>
 <p>Every fact in a record is a claim: either a value with its source, or <code>null</code> with a typed absence. A bare <code>null</code> is not allowed. Terms below marked <em>claim</em> follow this rule.</p>
 <dl>
 <dt id="value"><code>ea:value</code></dt><dd>The value of a claim. Never <code>null</code> unless an <code>ea:absence</code> explains why.</dd>
 <dt id="certainty"><code>ea:certainty</code></dt><dd>How firm the value is. One of: measured, estimated, reported, illustrative.</dd>
-<dt id="note"><code>ea:note</code></dt><dd>A short note on the claim.</dd>
+<dt id="note"><code>ea:note</code></dt><dd>A short note on the claim, on a person or on consent.</dd>
 <dt id="absence"><code>ea:absence</code></dt><dd>Why a claim has no value.</dd>
 </dl>
 
@@ -46,11 +46,16 @@ not_known_here (it is present, but the knowledge of it as food did not reach the
 <dl>
 <dt id="Foodway"><code>ea:Foodway</code></dt><dd>The type of every record: <code>"@type": "ea:Foodway"</code>.</dd>
 <dt id="kind"><code>ea:kind</code></dt><dd>The kind of record. One of: recipe, ritual, kitchen, practice, ingredient.</dd>
-<dt id="schemaVersion"><code>ea:schemaVersion</code></dt><dd>The format version, &quot;0.5&quot;.</dd>
+<dt id="schemaVersion"><code>ea:schemaVersion</code></dt><dd>The format version, &quot;0.6&quot;.</dd>
+<dt id="setting"><code>ea:setting</code></dt><dd>Where the practice happens. One or a list of: household, school, orphanage, foster_home, camp, street, market, community, ceremonial, institution, other.</dd>
 <dt id="place"><code>ea:place</code></dt><dd><em>Claim.</em> Where the practice comes from or is recorded.</dd>
 <dt id="standardRecord"><code>ea:standardRecord</code></dt><dd>What existing formats already hold, such as a Schema.org Recipe with prepTime, kept beside what they leave out.</dd>
-<dt id="authorship"><code>ea:authorship</code></dt><dd>The four acts of narrative authorship.</dd>
-<dt id="steps"><code>ea:steps</code></dt><dd>The steps of the practice, each with its lineage.</dd>
+<dt id="authorship"><code>ea:authorship</code></dt><dd>The four acts of narrative authorship. Record at least one. Each act is one claim or a list of claims, so people who disagree can both be kept.</dd>
+<dt id="steps"><code>ea:steps</code></dt><dd>The steps of the practice. Only <code>text</code> is required. A step without its own lineage inherits the record's <code>ea:lineage</code>.</dd>
+<dt id="voices"><code>ea:voices</code></dt><dd>What people who eat, cook, critique or remember the dish said.</dd>
+<dt id="comparedTo"><code>ea:comparedTo</code></dt><dd>Comparisons of the practice across settings, times or households.</dd>
+<dt id="consent"><code>ea:consent</code></dt><dd>Permission to share the record and the words of the people in it.</dd>
+<dt id="people"><code>ea:people</code></dt><dd>The people in this record, each once, with the other names they appear under.</dd>
 <dt id="senses"><code>ea:senses</code></dt><dd>What people noticed with each of the five senses.</dd>
 <dt id="upstreamLabor"><code>ea:upstreamLabor</code></dt><dd>The work that comes before the counter.</dd>
 <dt id="names"><code>ea:names</code></dt><dd>Local terms for the practice and its parts.</dd>
@@ -68,32 +73,66 @@ not_known_here (it is present, but the knowledge of it as food did not reach the
 
 <h2>Steps (ea:steps)</h2>
 <dl>
-<dt id="position"><code>ea:position</code></dt><dd>The step's number, from 1.</dd>
+<dt id="position"><code>ea:position</code></dt><dd>Optional. The step's number, from 1. When absent, the order in the list gives the order.</dd>
 <dt id="cue"><code>ea:cue</code></dt><dd><em>Claim.</em> The sign the cook uses to know a step is done, in place of a clock or a measurement.</dd>
 <dt id="ratio"><code>ea:ratio</code></dt><dd>A written ratio and what it really was.</dd>
 <dt id="written"><code>ea:written</code></dt><dd>The ratio as written, such as &quot;70/30&quot;.</dd>
 <dt id="originalForm"><code>ea:originalForm</code></dt><dd><em>Claim.</em> How the ratio was really judged, such as by feel.</dd>
-<dt id="lineage"><code>ea:lineage</code></dt><dd>Who the step came from.</dd>
+<dt id="lineage"><code>ea:lineage</code></dt><dd>Who the practice or step came from. At the top of a record, it applies to every step without its own lineage. On a step, it replaces the record's lineage for that step. A record can also hold lineage without steps.</dd>
 </dl>
 
 <h2>Lineage (ea:lineage)</h2>
 <dl>
 <dt id="person"><code>ea:person</code></dt><dd><em>Claim.</em> The person, by name.</dd>
 <dt id="relation"><code>ea:relation</code></dt><dd>Who they are, such as aunt, elder or tapper.</dd>
-<dt id="generation"><code>ea:generation</code></dt><dd><em>Claim.</em> Their generation in the line, from 1.</dd>
+<dt id="generation"><code>ea:generation</code></dt><dd><em>Claim.</em> A whole number counted back from the cook, not the recorder. 0 = the cook themselves; 1 = the person who taught the cook; 2 = that person's teacher; and so on.</dd>
 <dt id="learnedBy"><code>ea:learnedBy</code></dt><dd>How the knowledge passed. One of:
 taught (told or shown on purpose);
 watched (learned by observing);
 alongside (learned hands-on, working beside the teacher);
 corrected (learned by being corrected);
+improvised (worked out by trial and adaptation);
+institutional (absorbed from an institutional routine or staff);
+peer (learned from peers or older children, such as on a kitchen rota);
 documented (known from a written or recorded source);
 unknown.</dd>
 <dt id="contribution"><code>ea:contribution</code></dt><dd>What this person added or passed on.</dd>
-<dt id="quote"><code>ea:quote</code></dt><dd><em>Claim.</em> Their own words.</dd>
+<dt id="quote"><code>ea:quote</code></dt><dd><em>Claim.</em> Their own words. In <code>ea:voices</code>, it can also be a reported statement; say so in <code>ea:note</code>.</dd>
+<dt id="personRef"><code>ea:personRef</code></dt><dd>The <code>ea:id</code> of a person in this record's <code>ea:people</code>.</dd>
+</dl>
+
+<h2>Voices (ea:voices)</h2>
+<dl>
+<dt id="speaker"><code>ea:speaker</code></dt><dd><em>Claim.</em> Who spoke, such as resident girls aged 12 to 17, or null with a typed absence, such as withheld.</dd>
+<dt id="role"><code>ea:role</code></dt><dd>The speaker's relation to the food. One of: child, eater, cook, caregiver, staff, vendor, elder, observer, other.</dd>
+<dt id="about"><code>ea:about</code></dt><dd>What the speaker is talking about, such as taste, portion, home_vs_institution or rule_vs_comfort.</dd>
+<dt id="stepPosition"><code>ea:stepPosition</code></dt><dd>The step this voice refers to, from 1.</dd>
+</dl>
+
+<h2>Comparisons (ea:comparedTo)</h2>
+<dl>
+<dt id="baseline"><code>ea:baseline</code></dt><dd>What this practice is compared against, such as children's family meals before separation or a neighboring household's version.</dd>
+<dt id="comparison"><code>ea:comparison</code></dt><dd><em>Claim.</em> What matches and what changed, or null with a typed absence, such as not_asked when nobody checked.</dd>
+<dt id="intent"><code>ea:intent</code></dt><dd><em>Claim.</em> The stated reason for keeping the dish the same or changing it.</dd>
+</dl>
+
+<h2>Consent (ea:consent)</h2>
+<p>Leaving this part out does not mean permission was given.</p>
+<dl>
+<dt id="permission"><code>ea:permission</code></dt><dd>One of: public_named (may be shared publicly with names); public_anonymous (may be shared publicly without identifying names); community_only (may be shared only within the community); restricted (may not be shared beyond those allowed); unknown (permission has not been established).</dd>
+<dt id="grantedBy"><code>ea:grantedBy</code></dt><dd>Who gave permission: a person, a family or a community.</dd>
+<dt id="date"><code>ea:date</code></dt><dd>The date permission was given or recorded, as YYYY-MM-DD.</dd>
+</dl>
+
+<h2>People (ea:people)</h2>
+<p>Uses <code>ea:id</code>, <code>ea:relation</code> and <code>ea:note</code>.</p>
+<dl>
+<dt id="preferredName"><code>ea:preferredName</code></dt><dd>The name the person uses or is best known by.</dd>
+<dt id="otherNames"><code>ea:otherNames</code></dt><dd>Other names for the same person: maiden names, married names, nicknames, spellings in records and aliases.</dd>
 </dl>
 
 <h2>Senses (ea:senses)</h2>
-<p>When a record uses this part, all five senses must be there. A sense nobody wrote down is recorded as a gap, not left out.</p>
+<p>When a record uses this part, at least one sense must be there. Record the senses that were observed. A researcher can still record all five, with a stated gap for each sense nobody wrote down.</p>
 <dl>
 <dt id="sight"><code>ea:sight</code></dt><dd>What people saw. One or more observations.</dd>
 <dt id="smell"><code>ea:smell</code></dt><dd>What people smelled.</dd>
@@ -155,7 +194,7 @@ unknown.</dd>
 <h2>Sources (ea:sources)</h2>
 <dl>
 <dt id="source"><code>ea:source</code></dt><dd>One or more source ids from <code>ea:sources</code>.</dd>
-<dt id="id"><code>ea:id</code></dt><dd>A short id for the source.</dd>
+<dt id="id"><code>ea:id</code></dt><dd>A short id for the source, or for a person in <code>ea:people</code>.</dd>
 <dt id="citation"><code>ea:citation</code></dt><dd>The full citation.</dd>
 <dt id="sourceType"><code>ea:sourceType</code></dt><dd>One of: scholarly, news, survey, archive, oral, author, web, standard.</dd>
 </dl>

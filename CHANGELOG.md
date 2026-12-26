@@ -2,6 +2,25 @@
 
 From version 0.4 on, each entry says why a term was added, as well as what was added.
 
+## 0.6.0 (draft, 2026-12-26)
+
+**Why:** The format was too long and repetitive for someone who simply wants to write down a dish. The author's stress test with her essay on orphanage foodways, "The Foodways We Didn't Think to Document: What Children in Orphanages Actually Eat", also showed that the format had no clear place for the words of children who eat the food, for comparisons between home and an institution or between households, or for people who give the same meal different meanings.
+
+**What:**
+
+- Added a top-level `ea:lineage`, written once for the whole record. Steps inherit it unless they have their own. A step now needs only `text`; `ea:position` and `ea:lineage` are optional.
+- Clarified `ea:generation`: 0 = the cook themselves; 1 = the person who taught the cook; 2 = that person's teacher; and so on.
+- Added `improvised`, `institutional` and `peer` to `ea:learnedBy`. `peer` includes learning from older children on a kitchen rota.
+- Added `ea:setting`, for one or more settings.
+- Added `ea:voices`, so children, eaters and others are sources even when they did not teach the dish.
+- Added `ea:comparedTo`, for home and institution, and for variations between households.
+- `ea:authorship` needs at least one act, and each act can hold several claims that disagree.
+- `ea:senses` needs at least one sense. Researchers can still record all five with explicit absences.
+- Added `ea:consent` and `ea:people`, with `ea:personRef` linking a lineage to a person whose names changed across records.
+- Added `builder.html`, a fill-in form that builds a full 0.6 record.
+- New examples: a minimal recipe, and orphanage posho, the first 0.6 pilot.
+- The validator checks person and step links in 0.6 records. Earlier records stay valid.
+
 ## 0.5.0 (draft, 2026-12-24)
 
 **Why:** The author's recipe posts have a table of the five senses, but the format had no place for smell, taste, touch, sound or sight. A cook often knows food is ready by its smell, and that knowledge was being left out of the record.
