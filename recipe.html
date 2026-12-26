@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Save a family recipe</title>
+<meta name="claude:search" content="A one-page form for a family recipe and the memory behind it. A person fills in the recipe, the people by full name, and a story, and sees a ruled recipe card fill in beside it. Saves and reopens a printable card with recipe schema code (JSON-LD) hidden inside, and gives code for a blog. Yellow and blue kitchen look. Also: recipe keeper, foodway record builder.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101c3f);--ink:light-dark(#14275a,#eef2ff);--soft:light-dark(#4b5a85,#b6c2e8);--top:light-dark(#f8c63d,#1b3278);--line:light-dark(#b9c4e2,#40558f);--field:light-dark(#fff,#16264f);--red:light-dark(#c92f27,#ff8d80);--btn:light-dark(#1d3f9e,#f8c63d);--btnink:light-dark(#fff,#14275a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:balance}h2{font-size:25px;line-height:1.2;margin:0 0 6px}p{margin:0 0 12px;max-width:65ch}
+button,input,textarea,select{font:inherit;color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>header{background:var(--top);padding:clamp(24px,4vw,46px) max(5vw,16px)}header>div,main{max-width:1180px;margin:auto}header p{font-size:19px;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.pick{min-height:46px;padding:9px 18px;border:2px solid var(--ink);border-radius:8px;background:transparent;cursor:pointer;font-weight:500;display:inline-flex;align-items:center}
+button.go{background:var(--btn);color:var(--btnink);border-color:var(--btn)}.pick input{position:absolute;opacity:0;width:1px}.pick:focus-within{outline:3px solid var(--red)}</style>
+<header><div><h1>A recipe for memory</h1>
+<p>This is not a regular recipe form. It keeps the dish and the people behind it. Filling it out may bring back memories, so take your time.</p>
+<div class="row"><button type="button" id="example">Fill in the example</button><label class="pick">Open a recipe I saved<input type="file" id="open" accept=".html,text/html"></label><button type="button" id="clear">Start over</button></div></div></header>
+<style>main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);padding:34px max(5vw,16px) 60px;align-items:start}@media(min-width:1310px){main{padding-inline:0}}
+section{margin-bottom:38px}label.f{display:block;font-weight:500;margin:16px 0 0}label.f small,.hint{font-weight:400;color:var(--soft);font-size:15px}label.f small{display:block}
+input[type=text],input[type=url],textarea,select{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--field);min-height:46px;font-size:17px}textarea{resize:vertical;line-height:1.5}
+#story{min-height:230px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:end}@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+.ck{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;padding:9px 0;cursor:pointer}.ck input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--btn)}
+.src{font-size:15px;color:var(--soft);margin:5px 0 0}.src b{color:var(--red);font-weight:500}.plan ol{margin:8px 0 12px;padding-left:24px}.plan li{margin:4px 0}.card h3.part{font-size:22px;color:#16254f;border-top:3px solid #d8372e;margin-top:20px;padding-top:12px}#left{border:2px solid var(--ink);border-radius:8px;padding:14px 16px;margin-bottom:14px}#left p{margin:0 0 10px}
+details{border-top:2px solid var(--ink);padding:14px 0}summary{cursor:pointer;font-weight:700;font-size:20px;min-height:32px}pre{overflow:auto;max-height:300px;background:#14275a;color:#fff;padding:14px;border-radius:8px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}#need{color:var(--red);font-weight:500}</style>
+<main><form id="form">
+<section class="plan"><h2>What goes on your card</h2>
+<ol><li><b>The recipe:</b> ingredients and instructions</li><li><b>The people:</b> who makes it and who taught them</li><li><b>The memory:</b> your story, in your own words</li></ol>
+<p class="hint">You don't need exact amounts. A couple of shakes, a handful, "until it looks right": if that's how you do it, that's the recipe. Leave anything you don't know blank. You can save your card and come back.</p></section>
+<section><h2>The recipe</h2>
+<label class="f" for="name">What is the dish called?<small>Use the name your family uses. We'll capitalize it for you.</small></label><input type="text" id="name">
+<label class="f" for="serves">How many people does it feed?<small>If you leave this blank, the card will say about 2.</small></label><input type="text" id="serves" placeholder="about 2">
+<label class="f" for="ingredients">What goes in it? (Ingredients)<small>One on each line. Say how much the way you'd say it out loud: "Salt, three shakes."</small></label><textarea id="ingredients" rows="6"></textarea>
+<label class="f" for="steps">How is it made? (Instructions)<small>One step on each line. If you turn it, give the time for each side.</small></label><textarea id="steps" rows="7"></textarea>
+<label class="f" for="ready">How do you know it's ready?<small>The color, the sound, the feel.</small></label><input type="text" id="ready">
+<div class="two"><label class="f" for="smell">What does it smell like?<input type="text" id="smell"></label><label class="f" for="taste">What does it taste like?<input type="text" id="taste"></label></div></section>
+<section><h2>The people</h2><p class="hint">Please use full names. A hundred years from now, nobody will know who "my mother" was.</p>
+<label class="f" for="teller">Your full name</label><input type="text" id="teller" autocomplete="name">
+<div class="two"><label class="f" for="whose">Whose recipe is it?<small>Leave blank if it's yours.</small><input type="text" id="whose"></label><label class="f" for="relation">Who are they to you?<input type="text" id="relation" placeholder="grandmother"></label></div><p class="src" id="nWhose" hidden></p>
+<label class="ck"><input type="checkbox" id="makes"><span>I make this dish too</span></label>
+<label class="f" for="learned" id="learnedBox">How did you learn it?<select id="learned"><option value="taught">They showed or told me</option><option value="watched">I watched them</option><option value="alongside">We cooked side by side</option><option value="corrected">They corrected me until I got it</option><option value="improvised">I worked it out myself</option><option value="documented">From something written down</option><option value="unknown">Not sure</option></select></label>
+<div class="two"><label class="f" for="before">Who taught the cook?<small>One person is enough.</small><input type="text" id="before"></label><label class="f" for="beforeRel">Who are they to the cook?<input type="text" id="beforeRel" placeholder="mother"></label></div><p class="src" id="nBefore" hidden></p>
+<label class="ck"><input type="checkbox" id="self"><span>Nobody. The cook worked it out in the kitchen.</span></label><label class="ck"><input type="checkbox" id="beforeNo"><span>I don't know. Nobody ever asked.</span></label><label class="f" for="place">Where was it made?</label><input type="text" id="place" placeholder="Town, state or country"></section>
+<section><h2>The memory</h2>
+<label class="f" for="story">Your story<small>The recipe is already written down, so this part can wander. Who was in the kitchen? Is there something other cooks use that you don't, and why? Type it, or use the microphone on your keyboard and just talk.</small></label><textarea id="story"></textarea>
+<label class="f" for="wish">Is anything else missing?<small>A secret ingredient you never got, or something you wish you had asked.</small></label><textarea id="wish" rows="2"></textarea>
+<div class="row" style="margin-top:18px"><label class="pick"><span id="photoText">Add a photo</span><input type="file" id="photo" accept="image/*"></label><button type="button" id="photoNo" hidden>Remove photo</button></div></section></form>
+<style>aside{position:sticky;top:18px}@media(max-width:860px){aside{position:static}}
+.card{background:#fff;color:#16254f;border-radius:6px;box-shadow:0 2px 0 #9fb0dc,0 14px 34px #14275a33;padding:20px 24px 24px;font:18px/30px Kalam,"Segoe Print",cursive;max-height:62vh;overflow:auto;overflow-wrap:anywhere}@media(max-width:860px){.card{max-height:none}}
+.card h2{font:700 30px/1.15 Kalam,cursive;margin:0;padding-bottom:8px;border-bottom:3px solid #d8372e}.card h3{font:700 19px/30px Kalam,cursive;color:#b8271f;margin:14px 0 0}.card p{margin:0;max-width:none}.card ul,.card ol{margin:0;padding-left:24px}.card li{border-bottom:1px solid #c5d2f2}.card .by{margin:0 0 10px}.card .taught{font-size:20px;margin-top:8px}.card .tell{margin-top:4px}.card img{width:100%;max-height:300px;object-fit:cover;margin:10px 0;display:block}.card .story{white-space:pre-line}
+.save{margin-top:20px}#say{min-height:26px;font-size:15.5px}</style>
+<aside><p id="sample" class="hint">A made-up example. It becomes yours as you write.</p><div class="card" id="card"></div>
+<div class="save"><p id="need"></p><div id="left" hidden tabindex="-1"><p id="leftText"></p><button type="button" class="go" id="saveAnyway">Save it as it is</button></div><div class="row"><button type="button" class="go" id="save">Save my recipe page</button><button type="button" id="print">Print</button></div>
+<p id="say" role="status"></p><p class="hint">What you write stays on your own device. Save before you close, or it will be lost. The page you save opens in any browser, and you can bring it back here to change it.</p></div>
+<details id="web"><summary>I have a website or food blog</summary>
+<p>Copy this into your post. Readers see the recipe and story. The hidden part tells search engines and other programs what the dish is, what goes in it and whose it is.</p>
+<label class="f" for="photoUrl">Web link to your photo<small>Google only considers recipes that have a photo online. A place in its results is never guaranteed.</small></label><input type="url" id="photoUrl" placeholder="https://">
+<label class="ck"><input type="checkbox" id="consent"><span>The people named here, or their family, are fine with being named in public</span></label>
+<div class="row" style="margin:10px 0"><button type="button" class="go" id="copy">Copy for my blog</button><button type="button" id="json">Save the archive file</button></div><pre id="code" tabindex="0"></pre></details>
+<p class="hint">Built on the Foodway Record by Ivy Newton, The African Gourmet. CC BY 4.0.</p></aside></main>
+<script>
+{
+const T=['story','name','teller','whose','relation','learned','place','ingredients','steps','ready','smell','taste','before','wish','serves','beforeRel','photoUrl'],C=['makes','self','beforeNo','consent'];
+const EX={story:"My grandmother Rose made this every Saturday. She stood at that stove and stirred until her arm got tired, and we were not allowed to talk to her while she did it. I still think of her when I hear it plop.",name:"Saturday Porridge",serves:"4",teller:"Denise Carter",whose:"Rose Carter",relation:"grandmother",learned:"watched",place:"",ingredients:"Cornmeal, two handfuls\nWater, one coffee cup\nMilk, enough to half fill the pot\nSalt, a pinch",steps:"Stir the cornmeal into the cold water so it won't lump.\nHeat the milk.\nPour in the wet cornmeal and stir until your arm gets tired.",ready:"It plops instead of bubbling.",smell:"Warm corn.",taste:"",before:"",beforeRel:"",wish:"",photoUrl:"",makes:true,beforeNo:true,consent:false,photo:""};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rows=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const js=o=>JSON.stringify(o,null,2).replace(/</g,'\\u003c');
+const okUrl=u=>{try{return new URL(u).protocol==='https:'}catch{return false}};
+const S0=()=>({...Object.fromEntries(T.map(k=>[k,''])),...Object.fromEntries(C.map(k=>[k,false])),learned:'taught',photo:''});
+const gaps=s=>{const t=k=>String(s[k]||'').trim();return [...(rows(s.ingredients).length?[]:['What goes in it']),...(rows(s.steps).length?[]:['How it is made']),...(t('ready')?[]:["How you know it's ready"]),...(t('before')||s.self?[]:['Who taught '+(t('whose')||t('teller')||'the cook')]),...(t('smell')?[]:['What it smells like']),...(t('taste')?[]:['What it tastes like']),...rows(s.wish)]};
+// Title case: small joining words stay small, and capitals the person typed are kept.
+const title=x=>{const w=String(x||'').trim().split(/\s+/);return w.map((y,i)=>i&&i<w.length-1&&/^(?:a|an|and|the|of|in|on|for|with|to|or|by|from|n)$/i.test(y)?y.toLowerCase():y.replace(/(^|[-("“])(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase())).join(' ')};
+const KIN=/^(?:my |our |her |his |the )?(?:own )?(?:mother|mom|mommy|mama|momma|mum|dad|daddy|father|papa|grandma|grandmother|granny|nana|big mama|grandpa|grandfather|aunt|auntie|aunty|uncle|sister|brother|cousin|wife|husband|mother-in-law|neighbor|friend)$/i;
+function build(s,date){
+ const t=k=>String(s[k]||'').trim(),src='teller',v=x=>({'ea:value':x,'ea:source':src}),no=r=>({'ea:value':null,'ea:absence':{'ea:absenceKind':'not_asked','ea:reason':r}});
+ const ing=rows(s.ingredients),st=rows(s.steps),img=okUrl(t('photoUrl'))?t('photoUrl'):'',cook=t('whose')||t('teller');
+ const std={'@type':'Recipe',name:title(t('name')),recipeYield:(t('serves')||'about 2')+(/^(?:about )?\d+(?:\s*(?:-|to|or)\s*\d+)?$/i.test(t('serves')||'about 2')?' servings':'')};if(img)std.image=[img];if(ing.length)std.recipeIngredient=ing;
+ const r={'@context':{'@vocab':'https://schema.org/',ea:'https://chicafricanculture.github.io/foodway-record/ns#'},'@type':'ea:Foodway','ea:schemaVersion':'0.6','ea:kind':'recipe',name:title(t('name')),'ea:setting':'household'};
+ if(t('place'))r['ea:place']=v(t('place'));
+ const gen=t('whose')&&s.makes?1:0,L=[];
+ const self=s.self&&!t('before');if(t('whose')||t('before')||self||s.beforeNo)L.push({'ea:person':v(cook),'ea:relation':!t('whose')?'the storyteller, who is the cook':gen?t('relation')||'not stated':'the cook'+(t('relation')?' ('+t('relation')+' of the storyteller)':''),'ea:generation':v(gen),'ea:learnedBy':gen?s.learned||'unknown':self?'improvised':'unknown'});
+ if(self&&gen)L.push({'ea:person':v(cook),'ea:relation':'the cook who first made it','ea:generation':v(1),'ea:learnedBy':'improvised'});
+ if(t('before')||(s.beforeNo&&!self))L.push({'ea:person':t('before')?v(t('before')):no('Nobody asked who taught '+cook+'.'),'ea:relation':t('beforeRel')?t('beforeRel')+' of '+cook:'taught '+cook,'ea:generation':v(gen+1),'ea:learnedBy':t('before')?'taught':'unknown'});
+ if(L.length)r['ea:lineage']=L;const tech=[];
+ const cue=t('ready')?v(t('ready')):s.readyNo?no('Nobody asked how '+cook+' knew it was ready.'):null;
+ if(st.length)r['ea:steps']=st.map((x,i)=>({'ea:position':i+1,text:x,...(cue&&i===st.length-1?{'ea:cue':cue}:{})}));
+ else if(cue)tech.push({...cue,'ea:note':'How the cook knew it was ready.'});
+ if(!t('serves'))tech.push({...v('Written as feeding about 2.'),'ea:certainty':'estimated','ea:note':'The cook did not say. This number was supplied by the form.'});
+ if(tech.length)r['ea:authorship']={'ea:technique':tech};
+ const V=[];if(t('story'))V.push({'ea:speaker':v(t('teller')),'ea:role':s.makes||!t('whose')?'cook':'eater','ea:quote':v(t('story')),'ea:about':'the story of this dish'});
+ if(t('wish'))V.push({'ea:speaker':v(cook),'ea:role':'cook','ea:quote':no(t('wish')),'ea:about':'what the storyteller wishes someone had asked'});
+ if(V.length)r['ea:voices']=V;
+ const sen={};for(const k of['smell','taste'])if(t(k))sen['ea:'+k]=[{'ea:notice':v(t(k)),'ea:noticedBy':t('teller')}];if(Object.keys(sen).length)r['ea:senses']=sen;
+ r['ea:standardRecord']=std;
+ r['ea:consent']=s.consent?{'ea:permission':'public_named','ea:grantedBy':t('teller')}:{'ea:permission':'unknown'};
+ r['ea:sources']=[{'ea:id':src,'ea:citation':t('teller')+'. Family recipe, in their own words. Written down '+date+'.','ea:sourceType':'oral'}];
+ const g={'@context':'https://schema.org','@type':'Recipe',name:title(t('name'))};if(img)g.image=[img];g.author={'@type':'Person',name:cook};
+ if(t('story'))g.description=t('story').length>200?t('story').slice(0,200).replace(/\s+\S*$/,'')+'…':t('story');
+ g.recipeYield=std.recipeYield;if(ing.length)g.recipeIngredient=ing;if(st.length)g.recipeInstructions=st.map(x=>({'@type':'HowToStep',text:x}));
+ return {record:r,recipe:g,need:[...(t('name')?[]:['the name of the dish']),...(t('teller')?[]:['your name'])]};
+}
+function body(s,photo){
+ const t=k=>String(s[k]||'').trim(),li=(a,g)=>`<${g}>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</${g}>`,h=(a,b)=>b?`<h3>${a}</h3>${b}`:'',p=x=>x?`<p>${esc(x)}</p>`:'',I=rows(s.ingredients),P=rows(s.steps),G=gaps(s);
+ const cook=t('whose')||t('teller'),end=x=>/[.!?]$/.test(x)?x:x+'.';
+ const by=t('before')?'Taught by '+t('before')+(t('beforeRel')&&cook?', '+t('beforeRel')+' of '+cook:''):s.self&&cook?'By '+cook+', kitchen-taught cook':'';
+ const tell=[['Ready when','ready'],['Smells like','smell'],['Tastes like','taste']].filter(x=>t(x[1])).map(x=>`<p class="tell"><b>${x[0]}:</b> ${esc(end(t(x[1])))}</p>`).join('');
+ const top=`<h2>${esc(title(t('name'))||'Your Dish')}</h2>${by?`<p class="taught">${esc(by)}</p>`:''}<p class="by">${[cook&&!(s.self&&by)&&'From the kitchen of '+esc(cook),t('place')&&esc(t('place')),'Serves '+esc(t('serves')||'about 2')].filter(Boolean).join(' | ')}</p>${photo?`<img src="${esc(photo)}" alt="${esc(t('name'))}">`:''}`+h('Ingredients',I.length?li(I,'ul'):'')+h('Instructions',(P.length?li(P,'ol'):'')+tell);
+ const mem=h('The story',t('story')?`<p class="story" style="white-space:pre-line">${esc(t('story'))}</p>${t('teller')?`<p>Told by ${esc(t('teller'))}</p>`:''}`:'')+h('Still missing',G.length?li(G,'ul'):'');
+ return top+(mem?`<div class="memory"><h3 class="part">The Memory</h3>${mem}</div>`:'')}
+const tag=o=>`<script type="application/ld+json">\n${js(o)}\n<\/script>`;
+function blog(s,d){const b=build(s,d);return `<article>\n${body(s,okUrl(s.photoUrl)?s.photoUrl:'')}\n</article>\n${tag(b.recipe)}\n${tag(b.record)}\n`}
+function keepsake(s,d){const b=build(s,d);return `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title(s.name))}</title>\n<style>body{margin:0;background:#f8c63d;padding:24px 16px}article{max-width:680px;margin:auto;background:#fff;color:#16254f;padding:28px 32px;font:18px/1.6 Georgia,serif;overflow-wrap:anywhere}h2{font-size:34px;line-height:1.15;margin:0;padding-bottom:10px;border-bottom:3px solid #d8372e}h3{color:#b8271f;margin:22px 0 4px}p{margin:0}.by{margin:4px 0 8px}.taught{font-size:20px;font-style:italic;margin-top:10px}.tell{margin-top:8px}img{width:100%;margin:12px 0}li{margin:4px 0}ul,ol{margin:6px 0;padding-left:28px}h3{break-after:avoid}li,img{break-inside:avoid}h3.part{font-size:26px;color:#16254f;border-top:3px solid #d8372e;padding-top:16px;margin-top:30px}@media print{.memory{break-before:page}.memory h3.part{border:0;margin:0;padding:0}body{background:#fff;padding:0}article{padding:0;max-width:none;font-size:16px;line-height:1.5}h3{margin-top:16px}}</style>\n${tag(b.recipe)}\n${tag(b.record)}\n<script type="application/json" id="recipe-state">${js(s)}<\/script></head><body><article>${body(s,s.photo||(okUrl(s.photoUrl)?s.photoUrl:''))}</article></body></html>`}
+if(typeof module!=='undefined')module.exports={title,build,blog,keepsake,gaps,S0,EX};
+if(typeof document!=='undefined'){
+ const $=i=>document.getElementById(i),day=()=>new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+ let s=S0(),dirty=false,dl=null;const hosted=!!window.claude;
+ const say=x=>$('say').textContent=x,empty=()=>!s.photo&&T.every(k=>k==='learned'||!s[k])&&C.every(k=>!s[k]);
+ function draw(){const e=empty(),x=e?EX:s;$('sample').hidden=!e;$('card').innerHTML=body(x,x.photo||'');$('code').textContent=blog(x,day());$('learnedBox').hidden=!s.makes;$('photoNo').hidden=!s.photo;$('photoText').textContent=s.photo?'Change photo':'Add a photo'}
+ function fill(n){s={...S0()};for(const k of T)if(typeof n?.[k]==='string')s[k]=n[k];for(const k of C)s[k]=n?.[k]===true;if(/^data:image\/jpeg;base64,/.test(n?.photo||''))s.photo=n.photo;for(const k of T)$(k).value=s[k];if(!$('learned').value)$('learned').value=s.learned='taught';for(const k of C)$(k).checked=s[k];seen=false;$('left').hidden=$('nWhose').hidden=$('nBefore').hidden=true;$('need').textContent='';draw()}
+ const touch=()=>{dirty=true;$('need').textContent='';draw()};
+ for(const k of T)$(k).addEventListener('input',()=>{s[k]=$(k).value;touch()});for(const k of C)$(k).addEventListener('change',()=>{s[k]=$(k).checked;touch()});
+ $('form').addEventListener('submit',e=>e.preventDefault());
+ let seen=false;
+ $('name').addEventListener('change',()=>{$('name').value=s.name=title(s.name);draw()});
+ for(const[a,b]of[['self','beforeNo'],['beforeNo','self']])$(a).addEventListener('change',()=>{if(s[a]&&s[b]){$(b).checked=s[b]=false;draw()}});
+ const nudge=(k,n)=>{const on=KIN.test(s[k].trim());$(n).hidden=!on;if(on)$(n).textContent='What is their name? A stranger reading this later will need it.'};
+ $('whose').addEventListener('change',()=>nudge('whose','nWhose'));$('before').addEventListener('change',()=>nudge('before','nBefore'));
+ $('example').onclick=()=>{if(dirty&&!empty()){say('To see the example, save your recipe and press Start over first.');return}fill(EX);dirty=false};
+ let sure=0;$('clear').onclick=()=>{if(dirty&&!sure){sure=1;$('clear').textContent='Erase everything? Press again';setTimeout(()=>{sure=0;$('clear').textContent='Start over'},5000);return}sure=0;$('clear').textContent='Start over';fill({});dirty=false;say('')};
+ function ready(){const n=build(s,day()).need;$('need').textContent=n.length?'Please add '+n.join(' and ')+' first.':'';if(n.length)$(s.name.trim()?'teller':'name').focus();return !n.length}
+ const slug=()=>s.name.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'family-recipe';
+ async function out(filename,data,type){try{if(hosted){dl=dl||await window.claude.use('downloads');if(!dl){say('Saving is not available in this view.');return false}await dl.save({filename,data:new Blob([data],{type})})}else{const u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}say('Saved as '+filename+'.');return true}catch(e){say('It was not saved. Please try again.');return false}}
+ const save=async()=>{if(ready()&&await out(slug()+'.html',keepsake(s,day()),'text/html')){dirty=false;$('left').hidden=true}};
+ // Ask about what is missing once, then never again for this card.
+ $('save').onclick=()=>{const g=gaps(s);if(ready()&&g.length&&!seen){seen=true;$('leftText').textContent='Still missing: '+g.join('; ')+'. Add what you know, or save it now and come back when you remember.';$('left').hidden=false;$('left').focus();return}save()};$('saveAnyway').onclick=save;
+ $('json').onclick=()=>{if(ready())out(slug()+'.foodway.json',js(build(s,day()).record),'application/json')};
+ $('copy').onclick=async()=>{if(!ready())return;try{await navigator.clipboard.writeText(blog(s,day()));say('Copied. Paste it into the HTML view of your post.')}catch{getSelection().selectAllChildren($('code'));say('Press Copy on your device; the code is selected.')}};
+ if(hosted)$('print').hidden=true;$('print').onclick=()=>{if(!ready())return;const f=document.createElement('iframe');f.style.cssText='position:fixed;right:200vw;width:800px;height:900px';f.srcdoc=keepsake(s,day());f.onload=()=>{f.contentWindow.print();setTimeout(()=>f.remove(),60000)};document.body.append(f)};
+ $('photo').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const b=await createImageBitmap(f),m=Math.min(1,1200/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*m;c.height=b.height*m;c.getContext('2d').drawImage(b,0,0,c.width,c.height);s.photo=c.toDataURL('image/jpeg',.82);touch()}catch{say('That photo could not be opened. Try a JPG or PNG.')}};
+ $('photoNo').onclick=()=>{s.photo='';touch()};
+ $('open').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(dirty&&!empty()){say('Save what you have and press Start over before opening another recipe.');return}try{const d=new DOMParser().parseFromString(await f.text(),'text/html');fill(JSON.parse(d.getElementById('recipe-state').textContent));dirty=false;say('Opened '+f.name+'.')}catch{say('That file was not saved from this page.')}};
+ addEventListener('beforeunload',e=>{if(dirty&&!empty()){e.preventDefault();e.returnValue=''}});
+ const hot=window.claude?.hot,start=d=>{fill(d?.s||{});dirty=!!d?.s&&!empty()};hot?.snapshot?.(()=>({s}));hot?.ready?hot.ready(start):start(hot?.data);
+}
+}
+</script></body></html>
