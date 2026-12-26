@@ -19,7 +19,8 @@ button,.pick{min-height:46px;padding:9px 18px;border:2px solid var(--ink);border
 button.go{background:var(--btn);color:var(--btnink);border-color:var(--btn)}.pick input{position:absolute;opacity:0;width:1px}.pick:focus-within{outline:3px solid var(--red)}</style>
 <header><div><h1>A recipe for memory</h1>
 <p>This is not a regular recipe form. It keeps the dish and the people behind it. Filling it out may bring back memories, so take your time.</p>
-<div class="row"><button type="button" id="example">Fill in the example</button><label class="pick">Open a recipe I saved<input type="file" id="open" accept=".html,text/html"></label><button type="button" id="clear">Start over</button></div></div></header>
+<div class="row"><button type="button" id="example" aria-expanded="false" aria-controls="exBox">Example recipe card</button><label class="pick">Open a recipe I saved<input type="file" id="open" accept=".html,text/html"></label><button type="button" id="clear">Start over</button></div></div></header>
+<div id="exBox" hidden tabindex="-1"><p>This is a made-up example, to show what a finished card looks like. It is not part of your recipe.</p><div class="card" id="exCard"></div><button type="button" class="go" id="exClose">Close the example</button></div>
 <style>main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);padding:34px max(5vw,16px) 60px;align-items:start}@media(min-width:1310px){main{padding-inline:0}}
 section{margin-bottom:38px}label.f{display:block;font-weight:500;margin:16px 0 0}label.f small,.hint{font-weight:400;color:var(--soft);font-size:15px}label.f small{display:block}
 input[type=text],input[type=url],textarea,select{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--field);min-height:46px;font-size:17px}textarea{resize:vertical;line-height:1.5}
@@ -52,8 +53,8 @@ details{border-top:2px solid var(--ink);padding:14px 0}summary{cursor:pointer;fo
 <style>aside{position:sticky;top:18px}@media(max-width:860px){aside{position:static}}
 .card{background:#fff;color:#16254f;border-radius:6px;box-shadow:0 2px 0 #9fb0dc,0 14px 34px #14275a33;padding:20px 24px 24px;font:18px/30px Kalam,"Segoe Print",cursive;max-height:62vh;overflow:auto;overflow-wrap:anywhere}@media(max-width:860px){.card{max-height:none}}
 .card h2{font:700 30px/1.15 Kalam,cursive;margin:0;padding-bottom:8px;border-bottom:3px solid #d8372e}.card h3{font:700 19px/30px Kalam,cursive;color:#b8271f;margin:14px 0 0}.card p{margin:0;max-width:none}.card ul,.card ol{margin:0;padding-left:24px}.card li{border-bottom:1px solid #c5d2f2}.card .by{margin:0 0 10px}.card .taught{font-size:20px;margin-top:8px}.card .tell{margin-top:4px}.card img{width:100%;max-height:300px;object-fit:cover;margin:10px 0;display:block}.card .story{white-space:pre-line}
-.save{margin-top:20px}#say{min-height:26px;font-size:15.5px}</style>
-<aside><p id="sample" class="hint">A made-up example. It becomes yours as you write.</p><div class="card" id="card"></div>
+.save{margin-top:20px}#exBox{max-width:720px;margin:0 auto;padding:28px 16px 8px}#exBox .card{max-height:none;margin-bottom:18px}#say{min-height:26px;font-size:15.5px}</style>
+<aside><p id="sample" class="hint">Your card fills in here as you write.</p><div class="card" id="card"></div>
 <div class="save"><p id="need"></p><div id="left" hidden tabindex="-1"><p id="leftText"></p><button type="button" class="go" id="saveAnyway">Save it as it is</button></div><div class="row"><button type="button" class="go" id="save">Save my recipe page</button><button type="button" id="print">Print</button></div>
 <p id="say" role="status"></p><p class="hint">What you write stays on your own device. Save before you close, or it will be lost. The page you save opens in any browser, and you can bring it back here to change it.</p></div>
 <details id="web"><summary>I have a website or food blog</summary>
@@ -119,7 +120,7 @@ if(typeof document!=='undefined'){
  const $=i=>document.getElementById(i),day=()=>new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
  let s=S0(),dirty=false,dl=null;const hosted=!!window.claude;
  const say=x=>$('say').textContent=x,empty=()=>!s.photo&&T.every(k=>k==='learned'||!s[k])&&C.every(k=>!s[k]);
- function draw(){const e=empty(),x=e?EX:s;$('sample').hidden=!e;$('card').innerHTML=body(x,x.photo||'');$('code').textContent=blog(x,day());$('learnedBox').hidden=!s.makes;$('photoNo').hidden=!s.photo;$('photoText').textContent=s.photo?'Change photo':'Add a photo'}
+ function draw(){const e=empty();$('sample').hidden=!e;$('card').innerHTML=e?'<h2>Your Dish</h2><p class="by">Ingredients, instructions and your story will show here.</p>':body(s,s.photo||'');$('code').textContent=e?'Fill in your recipe and the code will show here.':blog(s,day());$('learnedBox').hidden=!s.makes;$('photoNo').hidden=!s.photo;$('photoText').textContent=s.photo?'Change photo':'Add a photo'}
  function fill(n){s={...S0()};for(const k of T)if(typeof n?.[k]==='string')s[k]=n[k];for(const k of C)s[k]=n?.[k]===true;if(/^data:image\/jpeg;base64,/.test(n?.photo||''))s.photo=n.photo;for(const k of T)$(k).value=s[k];if(!$('learned').value)$('learned').value=s.learned='taught';for(const k of C)$(k).checked=s[k];seen=false;$('left').hidden=$('nWhose').hidden=$('nBefore').hidden=true;$('need').textContent='';draw()}
  const touch=()=>{dirty=true;$('need').textContent='';draw()};
  for(const k of T)$(k).addEventListener('input',()=>{s[k]=$(k).value;touch()});for(const k of C)$(k).addEventListener('change',()=>{s[k]=$(k).checked;touch()});
@@ -129,8 +130,9 @@ if(typeof document!=='undefined'){
  for(const[a,b]of[['self','beforeNo'],['beforeNo','self']])$(a).addEventListener('change',()=>{if(s[a]&&s[b]){$(b).checked=s[b]=false;draw()}});
  const nudge=(k,n)=>{const on=KIN.test(s[k].trim());$(n).hidden=!on;if(on)$(n).textContent='What is their name? A stranger reading this later will need it.'};
  $('whose').addEventListener('change',()=>nudge('whose','nWhose'));$('before').addEventListener('change',()=>nudge('before','nBefore'));
- $('example').onclick=()=>{if(dirty&&!empty()){say('To see the example, save your recipe and press Start over first.');return}fill(EX);dirty=false};
- let sure=0;$('clear').onclick=()=>{if(dirty&&!sure){sure=1;$('clear').textContent='Erase everything? Press again';setTimeout(()=>{sure=0;$('clear').textContent='Start over'},5000);return}sure=0;$('clear').textContent='Start over';fill({});dirty=false;say('')};
+ const ex=on=>{$('exBox').hidden=!on;$('example').setAttribute('aria-expanded',on);if(on){$('exBox').focus({preventScroll:true});$('exBox').scrollIntoView({block:'start'})}else $('example').focus()};
+ $('exCard').innerHTML=body(EX,'');$('example').onclick=()=>ex($('exBox').hidden);$('exClose').onclick=()=>ex(false);
+ let sure=0;$('clear').onclick=()=>{if(dirty&&!sure){sure=1;$('clear').textContent='Erase everything? Press again';setTimeout(()=>{sure=0;$('clear').textContent='Start over'},5000);return}sure=0;$('clear').textContent='Start over';fill({});dirty=false;say('');$('name').focus()};
  function ready(){const n=build(s,day()).need;$('need').textContent=n.length?'Please add '+n.join(' and ')+' first.':'';if(n.length)$(s.name.trim()?'teller':'name').focus();return !n.length}
  const slug=()=>s.name.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'family-recipe';
  async function out(filename,data,type){try{if(hosted){dl=dl||await window.claude.use('downloads');if(!dl){say('Saving is not available in this view.');return false}await dl.save({filename,data:new Blob([data],{type})})}else{const u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}say('Saved as '+filename+'.');return true}catch(e){say('It was not saved. Please try again.');return false}}
