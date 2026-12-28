@@ -18,45 +18,45 @@ button,input,textarea,select{font:inherit;color:inherit}[hidden]{display:none!im
 button,.pick{min-height:46px;padding:9px 18px;border:2px solid var(--ink);border-radius:8px;background:transparent;cursor:pointer;font-weight:500;display:inline-flex;align-items:center}
 button.go{background:var(--btn);color:var(--btnink);border-color:var(--btn)}.pick input{position:absolute;opacity:0;width:1px}.pick:focus-within{outline:3px solid var(--red)}</style>
 <header><div><h1>A recipe for memory</h1>
-<p>This is not a regular recipe form. It keeps the dish and the people behind it. Filling it out may bring back memories, so take your time.</p>
-<div class="row"><button type="button" id="example" aria-expanded="false" aria-controls="exBox">Example recipe card</button><label class="pick">Open a recipe I saved<input type="file" id="open" accept=".html,text/html"></label><button type="button" id="clear">Start over</button></div></div></header>
+<p>Give us the recipe and answer a few short questions. You get a recipe card with the story behind it.</p>
+<div class="row"><button type="button" id="example" aria-expanded="false" aria-controls="exBox">Example recipe card</button></div></div></header>
 <div id="exBox" hidden tabindex="-1"><p>This is a made-up example, to show what a finished card looks like. It is not part of your recipe.</p><div class="card" id="exCard"></div><button type="button" class="go" id="exClose">Close the example</button></div>
 <style>main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);padding:34px max(5vw,16px) 60px;align-items:start}@media(min-width:1310px){main{padding-inline:0}}
 section{margin-bottom:38px}label.f{display:block;font-weight:500;margin:16px 0 0}label.f small,.hint{font-weight:400;color:var(--soft);font-size:15px}label.f small{display:block}
 input[type=text],input[type=url],textarea,select{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--field);min-height:46px;font-size:17px}textarea{resize:vertical;line-height:1.5}
-#story{min-height:230px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:end}@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:end}@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
 .ck{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;padding:9px 0;cursor:pointer}.ck input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--btn)}
 .src{font-size:15px;color:var(--soft);margin:5px 0 0}.src b{color:var(--red);font-weight:500}.plan ol{margin:8px 0 12px;padding-left:24px}.plan li{margin:4px 0}.card h3.part{font-size:22px;color:#16254f;border-top:3px solid #d8372e;margin-top:20px;padding-top:12px}#left{border:2px solid var(--ink);border-radius:8px;padding:14px 16px;margin-bottom:14px}#left p{margin:0 0 10px}
 details{border-top:2px solid var(--ink);padding:14px 0}summary{cursor:pointer;font-weight:700;font-size:20px;min-height:32px}pre{overflow:auto;max-height:300px;background:#14275a;color:#fff;padding:14px;border-radius:8px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}#need{color:var(--red);font-weight:500}</style>
 <main><form id="form">
-<section class="plan"><h2>What goes on your card</h2>
-<ol><li><b>The recipe:</b> ingredients and instructions</li><li><b>The people:</b> who makes it and who taught them</li><li><b>The memory:</b> your story, in your own words</li></ol>
-<p class="hint">You don't need exact amounts. A couple of shakes, a handful, "until it looks right": if that's how you do it, that's the recipe. Leave anything you don't know blank. You can save your card and come back.</p></section>
 <section><h2>The recipe</h2>
-<label class="f" for="name">What is the dish called?<small>Use the name your family uses. We'll capitalize it for you.</small></label><input type="text" id="name">
-<label class="f" for="serves">How many people does it feed?<small>If you leave this blank, the card will say about 2.</small></label><input type="text" id="serves" placeholder="about 2">
-<label class="f" for="ingredients">What goes in it? (Ingredients)<small>One on each line. Say how much the way you'd say it out loud: "Salt, three shakes."</small></label><textarea id="ingredients" rows="6"></textarea>
-<label class="f" for="steps">How is it made? (Instructions)<small>Write it all in this one box, the way you'd tell somebody. We'll number the steps for you.</small></label><textarea id="steps" rows="7"></textarea>
-<label class="f" for="ready">How do you know it's ready?<small>The color, the sound, the feel.</small></label><input type="text" id="ready">
-<div class="two"><label class="f" for="smell">What does it smell like?<input type="text" id="smell"></label><label class="f" for="taste">What does it taste like?<input type="text" id="taste"></label></div></section>
-<section><h2>The people</h2><p class="hint">Please use full names. A hundred years from now, nobody will know who "my mother" was.</p>
+<label class="f" for="name">What is the dish called?</label><input type="text" id="name">
 <label class="f" for="teller">Your full name</label><input type="text" id="teller" autocomplete="name">
-<div class="two"><label class="f" for="whose">Whose recipe is it?<small>Leave blank if it's yours.</small><input type="text" id="whose"></label><label class="f" for="relation">Who are they to you?<input type="text" id="relation" placeholder="grandmother"></label></div><p class="src" id="nWhose" hidden></p>
+<label class="f" for="ingredients">What goes in it?<small>One on each line. You don't need exact amounts. "Salt, three shakes" is fine.</small></label><textarea id="ingredients" rows="6"></textarea>
+<label class="f" for="steps">How do you make it?<small>Write it all in this one box, the way you'd tell somebody. We'll number the steps for you.</small></label><textarea id="steps" rows="7"></textarea></section>
+<section><h2>The story</h2><p class="hint">Short answers are fine. We'll put them together into your story, in your own words.</p>
+<div class="two"><label class="f" for="before">Who taught you?<small>Their full name, not just "my mother."</small><input type="text" id="before"></label><label class="f" for="beforeRel">Who are they to you?<input type="text" id="beforeRel" placeholder="mother"></label></div><p class="src" id="nBefore" hidden></p>
+<label class="ck"><input type="checkbox" id="self"><span>Nobody. I worked it out in the kitchen.</span></label>
+<label class="f" for="occasion">When do you make it, and who is it for?</label><textarea id="occasion" rows="2"></textarea>
+<div class="two"><label class="f" for="smell">What does it smell like?<input type="text" id="smell"></label><label class="f" for="taste">What does it taste like?<input type="text" id="taste"></label></div>
+<label class="f" for="story">What do you remember when you make it?<small>Say as much as you want. You can use the microphone on your keyboard and just talk.</small></label><textarea id="story" rows="5"></textarea></section>
+<details id="more"><summary>Add more, if you want to</summary>
+<div class="row" style="margin-top:14px"><label class="pick"><span id="photoText">Add a photo</span><input type="file" id="photo" accept="image/*"></label><button type="button" id="photoNo" hidden>Remove photo</button></div>
+<label class="f" for="serves">How many people does it feed?<small>If you leave this blank, the card will say about 2.</small></label><input type="text" id="serves" placeholder="about 2">
+<label class="f" for="ready">How do you know it's ready?</label><input type="text" id="ready">
+<label class="f" for="place">Where was it made?</label><input type="text" id="place" placeholder="Town, state or country">
+<div class="two"><label class="f" for="whose">Is it somebody else's recipe?<small>Their full name.</small><input type="text" id="whose"></label><label class="f" for="relation">Who are they to you?<input type="text" id="relation" placeholder="grandmother"></label></div><p class="src" id="nWhose" hidden></p>
 <label class="ck"><input type="checkbox" id="makes"><span>I make this dish too</span></label>
 <label class="f" for="learned" id="learnedBox">How did you learn it?<select id="learned"><option value="taught">They showed or told me</option><option value="watched">I watched them</option><option value="alongside">We cooked side by side</option><option value="corrected">They corrected me until I got it</option><option value="improvised">I worked it out myself</option><option value="documented">From something written down</option><option value="unknown">Not sure</option></select></label>
-<div class="two"><label class="f" for="before">Who taught the cook?<small>One person is enough.</small><input type="text" id="before"></label><label class="f" for="beforeRel">Who are they to the cook?<input type="text" id="beforeRel" placeholder="mother"></label></div><p class="src" id="nBefore" hidden></p>
-<label class="ck"><input type="checkbox" id="self"><span>Nobody. The cook worked it out in the kitchen.</span></label><label class="ck"><input type="checkbox" id="beforeNo"><span>I don't know. Nobody ever asked.</span></label><label class="f" for="place">Where was it made?</label><input type="text" id="place" placeholder="Town, state or country"></section>
-<section><h2>The memory</h2>
-<label class="f" for="story">Your story<small>The recipe is already written down, so this part can wander. Who was in the kitchen? Is there something other cooks use that you don't, and why? Type it, or use the microphone on your keyboard and just talk.</small></label><textarea id="story"></textarea>
-<label class="f" for="wish">Is anything else missing?<small>A secret ingredient you never got, or something you wish you had asked.</small></label><textarea id="wish" rows="2"></textarea>
-<div class="row" style="margin-top:18px"><label class="pick"><span id="photoText">Add a photo</span><input type="file" id="photo" accept="image/*"></label><button type="button" id="photoNo" hidden>Remove photo</button></div></section></form>
+<label class="ck"><input type="checkbox" id="beforeNo"><span>I don't know who taught the cook. Nobody ever asked.</span></label>
+<label class="f" for="wish">Is anything still missing?<small>A secret ingredient you never got, or something you wish you had asked.</small></label><textarea id="wish" rows="2"></textarea></details></form>
 <style>aside{position:sticky;top:18px}@media(max-width:860px){aside{position:static}}
 .card{background:#fff;color:#16254f;border-radius:6px;box-shadow:0 2px 0 #9fb0dc,0 14px 34px #14275a33;padding:20px 24px 24px;font:18px/30px Kalam,"Segoe Print",cursive;max-height:62vh;overflow:auto;overflow-wrap:anywhere}@media(max-width:860px){.card{max-height:none}}
 .card h2{font:700 30px/1.15 Kalam,cursive;margin:0;padding-bottom:8px;border-bottom:3px solid #d8372e}.card h3{font:700 19px/30px Kalam,cursive;color:#b8271f;margin:14px 0 0}.card p{margin:0;max-width:none}.card ul,.card ol{margin:0;padding-left:24px}.card li{border-bottom:1px solid #c5d2f2}.card .by{margin:0 0 10px}.card .taught{font-size:20px;margin-top:8px}.card .tell{margin-top:4px}.card img{width:100%;max-height:300px;object-fit:cover;margin:10px 0;display:block}.card .story{white-space:pre-line}
 .save{margin-top:20px}#exBox{max-width:720px;margin:0 auto;padding:28px 16px 8px}#exBox .card{max-height:none;margin-bottom:18px}#say{min-height:26px;font-size:15.5px}</style>
 <aside><p id="sample" class="hint">Your card fills in here as you write.</p><div class="card" id="card"></div>
 <div class="save"><p id="need"></p><div id="left" hidden tabindex="-1"><p id="leftText"></p><button type="button" class="go" id="saveAnyway">Save it as it is</button></div><div class="row"><button type="button" class="go" id="save">Save my recipe page</button><button type="button" id="print">Print</button></div>
-<p id="say" role="status"></p><p class="hint">What you write stays on your own device. Save before you close, or it will be lost. The page you save opens in any browser, and you can bring it back here to change it.</p></div>
+<div class="row" style="margin-top:12px"><label class="pick">Open a recipe I saved<input type="file" id="open" accept=".html,text/html"></label><button type="button" id="clear">Start over</button></div><p id="say" role="status"></p><p class="hint">What you write stays on your own device. Save before you close, or it will be lost. The page you save opens in any browser, and you can bring it back here to change it.</p></div>
 <details id="web"><summary>I have a website or food blog</summary>
 <p>Copy this into your post. Readers see the recipe and story. The hidden part tells search engines and other programs what the dish is, what goes in it and whose it is.</p>
 <label class="f" for="photoUrl">Web link to your photo<small>Google only considers recipes that have a photo online. A place in its results is never guaranteed.</small></label><input type="url" id="photoUrl" placeholder="https://">
@@ -65,16 +65,24 @@ details{border-top:2px solid var(--ink);padding:14px 0}summary{cursor:pointer;fo
 <p class="hint">Built on the Foodway Record by Ivy Newton, The African Gourmet. CC BY 4.0.</p></aside></main>
 <script>
 {
-const T=['story','name','teller','whose','relation','learned','place','ingredients','steps','ready','smell','taste','before','wish','serves','beforeRel','photoUrl'],C=['makes','self','beforeNo','consent'];
+const T=['occasion','story','name','teller','whose','relation','learned','place','ingredients','steps','ready','smell','taste','before','wish','serves','beforeRel','photoUrl'],C=['makes','self','beforeNo','consent'];
 const EX={story:"My grandmother Rose made this every Saturday. She stood at that stove and stirred until her arm got tired, and we were not allowed to talk to her while she did it. I still think of her when I hear it plop.",name:"Saturday Porridge",serves:"4",teller:"Denise Carter",whose:"Rose Carter",relation:"grandmother",learned:"watched",place:"",ingredients:"Cornmeal, two handfuls\nWater, one coffee cup\nMilk, enough to half fill the pot\nSalt, a pinch",steps:"Stir the cornmeal into the cold water so it won't lump.\nHeat the milk.\nPour in the wet cornmeal and stir until your arm gets tired.",ready:"It plops instead of bubbling.",smell:"Warm corn.",taste:"",before:"",beforeRel:"",wish:"",photoUrl:"",makes:true,beforeNo:true,consent:false,photo:""};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rows=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
 // One block of writing becomes numbered steps at each sentence. The words are never changed. Separate lines are kept as typed.
 const stepsOf=s=>{const a=rows(s);if(a.length!==1)return a;const b=a[0].replace(/\b(Mrs?|Ms|Dr|St|Jr|approx|tbsp|tsp|oz|lbs?)\.\s+/gi,'$1.\u0001').split(/(?<=[.!?])\s+(?=[\p{Lu}\d])/u).map(x=>x.replace(/\u0001/g,' ').trim()).filter(Boolean);return b.length>2?b:a};
+const end=x=>/[.!?]["”']?$/.test(x)?x:x+'.';
+// The story is the person's own answers, in order, with plain linking lines about who taught whom and the smell and taste.
+const own=s=>['occasion','story'].map(k=>String(s[k]||'').trim()).filter(Boolean).map(end).join('\n\n');
+const told=s=>{const t=k=>String(s[k]||'').trim(),c=t('whose')||t('teller'),o=[];
+ if(t('whose')&&t('teller'))o.push(t('relation')?`This recipe belongs to ${t('whose')}, ${t('relation')} of ${t('teller')}.`:`This recipe belongs to ${t('whose')}.`);
+ if(c&&t('before'))o.push(`${t('before')}${t('beforeRel')?', '+t('beforeRel')+' of '+c+',':''} taught ${c} to make this.`);else if(c&&s.self)o.push(`${c} worked this recipe out in the kitchen.`);
+ const n=[t('smell')&&'The smell: '+end(t('smell')),t('taste')&&'The taste: '+end(t('taste'))].filter(Boolean).join(' ');
+ const cap=x=>x.replace(/^\p{Ll}/gmu,a=>a.toUpperCase());return own(s)||n?[o.join(' '),cap(own(s)),n].filter(Boolean).join('\n\n'):''};
 const js=o=>JSON.stringify(o,null,2).replace(/</g,'\\u003c');
 const okUrl=u=>{try{return new URL(u).protocol==='https:'}catch{return false}};
 const S0=()=>({...Object.fromEntries(T.map(k=>[k,''])),...Object.fromEntries(C.map(k=>[k,false])),learned:'taught',photo:''});
-const gaps=s=>{const t=k=>String(s[k]||'').trim();return [...(rows(s.ingredients).length?[]:['What goes in it']),...(rows(s.steps).length?[]:['How it is made']),...(t('ready')?[]:["How you know it's ready"]),...(t('before')||s.self?[]:['Who taught '+(t('whose')||t('teller')||'the cook')]),...(t('smell')?[]:['What it smells like']),...(t('taste')?[]:['What it tastes like']),...rows(s.wish)]};
+const gaps=s=>{const t=k=>String(s[k]||'').trim();return [...(rows(s.ingredients).length?[]:['What goes in it']),...(rows(s.steps).length?[]:['How it is made']),...(t('before')||s.self?[]:['Who taught '+(t('whose')||t('teller')||'the cook')]),...(t('smell')?[]:['What it smells like']),...(t('taste')?[]:['What it tastes like']),...(own(s)?[]:['A memory of making it']),...rows(s.wish)]};
 // Title case: small joining words stay small, and capitals the person typed are kept.
 const title=x=>{const w=String(x||'').trim().split(/\s+/);return w.map((y,i)=>i&&i<w.length-1&&/^(?:a|an|and|the|of|in|on|for|with|to|or|by|from|n)$/i.test(y)?y.toLowerCase():y.replace(/(^|[-("“])(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase())).join(' ')};
 const KIN=/^(?:my |our |her |his |the )?(?:own )?(?:mother|mom|mommy|mama|momma|mum|dad|daddy|father|papa|grandma|grandmother|granny|nana|big mama|grandpa|grandfather|aunt|auntie|aunty|uncle|sister|brother|cousin|wife|husband|mother-in-law|neighbor|friend)$/i;
@@ -94,7 +102,7 @@ function build(s,date){
  else if(cue)tech.push({...cue,'ea:note':'How the cook knew it was ready.'});
  if(!t('serves'))tech.push({...v('Written as feeding about 2.'),'ea:certainty':'estimated','ea:note':'The cook did not say. This number was supplied by the form.'});
  if(tech.length)r['ea:authorship']={'ea:technique':tech};
- const V=[];if(t('story'))V.push({'ea:speaker':v(t('teller')),'ea:role':s.makes||!t('whose')?'cook':'eater','ea:quote':v(t('story')),'ea:about':'the story of this dish'});
+ const V=[];if(own(s))V.push({'ea:speaker':v(t('teller')),'ea:role':s.makes||!t('whose')?'cook':'eater','ea:quote':v(own(s)),'ea:about':'the story of this dish'});
  if(t('wish'))V.push({'ea:speaker':v(cook),'ea:role':'cook','ea:quote':no(t('wish')),'ea:about':'what the storyteller wishes someone had asked'});
  if(V.length)r['ea:voices']=V;
  const sen={};for(const k of['smell','taste'])if(t(k))sen['ea:'+k]=[{'ea:notice':v(t(k)),'ea:noticedBy':t('teller')}];if(Object.keys(sen).length)r['ea:senses']=sen;
@@ -102,17 +110,17 @@ function build(s,date){
  r['ea:consent']=s.consent?{'ea:permission':'public_named','ea:grantedBy':t('teller')}:{'ea:permission':'unknown'};
  r['ea:sources']=[{'ea:id':src,'ea:citation':t('teller')+'. Family recipe, in their own words. Written down '+date+'.','ea:sourceType':'oral'}];
  const g={'@context':'https://schema.org','@type':'Recipe',name:title(t('name'))};if(img)g.image=[img];g.author={'@type':'Person',name:cook};
- if(t('story'))g.description=t('story').length>200?t('story').slice(0,200).replace(/\s+\S*$/,'')+'…':t('story');
+ const d=told(s);if(d)g.description=d.length>200?d.slice(0,200).replace(/\s+\S*$/,'')+'…':d;
  g.recipeYield=std.recipeYield;if(ing.length)g.recipeIngredient=ing;if(st.length)g.recipeInstructions=st.map(x=>({'@type':'HowToStep',text:x}));
  return {record:r,recipe:g,need:[...(t('name')?[]:['the name of the dish']),...(t('teller')?[]:['your name'])]};
 }
 function body(s,photo){
  const t=k=>String(s[k]||'').trim(),li=(a,g)=>`<${g}>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</${g}>`,h=(a,b)=>b?`<h3>${a}</h3>${b}`:'',p=x=>x?`<p>${esc(x)}</p>`:'',I=rows(s.ingredients),P=stepsOf(s.steps),G=gaps(s);
- const cook=t('whose')||t('teller'),end=x=>/[.!?]$/.test(x)?x:x+'.';
+ const cook=t('whose')||t('teller');
  const by=t('before')?'Taught by '+t('before')+(t('beforeRel')&&cook?', '+t('beforeRel')+' of '+cook:''):s.self&&cook?'By '+cook+', kitchen-taught cook':'';
- const tell=[['Ready when','ready'],['Smells like','smell'],['Tastes like','taste']].filter(x=>t(x[1])).map(x=>`<p class="tell"><b>${x[0]}:</b> ${esc(end(t(x[1])))}</p>`).join('');
+ const tell=[['Ready when','ready']].filter(x=>t(x[1])).map(x=>`<p class="tell"><b>${x[0]}:</b> ${esc(end(t(x[1])))}</p>`).join('');
  const top=`<h2>${esc(title(t('name'))||'Your Dish')}</h2>${by?`<p class="taught">${esc(by)}</p>`:''}<p class="by">${[cook&&!(s.self&&by)&&'From the kitchen of '+esc(cook),t('place')&&esc(t('place')),'Serves '+esc(t('serves')||'about 2')].filter(Boolean).join(' | ')}</p>${photo?`<img src="${esc(photo)}" alt="${esc(t('name'))}">`:''}`+h('Ingredients',I.length?li(I,'ul'):'')+h('Instructions',(P.length>1?li(P,'ol'):p(P[0]))+tell);
- const mem=h('The story',t('story')?`<p class="story" style="white-space:pre-line">${esc(t('story'))}</p>${t('teller')?`<p>Told by ${esc(t('teller'))}</p>`:''}`:'')+h('Still missing',G.length?li(G,'ul'):'');
+ const mem=h('The story',told(s)?`<p class="story" style="white-space:pre-line">${esc(told(s))}</p>${own(s)&&t('teller')?`<p>Told by ${esc(t('teller'))}</p>`:''}`:'')+h('Still missing',G.length?li(G,'ul'):'');
  return top+(mem?`<div class="memory"><h3 class="part">The Memory</h3>${mem}</div>`:'')}
 const tag=o=>`<script type="application/ld+json">\n${js(o)}\n<\/script>`;
 function blog(s,d){const b=build(s,d);return `<article>\n${body(s,okUrl(s.photoUrl)?s.photoUrl:'')}\n</article>\n${tag(b.recipe)}\n${tag(b.record)}\n`}
@@ -123,7 +131,7 @@ if(typeof document!=='undefined'){
  let s=S0(),dirty=false,dl=null;const hosted=!!window.claude;
  const say=x=>$('say').textContent=x,empty=()=>!s.photo&&T.every(k=>k==='learned'||!s[k])&&C.every(k=>!s[k]);
  function draw(){const e=empty();$('sample').hidden=!e;$('card').innerHTML=e?'<h2>Your Dish</h2><p class="by">Ingredients, instructions and your story will show here.</p>':body(s,s.photo||'');$('code').textContent=e?'Fill in your recipe and the code will show here.':blog(s,day());$('learnedBox').hidden=!s.makes;$('photoNo').hidden=!s.photo;$('photoText').textContent=s.photo?'Change photo':'Add a photo'}
- function fill(n){s={...S0()};for(const k of T)if(typeof n?.[k]==='string')s[k]=n[k];for(const k of C)s[k]=n?.[k]===true;if(/^data:image\/jpeg;base64,/.test(n?.photo||''))s.photo=n.photo;for(const k of T)$(k).value=s[k];if(!$('learned').value)$('learned').value=s.learned='taught';for(const k of C)$(k).checked=s[k];seen=false;$('left').hidden=$('nWhose').hidden=$('nBefore').hidden=true;$('need').textContent='';draw()}
+ function fill(n){s={...S0()};for(const k of T)if(typeof n?.[k]==='string')s[k]=n[k];for(const k of C)s[k]=n?.[k]===true;if(/^data:image\/jpeg;base64,/.test(n?.photo||''))s.photo=n.photo;for(const k of T)$(k).value=s[k];if(!$('learned').value)$('learned').value=s.learned='taught';for(const k of C)$(k).checked=s[k];seen=false;$('more').open=['serves','ready','place','whose','wish'].some(k=>s[k])||!!s.photo;$('left').hidden=$('nWhose').hidden=$('nBefore').hidden=true;$('need').textContent='';draw()}
  const touch=()=>{dirty=true;$('need').textContent='';draw()};
  for(const k of T)$(k).addEventListener('input',()=>{s[k]=$(k).value;touch()});for(const k of C)$(k).addEventListener('change',()=>{s[k]=$(k).checked;touch()});
  $('form').addEventListener('submit',e=>e.preventDefault());
